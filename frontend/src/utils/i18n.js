@@ -1,0 +1,100 @@
+export const LANGUAGES = [
+  { code: "en", label: "English", native: "English" },
+  { code: "hi", label: "Hindi", native: "हिन्दी" },
+  { code: "bn", label: "Bengali", native: "বাংলা" },
+];
+
+const DICT = {
+  en: {
+    morning: "Good Morning!",
+    afternoon: "Good Afternoon!",
+    evening: "Good Evening!",
+    subtitle: "Where's your next journey?",
+    journeyPlanner: "Journey Planner",
+    searchTrains: "Search Trains",
+    pnrStatus: "PNR Status",
+    trackTrain: "Track Your Train",
+    moreOfferings: "More Offerings",
+    liveStation: "Live Station",
+    coachPosition: "Coach Position",
+    trainSchedule: "Train Schedule",
+    stationMap: "Station Map",
+    recentSearches: "Recent Searches",
+    noRecent: "Your recent routes, trains, and PNRs will appear here.",
+    heroJourney: "Find your journey",
+    heroSearch: "Find your train",
+    heroPnr: "Get PNR update",
+    heroTrack: "Spot your train",
+    language: "Language",
+    darkTheme: "Dark Theme",
+    faqs: "FAQs",
+    helpSupport: "Help & Support",
+    about: "About RailDip",
+    shareApp: "Share RailDip",
+  },
+  hi: {
+    morning: "सुप्रभात!",
+    afternoon: "नमस्कार!",
+    evening: "शुभ संध्या!",
+    subtitle: "आपकी अगली यात्रा कहाँ की है?",
+    journeyPlanner: "जर्नी प्लानर",
+    searchTrains: "ट्रेन खोजें",
+    pnrStatus: "पीएनआर स्थिति",
+    trackTrain: "ट्रेन ट्रैक करें",
+    moreOfferings: "अन्य सेवाएँ",
+    liveStation: "लाइव स्टेशन",
+    coachPosition: "कोच स्थिति",
+    trainSchedule: "ट्रेन समय-सारणी",
+    stationMap: "स्टेशन मैप",
+    recentSearches: "हाल की खोजें",
+    noRecent: "आपकी हाल की यात्राएँ, ट्रेनें और PNR यहाँ दिखेंगे।",
+    heroJourney: "अपनी यात्रा खोजें",
+    heroSearch: "अपनी ट्रेन खोजें",
+    heroPnr: "पीएनआर अपडेट पाएं",
+    heroTrack: "अपनी ट्रेन स्पॉट करें",
+    language: "भाषा",
+    darkTheme: "डार्क थीम",
+    faqs: "सामान्य प्रश्न (FAQs)",
+    helpSupport: "सहायता एवं समर्थन",
+    about: "RailDip के बारे में",
+    shareApp: "RailDip शेयर करें",
+  },
+  bn: {
+    morning: "সুপ্রভাত!",
+    afternoon: "শুভ অপরাহ্ণ!",
+    evening: "শুভ সন্ধ্যা!",
+    subtitle: "আপনার পরবর্তী যাত্রা কোথায়?",
+    journeyPlanner: "জার্নি প্ল্যানার",
+    searchTrains: "ট্রেন খুঁজুন",
+    pnrStatus: "পিএনআর স্ট্যাটাস",
+    trackTrain: "ট্রেন ট্র্যাক করুন",
+    moreOfferings: "অন্যান্য পরিষেবা",
+    liveStation: "লাইভ স্টেশন",
+    coachPosition: "কোচ পজিশন",
+    trainSchedule: "ট্রেনের সময়সূচি",
+    stationMap: "স্টেশন ম্যাপ",
+    recentSearches: "সাম্প্রতিক অনুসন্ধান",
+    noRecent: "আপনার সাম্প্রতিক রুট, ট্রেন এবং PNR এখানে দেখা যাবে।",
+    heroJourney: "আপনার যাত্রা খুঁজুন",
+    heroSearch: "আপনার ট্রেন খুঁজুন",
+    heroPnr: "পিএনআর আপডেট দেখুন",
+    heroTrack: "আপনার ট্রেন খুঁজুন",
+    language: "ভাষা",
+    darkTheme: "ডার্ক থিম",
+    faqs: "সাধারণ প্রশ্ন (FAQs)",
+    helpSupport: "সাহায্য ও সাপোর্ট",
+    about: "RailDip সম্পর্কে",
+    shareApp: "RailDip শেয়ার করুন",
+  },
+};
+
+export function t(lang, key) {
+  return (DICT[lang] && DICT[lang][key]) || DICT.en[key] || key;
+}
+
+export function getTimeGreeting(lang = "en") {
+  const hr = new Date().getHours();
+  if (hr < 12) return t(lang, "morning");
+  if (hr < 17) return t(lang, "afternoon");
+  return t(lang, "evening");
+}

@@ -1,0 +1,29 @@
+# Python / Backend
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.env
+.env.*
+
+# SQLite runtime & cache files
+*.db-shm
+*.db-wal
+*.db-journal
+
+# Frontend / Node / Vite
+node_modules/
+frontend/dist/
+dist/
+*.local
+.vite/
+
+# Logs & OS files
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+.vscode/

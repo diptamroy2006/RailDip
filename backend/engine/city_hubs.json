@@ -1,0 +1,16 @@
+{
+  "KOLKATA": ["HWH", "SDAH", "SHM", "KOAA", "SRC"],
+  "DELHI": ["NDLS", "DLI", "NZM", "ANVT", "DEE", "DSJ"],
+  "MUMBAI": ["CSMT", "BCT", "LTT", "BDTS", "DR", "PNVL", "TNA"],
+  "CHENNAI": ["MAS", "MS", "TBM", "PER"],
+  "BENGALURU": ["SBC", "YPR", "SMVB", "BNC", "KJM"],
+  "HYDERABAD": ["SC", "HYB", "KCG", "LPI"],
+  "PUNE": ["PUNE", "SVJR", "CCH"],
+  "PATNA": ["PNBE", "RJPB", "PPTA", "DNR"],
+  "LUCKNOW": ["LKO", "LJN", "ASH", "GTNR"],
+  "VARANASI": ["BSB", "BSBS", "DDU"],
+  "PRAYAGRAJ": ["PRYJ", "PRYG", "SFG", "NYN"],
+  "AHMEDABAD": ["ADI", "SBIB", "SBT"],
+  "GUWAHATI": ["GHY", "KYQ"],
+  "SILIGURI": ["NJP", "SGUJ"]
+}

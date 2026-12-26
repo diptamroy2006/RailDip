@@ -1,0 +1,278 @@
+@import "tailwindcss";
+@import "leaflet/dist/leaflet.css";
+
+:root {
+  --bg-canvas: #faf5ee;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f3eae0;
+  --bg-elevated: #fffdf9;
+  --border-soft: #e6dacb;
+  --border-strong: #d4c1ad;
+
+  --text-primary: #261418;
+  --text-secondary: #62474e;
+  --text-muted: #8c7379;
+
+  --maroon-900: #5c1222;
+  --maroon-800: #7a1b2f;
+  --maroon-700: #95243c;
+  --maroon-100: #f9e6ea;
+  --maroon-200: #efc8d1;
+
+  --gold-600: #b57e22;
+  --gold-500: #d19a38;
+  --gold-100: #fcf3df;
+
+  --emerald-700: #15803d;
+  --emerald-100: #dcfce7;
+  --amber-700: #b45309;
+  --amber-100: #fef3c7;
+  --crimson-700: #b91c1c;
+  --crimson-100: #fee2e2;
+  --slate-700: #1d4ed8;
+  --slate-100: #dbeafe;
+  --teal-700: #0f766e;
+  --teal-100: #ccfbf1;
+  --plum-700: #7e22ce;
+  --plum-100: #f3e8ff;
+
+  --shadow-card: 0 2px 12px rgba(74, 24, 34, 0.06), 0 1px 2px rgba(74, 24, 34, 0.04);
+  --shadow-pop: 0 16px 36px rgba(40, 12, 18, 0.18);
+}
+
+[data-theme="dark"] {
+  --bg-canvas: #120c0e;
+  --bg-surface: #1c1417;
+  --bg-subtle: #261b1f;
+  --bg-elevated: #22181c;
+  --border-soft: #38272d;
+  --border-strong: #503840;
+
+  --text-primary: #f8eff1;
+  --text-secondary: #cdb7be;
+  --text-muted: #9a8088;
+
+  --maroon-900: #7f1d32;
+  --maroon-800: #a62642;
+  --maroon-700: #c23352;
+  --maroon-100: #391922;
+  --maroon-200: #592635;
+
+  --gold-600: #e5b14f;
+  --gold-500: #f0c26b;
+  --gold-100: #342712;
+
+  --emerald-700: #4ade80;
+  --emerald-100: #102d1d;
+  --amber-700: #fbbf24;
+  --amber-100: #33240d;
+  --crimson-700: #f87171;
+  --crimson-100: #381518;
+  --slate-700: #60a5fa;
+  --slate-100: #162542;
+  --teal-700: #2dd4bf;
+  --teal-100: #102d2b;
+  --plum-700: #c084fc;
+  --plum-100: #2b1840;
+
+  --shadow-card: 0 4px 18px rgba(0, 0, 0, 0.4);
+  --shadow-pop: 0 18px 44px rgba(0, 0, 0, 0.65);
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-mono-num {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Responsive Shell (Narrow on Mobile, Wide on Desktop) ---------- */
+
+.rd-shell {
+  width: 100%;
+  min-height: 100dvh;
+  background: var(--bg-canvas);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.rd-container {
+  width: 100%;
+  max-width: 1120px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.rd-container-narrow {
+  width: 100%;
+  max-width: 820px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ---------- Surfaces & Sharp-Curved Geometry ---------- */
+
+.rd-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-soft);
+  border-radius: 12px;
+  box-shadow: var(--shadow-card);
+}
+
+.rd-subcard {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-soft);
+  border-radius: 9px;
+}
+
+.rd-input-box {
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-soft);
+  border-radius: 9px;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.rd-input-box:focus-within {
+  border-color: var(--maroon-800);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--maroon-800) 15%, transparent);
+}
+
+/* ---------- Maroon Shine Header & Primary Button ---------- */
+
+.rd-header-shine {
+  background: linear-gradient(135deg, var(--maroon-900) 0%, var(--maroon-800) 58%, #9d2841 100%);
+  box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.14), 0 4px 16px rgba(92, 18, 34, 0.22);
+  color: #fffaf4;
+}
+
+.rd-btn-primary {
+  position: relative;
+  overflow: hidden;
+  border-radius: 9px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: linear-gradient(135deg, var(--maroon-900) 0%, var(--maroon-800) 52%, var(--maroon-700) 100%);
+  color: #fffaf4;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 6px 16px rgba(122, 27, 47, 0.26);
+  transition: transform 0.12s ease, filter 0.16s ease;
+  cursor: pointer;
+}
+
+.rd-btn-primary::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -75%;
+  width: 48%;
+  height: 100%;
+  background: linear-gradient(
+    105deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.22) 50%,
+    transparent 100%
+  );
+  transform: skewX(-18deg);
+  transition: left 0.55s ease;
+  pointer-events: none;
+}
+
+.rd-btn-primary:hover::after {
+  left: 130%;
+}
+
+.rd-btn-primary:active {
+  transform: scale(0.985);
+}
+
+.rd-btn-primary:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.rd-btn-secondary {
+  border-radius: 9px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font-weight: 600;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+  cursor: pointer;
+}
+
+.rd-btn-secondary:hover {
+  border-color: var(--maroon-800);
+  background: var(--maroon-100);
+  color: var(--maroon-800);
+}
+
+.rd-chip {
+  border-radius: 8px;
+  border: 1px solid var(--border-soft);
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  font-weight: 600;
+  font-size: 12px;
+  transition: all 0.14s ease;
+  cursor: pointer;
+}
+
+.rd-chip-active {
+  border-color: var(--maroon-800);
+  background: linear-gradient(180deg, var(--maroon-800), var(--maroon-900));
+  color: #fffaf4;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 2px 6px rgba(122, 27, 47, 0.22);
+}
+
+/* ---------- Blended Inner Header Artwork (No Rectangular Edges) ---------- */
+
+.rd-hero-blend {
+  -webkit-mask-image:
+    linear-gradient(to right, transparent 0%, black 22%, black 92%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, black 14%, black 76%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, transparent 0%, black 22%, black 92%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, black 14%, black 76%, transparent 100%);
+  mask-composite: intersect;
+  mix-blend-mode: multiply;
+  opacity: 0.94;
+}
+
+[data-theme="dark"] .rd-hero-blend {
+  mix-blend-mode: normal;
+  opacity: 0.48;
+  filter: saturate(0.85) contrast(1.06) brightness(0.75);
+}
+
+/* ---------- Scrollbars & Leaflet ---------- */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.leaflet-container {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  z-index: 1;
+}

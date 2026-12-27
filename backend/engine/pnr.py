@@ -9,7 +9,7 @@ from ntes import NTESClient
 
 from engine.history import get_cached_pnr, save_cached_pnr
 
-ENV_PATH = Path(__file__).resolve().parent.parent / ".env"
+from engine.paths import ENV_PATH
 
 
 def _load_env_key(key: str, default: str = "") -> str:
@@ -183,8 +183,7 @@ def fetch_pnr_status(pnr: str, force_refresh: bool = False) -> Dict[str, Any]:
         rapid_err = str(exc)
 
     try:
-        client = NTESClient()
-        client.retries = 5
+        client = NTESClient(timeout=5, retries=2)
         raw = client.pnr_status(clean_pnr)
         if not isinstance(raw, dict):
             raise ValueError("Unexpected response from PNR service.")
@@ -194,5 +193,8 @@ def fetch_pnr_status(pnr: str, force_refresh: bool = False) -> Dict[str, Any]:
     except ValueError:
         raise
     except Exception as exc:
-        detail = f"RapidAPI ({rapid_err}) & NTES ({exc})" if rapid_err else str(exc)
+        msg = str(exc)
+        if "timed out" in msg.lower() or "timeout" in msg.lower():
+            msg = "Indian Railways PNR server timed out. Please try again in a moment."
+        detail = f"RapidAPI ({rapid_err}) & NTES ({msg})" if rapid_err else msg
         raise RuntimeError(f"PNR lookup failed: {detail}")

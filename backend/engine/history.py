@@ -11,7 +11,7 @@ import requests
 
 from engine.router import haversine_km
 
-DB_PATH = Path(__file__).resolve().parent.parent / "db" / "raildip.db"
+from engine.paths import DB_PATH
 
 HTTP_HEADERS = {
     "User-Agent": (

@@ -1,3 +1,4 @@
+import mimetypes
 import sys
 from datetime import datetime
 from pathlib import Path
@@ -5,6 +6,11 @@ from typing import Optional
 
 from fastapi import FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse
+
+mimetypes.add_type("application/javascript", ".js")
+mimetypes.add_type("text/css", ".css")
+mimetypes.add_type("image/svg+xml", ".svg")
 
 BACKEND_DIR = Path(__file__).resolve().parent.parent
 if str(BACKEND_DIR) not in sys.path:
@@ -31,8 +37,7 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-DB_PATH = BACKEND_DIR / "db" / "raildip.db"
-HUBS_PATH = BACKEND_DIR / "engine" / "city_hubs.json"
+from engine.paths import DB_PATH, FRONTEND_DIST_DIR, HUBS_PATH
 
 _router: Optional[RailRouter] = None
 _db_mtime: Optional[float] = None
@@ -308,3 +313,17 @@ def train_coaches(train: str = Query(..., min_length=5, max_length=5)):
         raise HTTPException(status_code=404, detail=f"Train {clean_train} not found.")
     _, t_type, _, classes = router.trains[clean_train]
     return fetch_coach_composition(clean_train, t_type, classes)
+
+# ---------- Built Frontend (Desktop / Standalone) ----------
+
+if FRONTEND_DIST_DIR.exists():
+    @app.get("/{full_path:path}", include_in_schema=False)
+    def serve_frontend(full_path: str):
+        if full_path == "api" or full_path.startswith("api/"):
+            raise HTTPException(status_code=404, detail="API endpoint not found.")
+        dist_root = FRONTEND_DIST_DIR.resolve()
+        if full_path:
+            target = (dist_root / full_path).resolve()
+            if target.is_file() and (target.parent == dist_root or dist_root in target.parents):
+                return FileResponse(target)
+        return FileResponse(dist_root / "index.html")

@@ -613,7 +613,7 @@ def _try_fetch_run_for_start_date(
                 return enriched
 
         try:
-            raw = NTESClient().live_status(clean_no, ntes_date)
+            raw = NTESClient(timeout=5, retries=1).live_status(clean_no, ntes_date)
             if isinstance(raw, dict):
                 result = _normalize_live_response(
                     raw, clean_no, start_iso, router, req_iso, clean_station, to_station
@@ -710,7 +710,10 @@ def fetch_live_status(
         if not candidate_dates:
             candidate_dates.append((base_start.strftime("%Y-%m-%d"), False))
 
+        deadline = time.monotonic() + 12.0
         for cand_iso, is_fallback in candidate_dates:
+            if time.monotonic() > deadline:
+                break
             res = _try_fetch_run_for_start_date(
                 clean_no, cand_iso, today_dt, router, schedule, req_iso, clean_station, to_station
             )
@@ -859,7 +862,7 @@ def fetch_live_station(
     trains: List[dict] = []
     source = "ntes"
     try:
-        raw = NTESClient().station_live(code, hours=hours)
+        raw = NTESClient(timeout=5, retries=1).station_live(code, hours=hours)
         for row in _extract_ntes_station_list(raw):
             parsed = _parse_ntes_live_station_row(row, router)
             if parsed:

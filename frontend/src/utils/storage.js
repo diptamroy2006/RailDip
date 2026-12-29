@@ -7,9 +7,37 @@ const KEYS = {
   recentTrack: "raildip_recent_track",
 };
 
+function getRaw(key) {
+  try {
+    if (typeof window !== "undefined" && window.RailDipNative?.getItem) {
+      const nativeVal = window.RailDipNative.getItem(key);
+      if (nativeVal !== null && nativeVal !== undefined) {
+        return nativeVal;
+      }
+    }
+  } catch {}
+  try {
+    return localStorage.getItem(key);
+  } catch {
+    return null;
+  }
+}
+
+function setRaw(key, value) {
+  const str = String(value);
+  try {
+    if (typeof window !== "undefined" && window.RailDipNative?.setItem) {
+      window.RailDipNative.setItem(key, str);
+    }
+  } catch {}
+  try {
+    localStorage.setItem(key, str);
+  } catch {}
+}
+
 function readJson(key, fallback) {
   try {
-    const raw = localStorage.getItem(key);
+    const raw = getRaw(key);
     return raw ? JSON.parse(raw) : fallback;
   } catch {
     return fallback;
@@ -18,36 +46,16 @@ function readJson(key, fallback) {
 
 function writeJson(key, value) {
   try {
-    localStorage.setItem(key, JSON.stringify(value));
+    setRaw(key, JSON.stringify(value));
   } catch {}
 }
 
 export const storage = {
-  getTheme: () => {
-    try {
-      return localStorage.getItem(KEYS.theme) || "light";
-    } catch {
-      return "light";
-    }
-  },
-  setTheme: (theme) => {
-    try {
-      localStorage.setItem(KEYS.theme, theme);
-    } catch {}
-  },
+  getTheme: () => getRaw(KEYS.theme) || "light",
+  setTheme: (theme) => setRaw(KEYS.theme, theme),
 
-  getLang: () => {
-    try {
-      return localStorage.getItem(KEYS.lang) || "en";
-    } catch {
-      return "en";
-    }
-  },
-  setLang: (lang) => {
-    try {
-      localStorage.setItem(KEYS.lang, lang);
-    } catch {}
-  },
+  getLang: () => getRaw(KEYS.lang) || "en",
+  setLang: (lang) => setRaw(KEYS.lang, lang),
 
   // Journey Planner recents
   getRecentJourney: () => readJson(KEYS.recentJourney, []),

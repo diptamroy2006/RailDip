@@ -133,8 +133,16 @@ export default function PnrStatusPage({
 
   const handlePaste = async () => {
     try {
-      const clip = await navigator.clipboard.readText();
-      const digits = (clip || "").replace(/\D/g, "").slice(0, 10);
+      let clip = "";
+      if (window.RailDipNative?.getClipboardText) {
+        clip = window.RailDipNative.getClipboardText() || "";
+      } else if (navigator.clipboard?.readText) {
+        clip = await navigator.clipboard.readText();
+      } else {
+        throw new Error("Clipboard unavailable");
+      }
+      const match10 = String(clip).match(/\b(\d{10})\b/);
+      const digits = match10 ? match10[1] : String(clip).replace(/\D/g, "").slice(0, 10);
       if (!digits) {
         onToast?.("No PNR digits found in clipboard");
         return;
@@ -142,7 +150,7 @@ export default function PnrStatusPage({
       setPnrInput(digits);
       setError("");
     } catch {
-      onToast?.("Clipboard access blocked by browser");
+      onToast?.("Clipboard blocked — long-press the input box to paste");
     }
   };
 

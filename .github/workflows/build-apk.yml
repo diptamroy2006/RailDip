@@ -5,6 +5,9 @@ on:
     branches: [ main ]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build-apk:
     runs-on: ubuntu-latest
@@ -64,13 +67,42 @@ jobs:
           cp -r frontend/dist android/app/src/main/assets/raildip_data/frontend_dist
           find android/app/src/main/assets/raildip_data -type d -empty -delete
 
-      - name: Build Debug APK
+      - name: Prepare signing keystore
+        env:
+          KEYSTORE_B64: ${{ secrets.RAILDIP_KEYSTORE_B64 }}
+          KEYSTORE_PASS: ${{ secrets.RAILDIP_KEYSTORE_PASS }}
+        run: |
+          if [ -n "$KEYSTORE_B64" ] && [ -n "$KEYSTORE_PASS" ]; then
+            printf '%s' "$KEYSTORE_B64" | tr -d '\r\n ' | base64 --decode > /tmp/raildip.p12
+            echo "RAILDIP_KEYSTORE_PATH=/tmp/raildip.p12" >> "$GITHUB_ENV"
+            echo "Using permanent RailDip signing keystore."
+          else
+            echo "::warning::RAILDIP_KEYSTORE_B64 or RAILDIP_KEYSTORE_PASS not set; falling back to temporary debug key."
+          fi
+
+      - name: Build Signed Release APK
         working-directory: android
-        run: gradle assembleDebug --no-daemon --stacktrace
+        env:
+          RAILDIP_VERSION_CODE: ${{ github.run_number }}
+          RAILDIP_VERSION_NAME: 1.0.${{ github.run_number }}
+          RAILDIP_KEYSTORE_PASS: ${{ secrets.RAILDIP_KEYSTORE_PASS }}
+          RAILDIP_KEY_ALIAS: raildip
+        run: |
+          gradle assembleRelease --no-daemon --stacktrace
+          cp app/build/outputs/apk/release/app-release.apk "../RailDip-v1.0.${{ github.run_number }}.apk"
+
+      - name: Publish Direct APK to GitHub Releases
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.${{ github.run_number }}
+          name: RailDip v1.0.${{ github.run_number }}
+          body: "Automated build v1.0.${{ github.run_number }}. Download and tap the APK directly to install or update in place."
+          make_latest: true
+          files: RailDip-v1.0.${{ github.run_number }}.apk
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
-          name: RailDip-APK
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          name: RailDip-v1.0.${{ github.run_number }}
+          path: RailDip-v1.0.${{ github.run_number }}.apk
           if-no-files-found: error

@@ -3,6 +3,13 @@ plugins {
     id "com.chaquo.python"
 }
 
+def envVersionCode = (System.getenv("RAILDIP_VERSION_CODE") ?: "1").toInteger()
+def envVersionName = System.getenv("RAILDIP_VERSION_NAME") ?: "1.0.0"
+def keystorePath = System.getenv("RAILDIP_KEYSTORE_PATH")
+def keystorePass = System.getenv("RAILDIP_KEYSTORE_PASS")
+def keyAliasName = System.getenv("RAILDIP_KEY_ALIAS") ?: "raildip"
+def hasReleaseKey = keystorePath && keystorePass && new File(keystorePath).exists()
+
 android {
     namespace "com.raildip.app"
     compileSdk 35
@@ -11,17 +18,34 @@ android {
         applicationId "com.raildip.app"
         minSdk 24
         targetSdk 35
-        versionCode 1
-        versionName "1.0"
+        versionCode envVersionCode
+        versionName envVersionName
 
         ndk {
             abiFilters "arm64-v8a"
         }
     }
 
+    signingConfigs {
+        if (hasReleaseKey) {
+            release {
+                storeFile file(keystorePath)
+                storeType "PKCS12"
+                storePassword keystorePass
+                keyAlias keyAliasName
+                keyPassword keystorePass
+            }
+        }
+    }
+
     buildTypes {
         release {
             minifyEnabled false
+            if (hasReleaseKey) {
+                signingConfig signingConfigs.release
+            } else {
+                signingConfig signingConfigs.debug
+            }
         }
     }
 

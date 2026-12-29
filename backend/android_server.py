@@ -395,6 +395,11 @@ class RailDipHandler(BaseHTTPRequestHandler):
         self._send_bytes(200, target.read_bytes(), content_type)
 
 
+class ReusableThreadingHTTPServer(ThreadingHTTPServer):
+    allow_reuse_address = True
+    daemon_threads = True
+
+
 def start_server(data_dir: Optional[str] = None, port: int = 0) -> int:
     global _server, _server_port
     with _server_lock:
@@ -405,8 +410,7 @@ def start_server(data_dir: Optional[str] = None, port: int = 0) -> int:
             os.environ["RAILDIP_DATA_DIR"] = data_dir
 
         _ensure_backend_on_path()
-        _server = ThreadingHTTPServer(("127.0.0.1", port), RailDipHandler)
-        _server.daemon_threads = True
+        _server = ReusableThreadingHTTPServer(("127.0.0.1", port), RailDipHandler)
         _server_port = int(_server.server_address[1])
 
         thread = threading.Thread(target=_server.serve_forever, daemon=True)

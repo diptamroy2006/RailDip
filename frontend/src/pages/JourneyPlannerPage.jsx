@@ -340,13 +340,9 @@ export default function JourneyPlannerPage({
       { station: null, halt: 1 },
     ];
     setBreakConfigs(nextConfigs);
-    executePlan({
-      srcObj: src,
-      dstObj: dst,
-      targetDate: effectiveDate,
-      breaksCount: r.breakEnabled ? 1 : 0,
-      configs: nextConfigs,
-    });
+    setError("");
+    setView("input");
+    window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   useEffect(() => {

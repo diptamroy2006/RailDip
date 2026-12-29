@@ -186,12 +186,9 @@ export default function PnrStatusPage({
     if (launchPreset?._ts && launchPreset._ts !== handledPresetRef.current && launchPreset.pnr) {
       handledPresetRef.current = launchPreset._ts;
       setPnrInput(launchPreset.pnr);
-      const existing = storage.getRecentPnr().find((x) => x.pnr === launchPreset.pnr);
-      if (existing) {
-        setActiveResult(existing);
-      } else {
-        fetchPnr(launchPreset.pnr, false);
-      }
+      setActiveResult(null);
+      setError("");
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
   }, [launchPreset?._ts]);
 
@@ -513,7 +510,12 @@ export default function PnrStatusPage({
                     return (
                       <div
                         key={item.pnr}
-                        onClick={() => setActiveResult(item)}
+                        onClick={() => {
+                          setPnrInput(item.pnr);
+                          setActiveResult(null);
+                          setError("");
+                          window.scrollTo({ top: 0, behavior: "smooth" });
+                        }}
                         className="rd-card overflow-hidden cursor-pointer hover:border-[var(--maroon-800)] transition"
                       >
                         <div className="rd-header-shine px-3.5 py-1.5 flex items-center justify-between text-[12px] font-bold">

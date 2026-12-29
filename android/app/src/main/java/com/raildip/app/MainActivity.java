@@ -6,11 +6,15 @@ import android.content.Intent;
 import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager;
 import android.content.res.AssetManager;
+import android.content.res.ColorStateList;
 import android.graphics.Color;
+import android.graphics.Typeface;
 import android.net.Uri;
 import android.os.Bundle;
+import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.View;
+import android.view.ViewGroup;
 import android.webkit.GeolocationPermissions;
 import android.webkit.WebChromeClient;
 import android.webkit.WebResourceRequest;
@@ -18,6 +22,7 @@ import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.widget.FrameLayout;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ProgressBar;
 import android.widget.TextView;
@@ -27,6 +32,11 @@ import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowCompat;
+import androidx.core.view.WindowInsetsCompat;
+import androidx.core.view.WindowInsetsControllerCompat;
 
 import com.chaquo.python.PyObject;
 import com.chaquo.python.Python;
@@ -53,13 +63,27 @@ public class MainActivity extends AppCompatActivity {
     private String pendingGeoOrigin;
     private GeolocationPermissions.Callback pendingGeoCallback;
 
+    private int dp(int value) {
+        return (int) TypedValue.applyDimension(
+                TypedValue.COMPLEX_UNIT_DIP, value, getResources().getDisplayMetrics());
+    }
+
     @SuppressLint("SetJavaScriptEnabled")
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        WindowCompat.setDecorFitsSystemWindows(getWindow(), false);
 
         FrameLayout root = new FrameLayout(this);
-        root.setBackgroundColor(Color.parseColor("#0F172A"));
+        root.setBackgroundColor(Color.parseColor("#F5F0EB"));
+
+        LinearLayout contentColumn = new LinearLayout(this);
+        contentColumn.setOrientation(LinearLayout.VERTICAL);
+
+        View statusBarSpacer = new View(this);
+        statusBarSpacer.setBackgroundColor(Color.parseColor("#5C1222"));
+        contentColumn.addView(statusBarSpacer, new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, 0));
 
         webView = new WebView(this);
         webView.setVisibility(View.GONE);
@@ -120,23 +144,58 @@ public class MainActivity extends AppCompatActivity {
             }
         });
 
+        contentColumn.addView(webView, new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
+
+        // Branded cold-start splash screen
         loadingLayout = new LinearLayout(this);
         loadingLayout.setOrientation(LinearLayout.VERTICAL);
         loadingLayout.setGravity(Gravity.CENTER);
-        loadingLayout.setPadding(48, 48, 48, 48);
+        loadingLayout.setBackgroundColor(Color.parseColor("#5C1222"));
+        loadingLayout.setPadding(dp(32), dp(32), dp(32), dp(32));
+
+        ImageView splashLogo = new ImageView(this);
+        splashLogo.setImageResource(R.drawable.splash_logo);
+        splashLogo.setScaleType(ImageView.ScaleType.FIT_CENTER);
+        LinearLayout.LayoutParams logoLp = new LinearLayout.LayoutParams(dp(116), dp(116));
+        logoLp.bottomMargin = dp(18);
+        loadingLayout.addView(splashLogo, logoLp);
+
+        TextView titleText = new TextView(this);
+        titleText.setText("RailDip");
+        titleText.setTextColor(Color.WHITE);
+        titleText.setTextSize(TypedValue.COMPLEX_UNIT_SP, 26f);
+        titleText.setTypeface(Typeface.DEFAULT_BOLD);
+        titleText.setGravity(Gravity.CENTER);
+        loadingLayout.addView(titleText);
+
+        TextView subText = new TextView(this);
+        subText.setText("Indian Railways Companion");
+        subText.setTextColor(Color.parseColor("#EED6C4"));
+        subText.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13f);
+        subText.setGravity(Gravity.CENTER);
+        LinearLayout.LayoutParams subLp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        subLp.topMargin = dp(4);
+        subLp.bottomMargin = dp(28);
+        loadingLayout.addView(subText, subLp);
 
         spinner = new ProgressBar(this);
+        spinner.setIndeterminateTintList(ColorStateList.valueOf(Color.parseColor("#E5A93C")));
+        LinearLayout.LayoutParams spinLp = new LinearLayout.LayoutParams(dp(34), dp(34));
+        loadingLayout.addView(spinner, spinLp);
+
         statusText = new TextView(this);
         statusText.setText("Starting RailDip...");
-        statusText.setTextColor(Color.WHITE);
-        statusText.setTextSize(15f);
+        statusText.setTextColor(Color.parseColor("#CCFFFFFF"));
+        statusText.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13f);
         statusText.setGravity(Gravity.CENTER);
-        statusText.setPadding(0, 32, 0, 0);
+        LinearLayout.LayoutParams statusLp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        statusLp.topMargin = dp(14);
+        loadingLayout.addView(statusText, statusLp);
 
-        loadingLayout.addView(spinner);
-        loadingLayout.addView(statusText);
-
-        root.addView(webView, new FrameLayout.LayoutParams(
+        root.addView(contentColumn, new FrameLayout.LayoutParams(
                 FrameLayout.LayoutParams.MATCH_PARENT,
                 FrameLayout.LayoutParams.MATCH_PARENT));
         root.addView(loadingLayout, new FrameLayout.LayoutParams(
@@ -144,6 +203,26 @@ public class MainActivity extends AppCompatActivity {
                 FrameLayout.LayoutParams.MATCH_PARENT));
 
         setContentView(root);
+
+        WindowInsetsControllerCompat controller =
+                WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView());
+        controller.setAppearanceLightStatusBars(false);
+        controller.setAppearanceLightNavigationBars(true);
+
+        ViewCompat.setOnApplyWindowInsetsListener(root, (v, windowInsets) -> {
+            Insets sys = windowInsets.getInsets(
+                    WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout());
+            Insets ime = windowInsets.getInsets(WindowInsetsCompat.Type.ime());
+            int bottom = Math.max(sys.bottom, ime.bottom);
+
+            ViewGroup.LayoutParams lp = statusBarSpacer.getLayoutParams();
+            if (lp.height != sys.top) {
+                lp.height = sys.top;
+                statusBarSpacer.setLayoutParams(lp);
+            }
+            contentColumn.setPadding(sys.left, 0, sys.right, bottom);
+            return WindowInsetsCompat.CONSUMED;
+        });
 
         getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
             @Override
@@ -165,7 +244,7 @@ public class MainActivity extends AppCompatActivity {
             try {
                 File dataDir = prepareDataDir();
 
-                runOnUiThread(() -> statusText.setText("Starting Python backend..."));
+                runOnUiThread(() -> statusText.setText("Loading rail engine..."));
                 if (!Python.isStarted()) {
                     Python.start(new AndroidPlatform(getApplicationContext()));
                 }
@@ -201,7 +280,7 @@ public class MainActivity extends AppCompatActivity {
         String currentStamp = readTextFile(marker);
 
         if (!expectedStamp.equals(currentStamp) || !dbFile.exists()) {
-            runOnUiThread(() -> statusText.setText("Unpacking railway database (first launch)..."));
+            runOnUiThread(() -> statusText.setText("Setting up railway database (first launch)..."));
             File frontendDir = new File(dataDir, "frontend_dist");
             deleteRecursive(frontendDir);
             if (!dataDir.exists() && !dataDir.mkdirs()) {

@@ -260,15 +260,19 @@ export default function SearchTrainsPage({
   };
 
   const handleRecentClick = (item) => {
+    setError("");
+    setView("input");
     if (item.type === "train") {
-      setScheduleTarget({ trainNo: item.trainNo });
+      setDirectTrain({ train_no: item.trainNo, train_name: item.trainName || "" });
+      setDirectStation(null);
+      window.scrollTo({ top: 0, behavior: "smooth" });
       return;
     }
     if (item.type === "station") {
-      const st = { code: item.stationCode, name: item.stationName };
+      const st = { code: item.stationCode, name: item.stationName || "" };
       setDirectStation(st);
       setDirectTrain(null);
-      loadStationBoard(st, "live", 2, getIstDateIso(0));
+      window.scrollTo({ top: 0, behavior: "smooth" });
       return;
     }
     const src = { code: item.fromCode, name: item.fromName };
@@ -279,13 +283,7 @@ export default function SearchTrainsPage({
     setToSt(dst);
     setDate(effectiveDate);
     setRouteMode(item.mode || "all");
-    runRouteSearch({
-      src,
-      dst,
-      targetDate: effectiveDate,
-      mode: item.mode || "all",
-      hrs: runHours,
-    });
+    window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   useEffect(() => {
@@ -462,7 +460,12 @@ export default function SearchTrainsPage({
                   <div className="h-px flex-1 bg-[var(--border-soft)]" />
                 </div>
 
-                <div className="rd-card p-4 sm:p-5 space-y-3.5">
+                <div
+                  className="rd-card p-4 sm:p-5 space-y-3.5"
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" && !e.defaultPrevented) handleDirectLookup();
+                  }}
+                >
                   <div className="text-[13px] font-extrabold text-[var(--text-primary)]">
                     Search by Train or Station
                   </div>

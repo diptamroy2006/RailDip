@@ -139,41 +139,32 @@ export default function App() {
     if (item.kind === "journey") {
       clearPageState("journey_page");
       navigateTo("journey", {
-        subview: "results",
+        subview: "input",
         launchPreset: { ...item.data, _ts: Date.now() },
       });
       return;
     }
     if (item.kind === "search") {
-      if (item.data.type === "train") {
-        setQuickScheduleTrain(item.data.trainNo);
-        return;
-      }
-      if (item.data.type === "station") {
-        setLiveStationModal({
-          code: item.data.stationCode,
-          name: item.data.stationName,
-        });
-        return;
-      }
       clearPageState("search_page");
       navigateTo("search", {
-        subview: "results",
+        subview: "input",
         launchPreset: { ...item.data, _ts: Date.now() },
       });
       return;
     }
     if (item.kind === "pnr") {
       clearPageState("pnr_page");
-      navigateTo("pnr", { launchPreset: { pnr: item.data.pnr, _ts: Date.now() } });
+      navigateTo("pnr", {
+        subview: "input",
+        launchPreset: { pnr: item.data.pnr, _ts: Date.now() },
+      });
       return;
     }
     if (item.kind === "track") {
-      openTrackFromAnyCard({
-        trainNo: item.data.trainNo,
-        trainName: item.data.trainName,
-        date: getIstDateIso(0),
-        fallbackLastRun: true,
+      clearPageState("track_page");
+      navigateTo("track", {
+        subview: "input",
+        launchPreset: { ...item.data, _ts: Date.now() },
       });
     }
   };
@@ -235,6 +226,7 @@ export default function App() {
           activeSubview={nav.subview}
           onSubviewChange={handleSubviewChange}
           initialParams={nav.trackParams}
+          launchPreset={nav.launchPreset}
           onBack={goBack}
           onToast={showToast}
         />

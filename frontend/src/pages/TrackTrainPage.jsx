@@ -422,6 +422,7 @@ export default function TrackTrainPage({
   onSubviewChange,
   initialParams,
   onBack,
+  launchPreset,
   onToast,
 }) {
   const saved = useMemo(() => loadPageState(SESSION_KEY, null), []);
@@ -482,6 +483,7 @@ export default function TrackTrainPage({
   const [coachOpen, setCoachOpen] = useState(false);
   const [mapOpen, setMapOpen] = useState(false);
   const [recents, setRecents] = useState(() => storage.getRecentTrack());
+  const handledPresetRef = useRef(null);
 
   const activeAnchorRef = useRef(null);
   const dateTriggerRef = useRef(null);
@@ -666,6 +668,24 @@ export default function TrackTrainPage({
       });
     }
   }, [initialParams?._ts]);
+
+  const fillFromRecent = (r) => {
+    if (!r?.trainNo) return;
+    const tr = { train_no: r.trainNo, train_name: r.trainName || "" };
+    setView("input");
+    setSelectedTrain(tr);
+    setDate(getIstDateIso(0));
+    setError("");
+    hydrateTrainMeta(tr);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  useEffect(() => {
+    if (launchPreset?._ts && launchPreset._ts !== handledPresetRef.current && launchPreset.trainNo) {
+      handledPresetRef.current = launchPreset._ts;
+      fillFromRecent(launchPreset);
+    }
+  }, [launchPreset?._ts]);
 
   useEffect(() => {
     if (view !== "live" || !liveData || scrollNonce === 0) return;
@@ -875,7 +895,12 @@ export default function TrackTrainPage({
 
           <div className="rd-container px-4">
             <div className="grid grid-cols-1 lg:grid-cols-[1.1fr_1fr] gap-5 items-start">
-              <div className="rd-card p-4 sm:p-5 space-y-3.5">
+              <div
+                className="rd-card p-4 sm:p-5 space-y-3.5"
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" && !e.defaultPrevented) fetchLive({ silent: false });
+                }}
+              >
                 <AutocompleteInput
                   mode="train"
                   label="Train Number / Name"
@@ -1017,17 +1042,7 @@ export default function TrackTrainPage({
                       {recents.map((r) => (
                         <div
                           key={r.trainNo}
-                          onClick={() =>
-                            fetchLive({
-                              trainNo: r.trainNo,
-                              trainName: r.trainName,
-                              targetDate: getIstDateIso(0),
-                              stationCode: "",
-                              destCode: "",
-                              fallbackLastRun: true,
-                              silent: false,
-                            })
-                          }
+                          onClick={() => fillFromRecent(r)}
                           className="rd-card w-full px-3.5 py-2.5 flex items-center justify-between gap-2 hover:border-[var(--maroon-800)] transition cursor-pointer"
                         >
                           <div className="min-w-0">
@@ -1046,7 +1061,7 @@ export default function TrackTrainPage({
 
                           <div className="flex items-center gap-1.5 shrink-0">
                             <span className="text-[11px] font-bold text-[var(--teal-700)]">
-                              Track →
+                              Fill →
                             </span>
                             <button
                               type="button"

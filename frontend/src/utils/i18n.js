@@ -6,6 +6,7 @@ export const LANGUAGES = [
 
 const DICT = {
   en: {
+    midnight: "Welcome to RailDip!",
     morning: "Good Morning!",
     afternoon: "Good Afternoon!",
     evening: "Good Evening!",
@@ -16,6 +17,7 @@ const DICT = {
     trackTrain: "Track Your Train",
     moreOfferings: "More Offerings",
     liveStation: "Live Station",
+    chartVacancy: "Chart Vacancy",
     coachPosition: "Coach Position",
     trainSchedule: "Train Schedule",
     stationMap: "Station Map",
@@ -27,12 +29,14 @@ const DICT = {
     heroTrack: "Spot your train",
     language: "Language",
     darkTheme: "Dark Theme",
+    settings: "Settings",
     faqs: "FAQs",
     helpSupport: "Help & Support",
     about: "About RailDip",
     shareApp: "Share RailDip",
   },
   hi: {
+    midnight: "RailDip में आपका स्वागत है!",
     morning: "सुप्रभात!",
     afternoon: "नमस्कार!",
     evening: "शुभ संध्या!",
@@ -43,6 +47,7 @@ const DICT = {
     trackTrain: "ट्रेन ट्रैक करें",
     moreOfferings: "अन्य सेवाएँ",
     liveStation: "लाइव स्टेशन",
+    chartVacancy: "चार्ट वैकेंसी",
     coachPosition: "कोच स्थिति",
     trainSchedule: "ट्रेन समय-सारणी",
     stationMap: "स्टेशन मैप",
@@ -54,12 +59,14 @@ const DICT = {
     heroTrack: "अपनी ट्रेन स्पॉट करें",
     language: "भाषा",
     darkTheme: "डार्क थीम",
+    settings: "सेटिंग्स",
     faqs: "सामान्य प्रश्न (FAQs)",
     helpSupport: "सहायता एवं समर्थन",
     about: "RailDip के बारे में",
     shareApp: "RailDip शेयर करें",
   },
   bn: {
+    midnight: "RailDip-এ স্বাগতম!",
     morning: "সুপ্রভাত!",
     afternoon: "শুভ অপরাহ্ণ!",
     evening: "শুভ সন্ধ্যা!",
@@ -70,6 +77,7 @@ const DICT = {
     trackTrain: "ট্রেন ট্র্যাক করুন",
     moreOfferings: "অন্যান্য পরিষেবা",
     liveStation: "লাইভ স্টেশন",
+    chartVacancy: "চার্ট ভ্যাকেন্সি",
     coachPosition: "কোচ পজিশন",
     trainSchedule: "ট্রেনের সময়সূচি",
     stationMap: "স্টেশন ম্যাপ",
@@ -81,6 +89,7 @@ const DICT = {
     heroTrack: "আপনার ট্রেন খুঁজুন",
     language: "ভাষা",
     darkTheme: "ডার্ক থিম",
+    settings: "সেটিংস",
     faqs: "সাধারণ প্রশ্ন (FAQs)",
     helpSupport: "সাহায্য ও সাপোর্ট",
     about: "RailDip সম্পর্কে",
@@ -94,6 +103,7 @@ export function t(lang, key) {
 
 export function getTimeGreeting(lang = "en") {
   const hr = new Date().getHours();
+  if (hr < 5) return t(lang, "midnight");
   if (hr < 12) return t(lang, "morning");
   if (hr < 17) return t(lang, "afternoon");
   return t(lang, "evening");

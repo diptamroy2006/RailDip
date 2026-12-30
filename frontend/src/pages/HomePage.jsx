@@ -75,7 +75,7 @@ export default function HomePage({
     },
     {
       id: "chart_vacancy",
-      label: "Chart Vacancy",
+      label: t(lang, "chartVacancy"),
       icon: ClipboardList,
       bg: "var(--teal-100)",
       color: "var(--teal-700)",

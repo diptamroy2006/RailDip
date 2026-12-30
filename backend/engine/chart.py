@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import time
 from typing import Any, Dict, List, Optional
 
 
@@ -84,7 +85,13 @@ def _normalize_chart(raw: Dict[str, Any], chart_type_used: int) -> Dict[str, Any
         class_counts[cls_code] = class_counts.get(cls_code, 0) + len(extracted)
         berths.extend(extracted)
 
-    berths.sort(key=lambda b: (b["class_code"], b["coach"], int(b["berth_no"]) if b["berth_no"].isdigit() else 9999))
+    berths.sort(
+        key=lambda b: (
+            b["class_code"],
+            b["coach"],
+            int(b["berth_no"]) if b["berth_no"].isdigit() else 9999,
+        )
+    )
 
     classes_summary = [
         {"class_code": cls, "vacant_count": class_counts.get(cls, 0)}
@@ -111,6 +118,27 @@ def _normalize_chart(raw: Dict[str, Any], chart_type_used: int) -> Dict[str, Any
     }
 
 
+def _friendly_irctc_error(msg: str, train_no: str, station: str) -> Optional[str]:
+    low = msg.lower()
+    if "chart unavailable for" in low:
+        reason = msg.split(":", 1)[-1].strip()
+        rlow = reason.lower()
+        if not reason or "not prepared" in rlow or "chart" in rlow:
+            return (
+                f"Reservation chart is not prepared yet for train {train_no} from {station}. "
+                "The first chart is normally prepared about 4 hours before departure."
+            )
+        if len(reason) <= 180 and "http" not in rlow:
+            return f"IRCTC: {reason}"
+        return f"Reservation chart is unavailable for train {train_no} from {station} on this date."
+    if "not prepared" in low or "no record" in low:
+        return (
+            f"Reservation chart is not prepared yet for train {train_no} from {station}. "
+            "The first chart is normally prepared about 4 hours before departure."
+        )
+    return None
+
+
 def fetch_chart_vacancy(
     train_no: str,
     boarding_station: str,
@@ -123,29 +151,39 @@ def fetch_chart_vacancy(
     clean_station = str(boarding_station).strip().upper()
     preferred_type = chart_type if chart_type in (1, 2) else 2
 
-    try:
-        raw = irctc_reservation_chart(
-            train_no=clean_train,
-            boarding_station=clean_station,
-            journey_date=journey_date,
-            timeout=20,
-            include_vacant_berths=True,
-            include_coach_layout=False,
-            chart_type=preferred_type,
-        )
-    except IRCTCError as exc:
-        msg = str(exc)
-        low = msg.lower()
-        if "not prepared" in low or "unavailable" in low or "chart" in low or "no record" in low:
-            raise ValueError(
-                f"Reservation chart is not prepared yet for train {clean_train} from {clean_station}. "
-                "The first chart is normally prepared about 4 hours before departure."
+    raw = None
+    last_exc: Optional[Exception] = None
+    for attempt in range(2):
+        try:
+            raw = irctc_reservation_chart(
+                train_no=clean_train,
+                boarding_station=clean_station,
+                journey_date=journey_date,
+                timeout=18,
+                include_vacant_berths=True,
+                include_coach_layout=False,
+                chart_type=preferred_type,
             )
-        raise RuntimeError("IRCTC chart service is temporarily unavailable.")
+            break
+        except IRCTCError as exc:
+            friendly = _friendly_irctc_error(str(exc), clean_train, clean_station)
+            if friendly:
+                raise ValueError(friendly)
+            last_exc = exc
+            if attempt == 0:
+                time.sleep(0.8)
+        except Exception as exc:
+            last_exc = exc
+            if attempt == 0:
+                time.sleep(0.8)
+
+    if raw is None:
+        raise RuntimeError(
+            "IRCTC chart server is busy or did not respond. Please tap Check Vacant Berths again."
+        ) from last_exc
 
     normalized = _normalize_chart(raw, preferred_type)
 
-    # If Chart 2 returned zero vacant berths and only Chart 1 is ready, retry with Chart 1
     if (
         chart_type is None
         and preferred_type == 2
@@ -158,7 +196,7 @@ def fetch_chart_vacancy(
                 train_no=clean_train,
                 boarding_station=clean_station,
                 journey_date=journey_date,
-                timeout=20,
+                timeout=18,
                 include_vacant_berths=True,
                 include_coach_layout=False,
                 chart_type=1,

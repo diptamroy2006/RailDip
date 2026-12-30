@@ -288,6 +288,7 @@ export default function App() {
         onToggleTheme={() => setTheme((p) => (p === "dark" ? "light" : "dark"))}
         lang={lang}
         onChangeLang={setLang}
+        onOpenRecentItem={handleOpenRecentFromHome}
         onToast={showToast}
       />
 

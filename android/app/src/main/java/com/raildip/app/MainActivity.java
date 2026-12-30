@@ -16,6 +16,7 @@ import android.animation.ValueAnimator;
 import android.graphics.Bitmap;
 import android.graphics.drawable.GradientDrawable;
 import android.graphics.Color;
+import android.graphics.Outline;
 import android.graphics.Typeface;
 import android.net.Uri;
 import android.net.http.SslError;
@@ -28,6 +29,7 @@ import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.ViewOutlineProvider;
 import android.view.animation.AccelerateDecelerateInterpolator;
 import android.webkit.GeolocationPermissions;
 import android.webkit.JavascriptInterface;
@@ -53,6 +55,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.app.ActivityCompat;
 import androidx.core.content.ContextCompat;
 import androidx.core.content.FileProvider;
+import androidx.core.content.res.ResourcesCompat;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
@@ -89,7 +92,7 @@ import javax.crypto.spec.GCMParameterSpec;
 public class MainActivity extends AppCompatActivity {
     private static final int REQ_LOCATION = 1001;
     private static final int DEFAULT_PORT = 18765;
-    private static final int MAX_PREF_VALUE_LEN = 65536;
+    private static final int MAX_PREF_VALUE_LEN = 262144;
     private static final String KEYSTORE_ALIAS = "raildip_pnr_aes_key";
     private static final String ENC_PREFIX = "enc_v1:";
 
@@ -103,6 +106,7 @@ public class MainActivity extends AppCompatActivity {
     ));
 
     private WebView webView;
+    private FrameLayout rootLayout;
     private LinearLayout loadingLayout;
     private TextView statusText;
     private FrameLayout splashTrack;
@@ -182,7 +186,8 @@ public class MainActivity extends AppCompatActivity {
         WebView.setWebContentsDebuggingEnabled(false);
 
         FrameLayout root = new FrameLayout(this);
-        root.setBackgroundColor(Color.parseColor("#F5F0EB"));
+        rootLayout = root;
+        root.setBackgroundColor(Color.parseColor("#5C1222"));
         root.setFilterTouchesWhenObscured(true);
 
         LinearLayout contentColumn = new LinearLayout(this);
@@ -364,70 +369,111 @@ public class MainActivity extends AppCompatActivity {
         contentColumn.addView(webView, new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
 
-        // Branded animated cold-start splash screen
+        // Branded animated cold-start splash screen (diagonal corner-to-corner sheen, zero loading copy)
         loadingLayout = new LinearLayout(this);
         loadingLayout.setOrientation(LinearLayout.VERTICAL);
         loadingLayout.setGravity(Gravity.CENTER);
         GradientDrawable splashBg = new GradientDrawable(
-                GradientDrawable.Orientation.TOP_BOTTOM,
+                GradientDrawable.Orientation.TL_BR,
                 new int[]{
-                        Color.parseColor("#7A1B2F"),
+                        Color.parseColor("#881D34"),
                         Color.parseColor("#5C1222"),
-                        Color.parseColor("#3B0A15")
+                        Color.parseColor("#2B0710")
                 }
         );
         loadingLayout.setBackground(splashBg);
         loadingLayout.setPadding(dp(32), dp(32), dp(32), dp(32));
 
         FrameLayout logoStage = new FrameLayout(this);
-        LinearLayout.LayoutParams stageLp = new LinearLayout.LayoutParams(dp(148), dp(148));
+        LinearLayout.LayoutParams stageLp = new LinearLayout.LayoutParams(dp(156), dp(156));
         stageLp.bottomMargin = dp(14);
 
         View pulseRing = new View(this);
         GradientDrawable ringBg = new GradientDrawable();
         ringBg.setShape(GradientDrawable.OVAL);
-        ringBg.setColor(Color.parseColor("#24F2C15A"));
-        ringBg.setStroke(dp(1), Color.parseColor("#55F2C15A"));
+        ringBg.setColor(Color.parseColor("#1EF2C15A"));
+        ringBg.setStroke(dp(1), Color.parseColor("#4DF2C15A"));
         pulseRing.setBackground(ringBg);
-        FrameLayout.LayoutParams ringLp = new FrameLayout.LayoutParams(dp(136), dp(136), Gravity.CENTER);
-        logoStage.addView(pulseRing, ringLp);
+        logoStage.addView(pulseRing, new FrameLayout.LayoutParams(dp(144), dp(144), Gravity.CENTER));
+
+        int cardSize = dp(112);
+        int cornerPx = dp(26);
+        FrameLayout logoCard = new FrameLayout(this);
+        GradientDrawable cardBg = new GradientDrawable();
+        cardBg.setCornerRadius(cornerPx);
+        cardBg.setColor(Color.parseColor("#6E1427"));
+        logoCard.setBackground(cardBg);
+        logoCard.setElevation(dp(8));
+        logoCard.setOutlineProvider(new ViewOutlineProvider() {
+            @Override
+            public void getOutline(View view, Outline outline) {
+                outline.setRoundRect(0, 0, view.getWidth(), view.getHeight(), cornerPx);
+            }
+        });
+        logoCard.setClipToOutline(true);
 
         ImageView splashLogo = new ImageView(this);
         splashLogo.setImageResource(R.drawable.splash_logo);
-        splashLogo.setScaleType(ImageView.ScaleType.FIT_CENTER);
-        FrameLayout.LayoutParams logoLp = new FrameLayout.LayoutParams(dp(106), dp(106), Gravity.CENTER);
-        logoStage.addView(splashLogo, logoLp);
+        splashLogo.setScaleType(ImageView.ScaleType.CENTER_CROP);
+        logoCard.addView(splashLogo, new FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+
+        View shineBeam = new View(this);
+        GradientDrawable shineBg = new GradientDrawable(
+                GradientDrawable.Orientation.LEFT_RIGHT,
+                new int[]{
+                        Color.TRANSPARENT,
+                        Color.parseColor("#70FFF5D6"),
+                        Color.TRANSPARENT
+                }
+        );
+        shineBeam.setBackground(shineBg);
+        shineBeam.setRotation(-32f);
+        logoCard.addView(shineBeam, new FrameLayout.LayoutParams(dp(44), dp(190), Gravity.CENTER));
+
+        logoStage.addView(logoCard, new FrameLayout.LayoutParams(cardSize, cardSize, Gravity.CENTER));
         loadingLayout.addView(logoStage, stageLp);
+
+        Typeface jerseyFont = ResourcesCompat.getFont(this, R.font.jersey_15);
 
         TextView titleText = new TextView(this);
         titleText.setText("RailDip");
+        if (jerseyFont != null) titleText.setTypeface(jerseyFont);
         titleText.setTextColor(Color.parseColor("#FFFAF4"));
-        titleText.setTextSize(TypedValue.COMPLEX_UNIT_SP, 28f);
-        titleText.setTypeface(Typeface.DEFAULT_BOLD);
-        titleText.setLetterSpacing(0.02f);
+        titleText.setTextSize(TypedValue.COMPLEX_UNIT_SP, 29f);
+        if (jerseyFont == null) titleText.setTypeface(Typeface.DEFAULT_BOLD);
+        titleText.setLetterSpacing(0.025f);
         titleText.setGravity(Gravity.CENTER);
         loadingLayout.addView(titleText);
 
         TextView subText = new TextView(this);
         subText.setText("Indian Railways Companion");
+        if (jerseyFont != null) subText.setTypeface(jerseyFont);
         subText.setTextColor(Color.parseColor("#F0D3B8"));
         subText.setTextSize(TypedValue.COMPLEX_UNIT_SP, 13f);
         subText.setGravity(Gravity.CENTER);
         LinearLayout.LayoutParams subLp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
         subLp.topMargin = dp(4);
-        subLp.bottomMargin = dp(26);
+        subLp.bottomMargin = dp(28);
         loadingLayout.addView(subText, subLp);
 
-        int trackWidth = dp(164);
-        int runnerWidth = dp(56);
-        int trackHeight = dp(4);
+        int trackWidth = dp(176);
+        int runnerWidth = dp(72);
+        int trackHeight = dp(3);
 
         splashTrack = new FrameLayout(this);
         GradientDrawable trackBg = new GradientDrawable();
         trackBg.setCornerRadius(dp(99));
-        trackBg.setColor(Color.parseColor("#2EFFFFFF"));
+        trackBg.setColor(Color.parseColor("#24FFFFFF"));
         splashTrack.setBackground(trackBg);
+        splashTrack.setOutlineProvider(new ViewOutlineProvider() {
+            @Override
+            public void getOutline(View view, Outline outline) {
+                outline.setRoundRect(0, 0, view.getWidth(), view.getHeight(), dp(99));
+            }
+        });
+        splashTrack.setClipToOutline(true);
         LinearLayout.LayoutParams trackLp = new LinearLayout.LayoutParams(trackWidth, trackHeight);
         loadingLayout.addView(splashTrack, trackLp);
 
@@ -435,26 +481,34 @@ public class MainActivity extends AppCompatActivity {
         GradientDrawable runnerBg = new GradientDrawable(
                 GradientDrawable.Orientation.LEFT_RIGHT,
                 new int[]{
-                        Color.parseColor("#D99B2E"),
-                        Color.parseColor("#FFE49E"),
-                        Color.parseColor("#D99B2E")
+                        Color.TRANSPARENT,
+                        Color.parseColor("#F5C869"),
+                        Color.parseColor("#FFF4CC"),
+                        Color.parseColor("#F5C869"),
+                        Color.TRANSPARENT
                 }
         );
-        runnerBg.setCornerRadius(dp(99));
         goldRunner.setBackground(runnerBg);
         splashTrack.addView(goldRunner, new FrameLayout.LayoutParams(runnerWidth, trackHeight));
 
         statusText = new TextView(this);
         statusText.setText("");
-        statusText.setTextColor(Color.parseColor("#B8FFFFFF"));
-        statusText.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12f);
+        if (jerseyFont != null) statusText.setTypeface(jerseyFont);
+        statusText.setVisibility(View.GONE);
+        statusText.setTextColor(Color.parseColor("#EED6C4"));
+        statusText.setTextSize(TypedValue.COMPLEX_UNIT_SP, 12.5f);
         statusText.setGravity(Gravity.CENTER);
         LinearLayout.LayoutParams statusLp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT);
-        statusLp.topMargin = dp(14);
+        statusLp.topMargin = dp(16);
         loadingLayout.addView(statusText, statusLp);
 
-        startSplashAnimation(pulseRing, splashLogo, goldRunner, trackWidth - runnerWidth);
+        logoCard.setAlpha(0f);
+        logoCard.setScaleX(0.92f);
+        logoCard.setScaleY(0.92f);
+        logoCard.animate().alpha(1f).scaleX(1f).scaleY(1f).setDuration(280L).start();
+
+        startSplashAnimation(pulseRing, shineBeam, goldRunner, trackWidth, runnerWidth);
 
         root.addView(contentColumn, new FrameLayout.LayoutParams(
                 FrameLayout.LayoutParams.MATCH_PARENT,
@@ -467,8 +521,9 @@ public class MainActivity extends AppCompatActivity {
 
         insetsController =
                 WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView());
-        insetsController.setAppearanceLightStatusBars(false);
-        insetsController.setAppearanceLightNavigationBars(true);
+        SharedPreferences initPrefs = getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
+        boolean savedDark = "dark".equals(initPrefs.getString("raildip_theme", "light"));
+        applyNativeTheme(savedDark);
 
         ViewCompat.setOnApplyWindowInsetsListener(root, (v, windowInsets) -> {
             Insets sys = windowInsets.getInsets(
@@ -593,35 +648,63 @@ public class MainActivity extends AppCompatActivity {
         }
     }
 
-    private void startSplashAnimation(View pulseRing, View logo, View runner, int travelPx) {
-        ObjectAnimator ringScaleX = ObjectAnimator.ofFloat(pulseRing, View.SCALE_X, 0.92f, 1.12f);
-        ringScaleX.setDuration(1000L);
+    @SuppressWarnings("deprecation")
+    private void applyNativeTheme(boolean isDark) {
+        int bgColor = Color.parseColor(isDark ? "#120C0E" : "#FAF5EE");
+        getWindow().setStatusBarColor(Color.TRANSPARENT);
+        getWindow().setNavigationBarColor(Color.TRANSPARENT);
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            getWindow().setNavigationBarContrastEnforced(false);
+        }
+        getWindow().getDecorView().setBackgroundColor(bgColor);
+        if (rootLayout != null) {
+            rootLayout.setBackgroundColor(bgColor);
+        }
+        if (webView != null) {
+            webView.setBackgroundColor(bgColor);
+        }
+        if (insetsController != null) {
+            insetsController.setAppearanceLightStatusBars(false);
+            insetsController.setAppearanceLightNavigationBars(!isDark);
+        }
+    }
+
+    private void startSplashAnimation(View pulseRing, View shineBeam, View runner, int trackWidth, int runnerWidth) {
+        ObjectAnimator ringScaleX = ObjectAnimator.ofFloat(pulseRing, View.SCALE_X, 0.94f, 1.14f);
+        ringScaleX.setDuration(1150L);
         ringScaleX.setRepeatCount(ValueAnimator.INFINITE);
         ringScaleX.setRepeatMode(ValueAnimator.REVERSE);
 
-        ObjectAnimator ringScaleY = ObjectAnimator.ofFloat(pulseRing, View.SCALE_Y, 0.92f, 1.12f);
-        ringScaleY.setDuration(1000L);
+        ObjectAnimator ringScaleY = ObjectAnimator.ofFloat(pulseRing, View.SCALE_Y, 0.94f, 1.14f);
+        ringScaleY.setDuration(1150L);
         ringScaleY.setRepeatCount(ValueAnimator.INFINITE);
         ringScaleY.setRepeatMode(ValueAnimator.REVERSE);
 
-        ObjectAnimator ringAlpha = ObjectAnimator.ofFloat(pulseRing, View.ALPHA, 0.65f, 0.2f);
-        ringAlpha.setDuration(1000L);
+        ObjectAnimator ringAlpha = ObjectAnimator.ofFloat(pulseRing, View.ALPHA, 0.65f, 0.14f);
+        ringAlpha.setDuration(1150L);
         ringAlpha.setRepeatCount(ValueAnimator.INFINITE);
         ringAlpha.setRepeatMode(ValueAnimator.REVERSE);
 
-        ObjectAnimator logoFloat = ObjectAnimator.ofFloat(logo, View.TRANSLATION_Y, 0f, -dp(4));
-        logoFloat.setDuration(1000L);
-        logoFloat.setRepeatCount(ValueAnimator.INFINITE);
-        logoFloat.setRepeatMode(ValueAnimator.REVERSE);
+        float sweepSpan = dp(128);
+        ObjectAnimator shineX = ObjectAnimator.ofFloat(shineBeam, View.TRANSLATION_X, -sweepSpan, sweepSpan);
+        shineX.setDuration(1250L);
+        shineX.setRepeatCount(ValueAnimator.INFINITE);
+        shineX.setRepeatMode(ValueAnimator.RESTART);
 
-        ObjectAnimator slide = ObjectAnimator.ofFloat(runner, View.TRANSLATION_X, 0f, (float) travelPx);
-        slide.setDuration(750L);
-        slide.setRepeatCount(ValueAnimator.INFINITE);
-        slide.setRepeatMode(ValueAnimator.REVERSE);
+        ObjectAnimator shineY = ObjectAnimator.ofFloat(shineBeam, View.TRANSLATION_Y, -sweepSpan * 0.55f, sweepSpan * 0.55f);
+        shineY.setDuration(1250L);
+        shineY.setRepeatCount(ValueAnimator.INFINITE);
+        shineY.setRepeatMode(ValueAnimator.RESTART);
+
+        ObjectAnimator runnerGlide = ObjectAnimator.ofFloat(
+                runner, View.TRANSLATION_X, (float) -runnerWidth, (float) trackWidth);
+        runnerGlide.setDuration(1050L);
+        runnerGlide.setRepeatCount(ValueAnimator.INFINITE);
+        runnerGlide.setRepeatMode(ValueAnimator.RESTART);
 
         splashAnimator = new AnimatorSet();
         splashAnimator.setInterpolator(new AccelerateDecelerateInterpolator());
-        splashAnimator.playTogether(ringScaleX, ringScaleY, ringAlpha, logoFloat, slide);
+        splashAnimator.playTogether(ringScaleX, ringScaleY, ringAlpha, shineX, shineY, runnerGlide);
         splashAnimator.start();
     }
 
@@ -662,6 +745,7 @@ public class MainActivity extends AppCompatActivity {
                 runOnUiThread(() -> {
                     stopSplashAnimation();
                     if (splashTrack != null) splashTrack.setVisibility(View.GONE);
+                    statusText.setVisibility(View.VISIBLE);
                     statusText.setText("Unable to start RailDip. Please reopen the app.");
                 });
             }
@@ -678,7 +762,7 @@ public class MainActivity extends AppCompatActivity {
         String currentStamp = readTextFile(marker);
 
         if (!expectedStamp.equals(currentStamp) || !dbFile.exists()) {
-            runOnUiThread(() -> statusText.setText("Setting up offline timetable (first launch)..."));
+            // Keep splash clean without technical setup text
             File stagingDir = new File(getFilesDir(), "raildip_data_staging");
             deleteRecursive(stagingDir);
             if (!stagingDir.mkdirs()) {
@@ -857,11 +941,7 @@ public class MainActivity extends AppCompatActivity {
         @JavascriptInterface
         public void setDarkMode(boolean isDark) {
             if (!isTrustedOrigin()) return;
-            runOnUiThread(() -> {
-                if (insetsController != null) {
-                    insetsController.setAppearanceLightNavigationBars(!isDark);
-                }
-            });
+            runOnUiThread(() -> applyNativeTheme(isDark));
         }
 
         @JavascriptInterface

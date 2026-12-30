@@ -1,16 +1,19 @@
 import { useEffect, useRef, useState } from "react";
 import {
+  AlertTriangle,
   ArrowLeft,
   Bug,
   CheckCircle2,
   ChevronDown,
   ChevronRight,
+  Compass,
   Copy,
   Download,
   FileText,
   Globe,
   Headphones,
   HelpCircle,
+  History,
   ImagePlus,
   Info,
   Loader2,
@@ -18,14 +21,16 @@ import {
   MessageSquare,
   Moon,
   Paperclip,
+  Radio,
   RefreshCw,
+  Search,
   Send,
   Settings,
   Share2,
   Sun,
+  Ticket,
   X,
 } from "lucide-react";
-import innerHeaderImg from "../assets/inner_header.jpg";
 import logoImg from "../assets/logo.png";
 import {
   ALLOWED_DOWNLOAD_PREFIX,
@@ -40,11 +45,12 @@ import {
   openSafeExternalUrl,
 } from "../utils/appInfo";
 import { shareText } from "../utils/format";
-import { LANGUAGES, getTimeGreeting, t } from "../utils/i18n";
+import { LANGUAGES, t } from "../utils/i18n";
+import { storage } from "../utils/storage";
 
 const MAX_FILES = 5;
-const MAX_ISSUE_BYTES = 5 * 1024 * 1024; // 5 MB for Report Issue
-const MAX_FEEDBACK_BYTES = 15 * 1024 * 1024; // 15 MB for Send Feedback
+const MAX_ISSUE_BYTES = 5 * 1024 * 1024;
+const MAX_FEEDBACK_BYTES = 15 * 1024 * 1024;
 
 const ALLOWED_ISSUE_MIMES = new Set(["image/png", "image/jpeg", "image/webp"]);
 const ALLOWED_FEEDBACK_MIMES = new Set([
@@ -97,7 +103,7 @@ const FAQ_ITEMS = [
   },
   {
     q: "Where is my search history and PNR data stored?",
-    a: "Everything stays strictly on your device—RailDip has no user accounts or cloud tracking. On Android, your saved PNR history is encrypted with hardware-backed Android Keystore (AES-256-GCM). You can delete any individual entry anytime using its X button.",
+    a: "Everything stays strictly on your device—RailDip has no user accounts or cloud tracking. Recent searches are retained for up to 30 days even across app updates, and saved PNR history is encrypted on Android via Android Keystore (AES-256-GCM).",
   },
   {
     q: "How does Nearest Station and Station Map work?",
@@ -108,8 +114,8 @@ const FAQ_ITEMS = [
     a: "Yes. Open Coach Position from More Offerings (or from inside any train card or PNR view) to see coach ordering from the locomotive along with class and berth layouts.",
   },
   {
-    q: "How do I switch between Dark Theme and Light Theme or change language?",
-    a: "Open the side menu and tap Settings to toggle Dark Theme. Language (English, Hindi, and Bengali) can be switched directly from the side menu.",
+    q: "How do I switch between Dark Theme, Light Theme, or change language?",
+    a: "Open the side menu and tap Settings to toggle Dark Theme or switch between English, Hindi, and Bengali.",
   },
   {
     q: "How do I update RailDip to the latest version?",
@@ -136,7 +142,7 @@ const TERMS_CLAUSES = [
   },
   {
     title: "4. Privacy & Local-Only Storage",
-    body: "RailDip requires no registration or sign-in. Your recent searches, tracked trains, language, and theme preferences remain locally on your device. On Android, saved PNR records are encrypted locally using Android Keystore. Uninstalling the app clears local app storage.",
+    body: "RailDip requires no registration or sign-in. Your recent searches (retained for up to 30 days), tracked trains, language, and theme preferences remain locally on your device. On Android, saved PNR records are encrypted locally using Android Keystore. Uninstalling the app clears local app storage.",
   },
   {
     title: "5. Location & Device Permissions",
@@ -195,6 +201,37 @@ function fileToBase64(file) {
 
 function formatMb(bytes) {
   return (bytes / (1024 * 1024)).toFixed(2);
+}
+
+function formatRecentDate(ts) {
+  if (!ts) return "Saved";
+  const d = new Date(ts);
+  if (Number.isNaN(d.getTime())) return "Saved";
+  const now = new Date();
+  const sameDay =
+    d.getFullYear() === now.getFullYear() &&
+    d.getMonth() === now.getMonth() &&
+    d.getDate() === now.getDate();
+  if (sameDay) {
+    return `Today, ${d.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}`;
+  }
+  const yest = new Date(now);
+  yest.setDate(now.getDate() - 1);
+  if (
+    d.getFullYear() === yest.getFullYear() &&
+    d.getMonth() === yest.getMonth() &&
+    d.getDate() === yest.getDate()
+  ) {
+    return "Yesterday";
+  }
+  return d.toLocaleDateString([], { day: "numeric", month: "short" });
+}
+
+function recentKindIcon(kind) {
+  if (kind === "journey") return <Compass className="w-4 h-4 text-[var(--maroon-800)]" />;
+  if (kind === "pnr") return <Ticket className="w-4 h-4 text-[var(--gold-600)]" />;
+  if (kind === "track") return <Radio className="w-4 h-4 text-[var(--slate-700)]" />;
+  return <Search className="w-4 h-4 text-[var(--teal-700)]" />;
 }
 
 function InfoDialog({ title, onClose, onBack, children }) {
@@ -536,18 +573,30 @@ export default function SidebarDrawer({
   onToggleTheme,
   lang,
   onChangeLang,
+  onOpenRecentItem,
   onToast,
 }) {
-  // "settings" | "faqs" | "help" | "terms" | "about" | "update" | "issue" | "feedback" | null
+  // "recents" | "settings" | "faqs" | "help" | "terms" | "about" | "update" | "issue" | "feedback" | null
   const [modal, setModal] = useState(null);
   const [openFaq, setOpenFaq] = useState(0);
   const [updateState, setUpdateState] = useState({ status: "idle" });
+  const [allRecents, setAllRecents] = useState([]);
+  const [pendingDelete, setPendingDelete] = useState(null);
 
   const appVersion = getAppVersion();
 
   useEffect(() => {
+    if (modal === "recents") {
+      setAllRecents(storage.getAllRecents30Days());
+    }
+  }, [modal]);
+
+  useEffect(() => {
     const onBack = (e) => {
-      if (modal === "terms" || modal === "update") {
+      if (pendingDelete) {
+        e.preventDefault();
+        setPendingDelete(null);
+      } else if (modal === "terms" || modal === "update") {
         e.preventDefault();
         setModal("settings");
       } else if (modal) {
@@ -557,9 +606,18 @@ export default function SidebarDrawer({
     };
     window.addEventListener("raildip:back", onBack);
     return () => window.removeEventListener("raildip:back", onBack);
-  }, [modal]);
+  }, [modal, pendingDelete]);
 
   if (!open && !modal) return null;
+
+  const handleConfirmDeleteRecent = () => {
+    if (!pendingDelete) return;
+    storage.removeRecentItem(pendingDelete);
+    setAllRecents(storage.getAllRecents30Days());
+    setPendingDelete(null);
+    window.dispatchEvent(new CustomEvent("raildip:recents-updated"));
+    onToast?.("Search removed from history");
+  };
 
   const handleShare = async () => {
     onClose();
@@ -638,76 +696,55 @@ export default function SidebarDrawer({
             className="rd-drawer-in w-[82%] max-w-[330px] h-full bg-[var(--bg-surface)] border-l border-[var(--border-soft)] flex flex-col overflow-hidden"
             style={{ boxShadow: "var(--shadow-pop)" }}
           >
-            {/* Inner-Card Style Blended Top Hero Banner */}
-            <div className="relative overflow-hidden border-b border-[var(--border-soft)] bg-[var(--bg-canvas)] shrink-0">
-              <div className="px-4 pt-5 pb-4 relative min-h-[132px] flex items-end">
-                {/* Blended train-at-platform artwork */}
-                <div className="absolute right-0 top-0 bottom-0 w-[68%] pointer-events-none select-none overflow-hidden">
+            {/* Original Maroon Shine Top Header */}
+            <div className="rd-header-shine px-4 py-4 flex items-center justify-between gap-2 shrink-0">
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-[10px] bg-white/15 border border-white/20 flex items-center justify-center">
                   <img
-                    src={innerHeaderImg}
-                    alt=""
-                    aria-hidden="true"
-                    className="w-full h-full object-cover object-right rd-hero-blend"
+                    src={logoImg}
+                    alt="RailDip"
+                    className="w-7 h-7 object-contain drop-shadow-[0_2px_6px_rgba(253,230,138,0.45)]"
                   />
                 </div>
-
-                {/* Close Button */}
-                <button
-                  type="button"
-                  onClick={onClose}
-                  aria-label="Close menu"
-                  className="absolute top-3 right-3 z-20 w-8 h-8 rounded-[8px] bg-[var(--bg-surface)]/85 border border-[var(--border-soft)] text-[var(--text-primary)] hover:bg-[var(--bg-surface)] flex items-center justify-center cursor-pointer shadow-sm backdrop-blur-[2px]"
-                >
-                  <X className="w-4 h-4" />
-                </button>
-
-                {/* Left Branding & Greeting */}
-                <div className="relative z-10 max-w-[66%] space-y-1.5">
-                  <div className="w-11 h-11 rounded-[11px] bg-[var(--maroon-800)] border border-white/20 flex items-center justify-center shadow-sm">
-                    <img
-                      src={logoImg}
-                      alt="RailDip"
-                      className="w-7 h-7 object-contain drop-shadow-[0_2px_6px_rgba(253,230,138,0.45)]"
-                    />
-                  </div>
-                  <div className="text-[19px] font-extrabold leading-[1.12] tracking-[-0.02em] text-[var(--text-primary)]">
-                    {getTimeGreeting(lang)}
-                  </div>
-                  <div className="text-[11.5px] font-semibold text-[var(--text-secondary)]">
-                    RailDip • Indian Railways Helper
-                  </div>
+                <div>
+                  <div className="text-[17px] font-extrabold leading-tight">RailDip</div>
+                  <div className="text-[11px] text-[#f4d7dd]">Indian Railways Helper</div>
                 </div>
               </div>
+              <button
+                type="button"
+                onClick={onClose}
+                aria-label="Close menu"
+                className="w-8 h-8 rounded-[7px] bg-white/15 hover:bg-white/25 flex items-center justify-center cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
             </div>
 
             {/* Menu Body */}
-            <div className="flex-1 overflow-y-auto p-4 space-y-3">
-              {/* Language Switcher */}
-              <div className="rd-subcard p-3 space-y-2">
-                <div className="flex items-center gap-2 text-[12px] font-bold text-[var(--text-secondary)]">
-                  <Globe className="w-4 h-4 text-[var(--maroon-800)]" />
-                  <span>{t(lang, "language")}</span>
-                </div>
-                <div className="grid grid-cols-3 gap-1.5">
-                  {LANGUAGES.map((item) => (
-                    <button
-                      key={item.code}
-                      type="button"
-                      onClick={() => onChangeLang(item.code)}
-                      className={`py-1.5 px-1 text-[12px] ${
-                        lang === item.code ? "rd-chip rd-chip-active" : "rd-chip"
-                      }`}
-                    >
-                      {item.native}
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              <div className="h-px bg-[var(--border-soft)] my-1" />
-
-              {/* Navigation Items */}
+            <div className="flex-1 overflow-y-auto p-3.5">
               <nav className="space-y-1">
+                {/* Recent Searches (30-Day Dedicated Tab) */}
+                <button
+                  type="button"
+                  onClick={() => {
+                    onClose();
+                    setModal("recents");
+                  }}
+                  className="w-full px-3 py-2.5 rounded-[9px] hover:bg-[var(--bg-subtle)] flex items-center justify-between gap-3 transition cursor-pointer text-left"
+                >
+                  <span className="flex items-center gap-3">
+                    <span className="w-8 h-8 rounded-[7px] bg-[var(--amber-100)] text-[var(--amber-700)] flex items-center justify-center">
+                      <History className="w-4 h-4" />
+                    </span>
+                    <span className="text-[14px] font-semibold text-[var(--text-primary)]">
+                      {t(lang, "recentSearches")}
+                    </span>
+                  </span>
+                  <ChevronRight className="w-4 h-4 text-[var(--text-muted)]" />
+                </button>
+
+                {/* Settings */}
                 <button
                   type="button"
                   onClick={() => {
@@ -800,6 +837,8 @@ export default function SidebarDrawer({
                   <ChevronRight className="w-4 h-4 text-[var(--text-muted)]" />
                 </button>
 
+                <div className="h-px bg-[var(--border-soft)] my-2" />
+
                 {/* Report Issue */}
                 <button
                   type="button"
@@ -852,10 +891,147 @@ export default function SidebarDrawer({
         </div>
       )}
 
-      {/* Dedicated Settings Tab */}
+      {/* Dedicated 30-Day Recent Searches Tab */}
+      {modal === "recents" && (
+        <InfoDialog title={t(lang, "recentSearches")} onClose={() => setModal(null)}>
+          <div className="flex items-center justify-between text-[11.5px] text-[var(--text-muted)] pb-1">
+            <span>Saved locally for up to 30 days</span>
+            <span className="font-mono-num font-bold">{allRecents.length} saved</span>
+          </div>
+
+          {allRecents.length === 0 ? (
+            <div className="rd-subcard px-4 py-8 text-center space-y-1.5">
+              <History className="w-7 h-7 mx-auto text-[var(--text-muted)] opacity-60" />
+              <div className="text-[13.5px] font-bold text-[var(--text-primary)]">
+                No recent searches yet
+              </div>
+              <p className="text-[12px] text-[var(--text-muted)]">{t(lang, "noRecent")}</p>
+            </div>
+          ) : (
+            <div className="space-y-2">
+              {allRecents.map((item) => (
+                <div
+                  key={item.uid}
+                  onClick={() => {
+                    setModal(null);
+                    onOpenRecentItem?.(item);
+                  }}
+                  className="rd-subcard px-3 py-2.5 hover:border-[var(--maroon-800)] flex items-center justify-between gap-2.5 transition cursor-pointer"
+                >
+                  <div className="flex items-center gap-3 min-w-0">
+                    <div className="w-9 h-9 rounded-[8px] bg-[var(--bg-surface)] border border-[var(--border-soft)] flex items-center justify-center shrink-0">
+                      {recentKindIcon(item.kind)}
+                    </div>
+                    <div className="min-w-0">
+                      <div className="text-[13.5px] font-bold text-[var(--text-primary)] truncate">
+                        {item.label}
+                      </div>
+                      <div className="text-[11px] text-[var(--text-muted)] flex items-center gap-1.5">
+                        <span className="font-semibold">{item.sub}</span>
+                        <span>•</span>
+                        <span>{formatRecentDate(item.ts)}</span>
+                      </div>
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    aria-label={`Delete ${item.label}`}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setPendingDelete(item);
+                    }}
+                    className="w-8 h-8 rounded-[7px] text-[var(--text-muted)] hover:bg-[var(--crimson-100)] hover:text-[var(--crimson-700)] flex items-center justify-center shrink-0 cursor-pointer transition"
+                  >
+                    <X className="w-4 h-4" />
+                  </button>
+                </div>
+              ))}
+            </div>
+          )}
+        </InfoDialog>
+      )}
+
+      {/* Delete Confirmation Popup for Recent Search */}
+      {pendingDelete && (
+        <div
+          className="rd-backdrop-in fixed inset-0 z-[75] bg-black/60 backdrop-blur-[2px] flex items-center justify-center p-4"
+          onClick={() => setPendingDelete(null)}
+        >
+          <div
+            className="rd-sheet-up w-full max-w-[360px] rd-card p-5 space-y-4"
+            style={{ boxShadow: "var(--shadow-pop)" }}
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-start gap-3">
+              <div className="w-10 h-10 rounded-[9px] bg-[var(--crimson-100)] text-[var(--crimson-700)] flex items-center justify-center shrink-0">
+                <AlertTriangle className="w-5 h-5" />
+              </div>
+              <div className="min-w-0">
+                <div className="text-[15px] font-extrabold text-[var(--text-primary)]">
+                  Delete Recent Search?
+                </div>
+                <p className="text-[12.5px] text-[var(--text-secondary)] mt-1 leading-relaxed">
+                  Remove <strong className="text-[var(--text-primary)]">{pendingDelete.label}</strong>{" "}
+                  from your saved search history?
+                </p>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-2 gap-2.5">
+              <button
+                type="button"
+                onClick={() => setPendingDelete(null)}
+                className="rd-btn-secondary py-2 text-[13px] font-bold"
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                onClick={handleConfirmDeleteRecent}
+                className="py-2 rounded-[9px] bg-[var(--crimson-700)] text-white text-[13px] font-bold hover:brightness-110 transition cursor-pointer"
+              >
+                Delete
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Dedicated Settings Tab (Language, Theme, Check Updates, Terms) */}
       {modal === "settings" && (
         <InfoDialog title={t(lang, "settings")} onClose={() => setModal(null)}>
           <div className="space-y-2.5">
+            {/* Language Switcher */}
+            <div className="rd-subcard p-3.5 space-y-2.5">
+              <div className="flex items-center gap-2.5">
+                <div className="w-9 h-9 rounded-[8px] bg-[var(--maroon-100)] text-[var(--maroon-800)] flex items-center justify-center shrink-0">
+                  <Globe className="w-4 h-4" />
+                </div>
+                <div>
+                  <div className="text-[13.5px] font-bold text-[var(--text-primary)]">
+                    {t(lang, "language")}
+                  </div>
+                  <div className="text-[11.5px] text-[var(--text-muted)]">
+                    Choose your preferred app language
+                  </div>
+                </div>
+              </div>
+              <div className="grid grid-cols-3 gap-1.5">
+                {LANGUAGES.map((item) => (
+                  <button
+                    key={item.code}
+                    type="button"
+                    onClick={() => onChangeLang(item.code)}
+                    className={`py-1.5 px-1 text-[12px] ${
+                      lang === item.code ? "rd-chip rd-chip-active" : "rd-chip"
+                    }`}
+                  >
+                    {item.native}
+                  </button>
+                ))}
+              </div>
+            </div>
+
             {/* Theme Toggle */}
             <div className="rd-subcard px-3.5 py-3 flex items-center justify-between gap-3">
               <div className="flex items-center gap-3">

@@ -12,6 +12,7 @@ import {
   X,
 } from "lucide-react";
 import journeyImg from "../assets/journey_planner.jpg";
+import innerHeaderImg from "../assets/inner_header.jpg";
 import pnrImg from "../assets/pnr_status.jpg";
 import searchImg from "../assets/search_trains.jpg";
 import trackImg from "../assets/track_your_train.jpg";
@@ -53,8 +54,13 @@ export default function HomePage({
         setOfferingModal(null);
       }
     };
+    const onRecentsUpdated = () => setRecents(storage.getCombinedRecents());
+    window.addEventListener("raildip:recents-updated", onRecentsUpdated);
     window.addEventListener("raildip:back", onBack);
-    return () => window.removeEventListener("raildip:back", onBack);
+    return () => {
+      window.removeEventListener("raildip:recents-updated", onRecentsUpdated);
+      window.removeEventListener("raildip:back", onBack);
+    };
   }, [offeringModal, coachTrainNo, scheduleTrainNo]);
 
   const cards = [
@@ -133,14 +139,26 @@ export default function HomePage({
       <AppHeader isHome onOpenSidebar={onOpenSidebar} />
 
       <main className="flex-1 rd-container px-4 pt-5 pb-10 sm:pt-7">
-        {/* Time-based Greeting */}
-        <section className="mb-5 sm:mb-6">
-          <h1 className="text-[26px] sm:text-[32px] font-extrabold leading-tight tracking-[-0.025em] text-[var(--maroon-900)] dark:text-[var(--text-primary)]">
-            {getTimeGreeting(lang)}
-          </h1>
-          <p className="text-[14.5px] sm:text-[15.5px] font-medium text-[var(--text-secondary)] mt-0.5">
-            {t(lang, "subtitle")}
-          </p>
+        {/* Time-based Greeting with Blended Train Artwork */}
+        <section className="relative overflow-hidden -mx-4 px-4 mb-4 sm:mb-6">
+          <div className="relative min-h-[108px] sm:min-h-[140px] flex items-end pb-2 pt-2">
+            <div className="absolute right-0 top-0 bottom-0 w-[64%] sm:w-[58%] pointer-events-none select-none overflow-hidden">
+              <img
+                src={innerHeaderImg}
+                alt=""
+                aria-hidden="true"
+                className="w-full h-full object-cover object-right rd-hero-blend"
+              />
+            </div>
+            <div className="relative z-10 max-w-[60%] sm:max-w-[54%]">
+              <h1 className="text-[26px] sm:text-[32px] font-extrabold leading-[1.08] tracking-[-0.025em] text-[var(--maroon-900)] dark:text-[var(--text-primary)]">
+                {getTimeGreeting(lang)}
+              </h1>
+              <p className="text-[14px] sm:text-[15.5px] font-medium text-[var(--text-secondary)] mt-1">
+                {t(lang, "subtitle")}
+              </p>
+            </div>
+          </div>
         </section>
 
         {/* Responsive Grid: Stacked on Mobile, Wide 2-Column Workspace on Desktop */}

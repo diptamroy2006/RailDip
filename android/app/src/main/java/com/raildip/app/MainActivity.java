@@ -94,6 +94,7 @@ public class MainActivity extends AppCompatActivity {
     private static final int DEFAULT_PORT = 18765;
     private static final int MAX_PREF_VALUE_LEN = 262144;
     private static final String KEYSTORE_ALIAS = "raildip_pnr_aes_key";
+    private static final String PREFS_NAME = "raildip_prefs";
     private static final String ENC_PREFIX = "enc_v1:";
 
     private static final Set<String> ALLOWED_PREF_KEYS = new HashSet<>(Arrays.asList(
@@ -856,7 +857,6 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private class NativeBridge {
-        private static final String PREFS_NAME = "raildip_prefs";
 
         @JavascriptInterface
         public String getApiToken() {

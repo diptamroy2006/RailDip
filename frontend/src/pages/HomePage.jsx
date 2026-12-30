@@ -3,6 +3,7 @@ import {
   Armchair,
   Building2,
   CalendarClock,
+  ClipboardList,
   Compass,
   MapPinned,
   Radio,
@@ -15,6 +16,7 @@ import pnrImg from "../assets/pnr_status.jpg";
 import searchImg from "../assets/search_trains.jpg";
 import trackImg from "../assets/track_your_train.jpg";
 import AppHeader from "../components/AppHeader";
+import ChartVacancyModal from "../components/ChartVacancyModal";
 import { CoachModal, ScheduleModal } from "../components/Modals";
 import { QuickLookupModal, StationMapModal } from "../components/OfferingModals";
 import { getIstDateIso } from "../utils/format";
@@ -38,6 +40,23 @@ export default function HomePage({
     setRecents(storage.getCombinedRecents());
   }, []);
 
+  useEffect(() => {
+    const onBack = (e) => {
+      if (coachTrainNo) {
+        e.preventDefault();
+        setCoachTrainNo("");
+      } else if (scheduleTrainNo) {
+        e.preventDefault();
+        setScheduleTrainNo("");
+      } else if (offeringModal && offeringModal !== "chart_vacancy") {
+        e.preventDefault();
+        setOfferingModal(null);
+      }
+    };
+    window.addEventListener("raildip:back", onBack);
+    return () => window.removeEventListener("raildip:back", onBack);
+  }, [offeringModal, coachTrainNo, scheduleTrainNo]);
+
   const cards = [
     { id: "journey", title: t(lang, "journeyPlanner"), image: journeyImg },
     { id: "search", title: t(lang, "searchTrains"), image: searchImg },
@@ -53,6 +72,14 @@ export default function HomePage({
       bg: "var(--maroon-100)",
       color: "var(--maroon-800)",
       border: "var(--maroon-200)",
+    },
+    {
+      id: "chart_vacancy",
+      label: "Chart Vacancy",
+      icon: ClipboardList,
+      bg: "var(--teal-100)",
+      color: "var(--teal-700)",
+      border: "color-mix(in srgb, var(--teal-700) 24%, transparent)",
     },
     {
       id: "coach",
@@ -149,25 +176,28 @@ export default function HomePage({
                 {t(lang, "moreOfferings")}
               </h2>
 
-              <div className="grid grid-cols-4 lg:grid-cols-2 gap-2.5 sm:gap-3">
-                {offerings.map((item) => {
+              <div className="grid grid-cols-5 lg:grid-cols-2 gap-1.5 sm:gap-2.5">
+                {offerings.map((item, idx) => {
                   const Icon = item.icon;
+                  const isLastDesktop = idx === offerings.length - 1;
                   return (
                     <button
                       key={item.id}
                       type="button"
                       onClick={() => setOfferingModal(item.id)}
-                      className="rounded-[12px] p-3 flex flex-col lg:flex-row items-center lg:justify-start justify-center gap-2 lg:gap-3 text-center lg:text-left border transition hover:brightness-95 active:scale-[0.98] cursor-pointer"
+                      className={`rounded-[11px] px-1 py-2.5 sm:p-2.5 flex flex-col lg:flex-row items-center lg:justify-start justify-center gap-1.5 lg:gap-3 text-center lg:text-left border transition hover:brightness-95 active:scale-[0.97] cursor-pointer ${
+                        isLastDesktop ? "lg:col-span-2" : ""
+                      }`}
                       style={{
                         background: item.bg,
                         borderColor: item.border,
                       }}
                     >
                       <Icon
-                        className="w-6 h-6 shrink-0"
+                        className="w-5 h-5 shrink-0"
                         style={{ color: item.color }}
                       />
-                      <span className="text-[11.5px] sm:text-[13px] font-bold leading-tight text-[var(--text-primary)]">
+                      <span className="text-[10px] sm:text-[11.5px] lg:text-[13px] font-bold leading-[1.15] text-[var(--text-primary)]">
                         {item.label}
                       </span>
                     </button>
@@ -232,6 +262,10 @@ export default function HomePage({
             else setScheduleTrainNo(tr.train_no);
           }}
         />
+      )}
+
+      {offeringModal === "chart_vacancy" && (
+        <ChartVacancyModal onClose={() => setOfferingModal(null)} />
       )}
 
       {offeringModal === "map" && (

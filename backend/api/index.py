@@ -4,7 +4,7 @@ from datetime import datetime
 from pathlib import Path
 from typing import Optional
 
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import FastAPI, HTTPException, Query, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 
@@ -24,6 +24,7 @@ from engine.live import (
     fetch_trains_on_run,
     today_ist_iso,
 )
+from engine.chart import fetch_chart_vacancy
 from engine.pnr import fetch_pnr_status
 from engine.router import RailRouter
 
@@ -31,11 +32,22 @@ app = FastAPI(title="RailDip API")
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origin_regex=r"^https?://(127\.0\.0\.1|localhost)(:\d+)?$",
     allow_credentials=False,
-    allow_methods=["*"],
-    allow_headers=["*"],
+    allow_methods=["GET", "OPTIONS"],
+    allow_headers=["X-RailDip-Token", "Content-Type"],
 )
+
+
+@app.middleware("http")
+async def add_security_headers(request: Request, call_next):
+    response = await call_next(request)
+    response.headers["X-Content-Type-Options"] = "nosniff"
+    response.headers["X-Frame-Options"] = "DENY"
+    response.headers["Referrer-Policy"] = "no-referrer"
+    if request.url.path.startswith("/api/"):
+        response.headers["Cache-Control"] = "no-store, no-cache, must-revalidate"
+    return response
 
 from engine.paths import DB_PATH, FRONTEND_DIST_DIR, HUBS_PATH
 
@@ -94,7 +106,7 @@ def nearest_stations(
     router = get_router()
     nearest = router.nearest_stations(lat, lng, limit=limit)
     if nearest and nearest[0]["lat"] is not None:
-        road = get_road_distance(lat, lng, nearest[0]["lat"], nearest[0]["lng"])
+        road = get_road_distance(round(lat, 3), round(lng, 3), nearest[0]["lat"], nearest[0]["lng"])
         nearest[0]["road_distance_km"] = road["distance_km"]
         nearest[0]["road_duration_min"] = road["duration_min"]
         nearest[0]["distance_source"] = road["source"]
@@ -112,7 +124,7 @@ def station_road_distance(
     s_lat, s_lng = router.station_coords.get(code, (None, None))
     if s_lat is None or s_lng is None:
         raise HTTPException(status_code=404, detail=f"Coordinates unavailable for {code}.")
-    road = get_road_distance(lat, lng, s_lat, s_lng)
+    road = get_road_distance(round(lat, 3), round(lng, 3), s_lat, s_lng)
     return {
         "station_code": code,
         "station_name": router.stations.get(code, code),
@@ -251,8 +263,8 @@ def pnr_status(
         return fetch_pnr_status(clean_pnr, force_refresh=refresh)
     except ValueError as exc:
         raise HTTPException(status_code=404, detail=str(exc))
-    except Exception as exc:
-        raise HTTPException(status_code=502, detail=str(exc))
+    except Exception:
+        raise HTTPException(status_code=502, detail="PNR service is temporarily unavailable. Please try again.")
 
 
 # ---------- Card #4: Track Your Train, Services, Avg Delay & Coaches ----------
@@ -280,8 +292,8 @@ def live_train_status(
         )
     except ValueError as exc:
         raise HTTPException(status_code=404, detail=str(exc))
-    except Exception as exc:
-        raise HTTPException(status_code=502, detail=f"Live status fetch failed: {exc}")
+    except Exception:
+        raise HTTPException(status_code=502, detail="Live running status is temporarily unavailable. Please try again.")
 
 
 @app.get("/api/train/services")
@@ -313,6 +325,31 @@ def train_coaches(train: str = Query(..., min_length=5, max_length=5)):
         raise HTTPException(status_code=404, detail=f"Train {clean_train} not found.")
     _, t_type, _, classes = router.trains[clean_train]
     return fetch_coach_composition(clean_train, t_type, classes)
+
+
+@app.get("/api/chart-vacancy")
+def chart_vacancy(
+    train: str = Query(..., min_length=5, max_length=5),
+    station: str = Query(..., min_length=1, max_length=10),
+    date: Optional[str] = Query(None),
+    chart_type: Optional[int] = Query(None, ge=1, le=2),
+):
+    clean_train = train.strip()
+    if not clean_train.isdigit():
+        raise HTTPException(status_code=400, detail="Train number must be 5 digits.")
+    clean_station = station.strip().upper()
+    target_date = validate_date(date.strip()) if (date and date.strip()) else today_ist_iso()
+    try:
+        return fetch_chart_vacancy(
+            clean_train, clean_station, journey_date=target_date, chart_type=chart_type
+        )
+    except ValueError as exc:
+        raise HTTPException(status_code=404, detail=str(exc))
+    except Exception:
+        raise HTTPException(
+            status_code=502,
+            detail="Chart vacancy service is temporarily unavailable. Please try again.",
+        )
 
 # ---------- Built Frontend (Desktop / Standalone) ----------
 

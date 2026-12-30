@@ -23,6 +23,10 @@ jobs:
 
       - name: Build React frontend
         working-directory: frontend
+        env:
+          RAILDIP_VERSION_NAME: 1.0.${{ github.run_number }}
+          VITE_SUPPORT_SCRIPT_URL: ${{ secrets.RAILDIP_SUPPORT_SCRIPT_URL }}
+          VITE_SUPPORT_SCRIPT_TOKEN: ${{ secrets.RAILDIP_SUPPORT_SCRIPT_TOKEN }}
         run: |
           if [ -f package-lock.json ]; then npm ci; else npm install; fi
           npm run build
@@ -90,6 +94,11 @@ jobs:
         run: |
           gradle assembleRelease --no-daemon --stacktrace
           cp app/build/outputs/apk/release/app-release.apk "../RailDip-v1.0.${{ github.run_number }}.apk"
+
+      - name: Clean up signing keystore
+        if: always()
+        run: |
+          shred -u /tmp/raildip.p12 2>/dev/null || rm -f /tmp/raildip.p12
 
       - name: Publish Direct APK to GitHub Releases
         uses: softprops/action-gh-release@v2

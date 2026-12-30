@@ -40,7 +40,9 @@ android {
 
     buildTypes {
         release {
-            minifyEnabled false
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro"
             if (hasReleaseKey) {
                 signingConfig signingConfigs.release
             } else {
@@ -59,7 +61,7 @@ chaquopy {
     defaultConfig {
         version = "3.13"
         pip {
-            install "requests"
+            install "requests==2.32.3"
             install "pillow"
             install "pycryptodome"
             install "ntes-client==0.1.4"

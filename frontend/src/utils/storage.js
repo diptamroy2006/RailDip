@@ -7,15 +7,27 @@ const KEYS = {
   recentTrack: "raildip_recent_track",
 };
 
+function hasNativeBridge() {
+  return typeof window !== "undefined" && Boolean(window.RailDipNative?.getItem);
+}
+
 function getRaw(key) {
-  try {
-    if (typeof window !== "undefined" && window.RailDipNative?.getItem) {
+  if (hasNativeBridge()) {
+    try {
       const nativeVal = window.RailDipNative.getItem(key);
       if (nativeVal !== null && nativeVal !== undefined) {
         return nativeVal;
       }
-    }
-  } catch {}
+      // One-time migration from legacy WebView localStorage -> native store, then purge plain-text copy
+      const legacyVal = localStorage.getItem(key);
+      if (legacyVal !== null && legacyVal !== undefined) {
+        window.RailDipNative.setItem(key, legacyVal);
+        localStorage.removeItem(key);
+        return legacyVal;
+      }
+    } catch {}
+    return null;
+  }
   try {
     return localStorage.getItem(key);
   } catch {
@@ -25,22 +37,28 @@ function getRaw(key) {
 
 function setRaw(key, value) {
   const str = String(value);
-  try {
-    if (typeof window !== "undefined" && window.RailDipNative?.setItem) {
+  if (hasNativeBridge()) {
+    try {
       window.RailDipNative.setItem(key, str);
-    }
-  } catch {}
+    } catch {}
+    try {
+      localStorage.removeItem(key);
+    } catch {}
+    return;
+  }
   try {
     localStorage.setItem(key, str);
   } catch {}
 }
 
-function readJson(key, fallback) {
+function readArray(key) {
   try {
     const raw = getRaw(key);
-    return raw ? JSON.parse(raw) : fallback;
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed : [];
   } catch {
-    return fallback;
+    return [];
   }
 }
 
@@ -51,72 +69,78 @@ function writeJson(key, value) {
 }
 
 export const storage = {
-  getTheme: () => getRaw(KEYS.theme) || "light",
-  setTheme: (theme) => setRaw(KEYS.theme, theme),
+  getTheme: () => {
+    const v = getRaw(KEYS.theme);
+    return v === "dark" ? "dark" : "light";
+  },
+  setTheme: (theme) => setRaw(KEYS.theme, theme === "dark" ? "dark" : "light"),
 
-  getLang: () => getRaw(KEYS.lang) || "en",
+  getLang: () => {
+    const v = getRaw(KEYS.lang);
+    return v && v.length <= 8 ? v : "en";
+  },
   setLang: (lang) => setRaw(KEYS.lang, lang),
 
   // Journey Planner recents
-  getRecentJourney: () => readJson(KEYS.recentJourney, []),
+  getRecentJourney: () => readArray(KEYS.recentJourney),
   addRecentJourney: (entry) => {
     const stamped = { ...entry, ts: Date.now() };
-    const list = readJson(KEYS.recentJourney, []).filter(
-      (x) => !(x.fromCode === entry.fromCode && x.toCode === entry.toCode)
+    const list = readArray(KEYS.recentJourney).filter(
+      (x) => x && !(x.fromCode === entry.fromCode && x.toCode === entry.toCode)
     );
     const next = [stamped, ...list].slice(0, 6);
     writeJson(KEYS.recentJourney, next);
     return next;
   },
   removeRecentJourney: (fromCode, toCode) => {
-    const next = readJson(KEYS.recentJourney, []).filter(
-      (x) => !(x.fromCode === fromCode && x.toCode === toCode)
+    const next = readArray(KEYS.recentJourney).filter(
+      (x) => x && !(x.fromCode === fromCode && x.toCode === toCode)
     );
     writeJson(KEYS.recentJourney, next);
     return next;
   },
 
   // Search Trains recents
-  getRecentSearch: () => readJson(KEYS.recentSearch, []),
+  getRecentSearch: () => readArray(KEYS.recentSearch),
   addRecentSearch: (entry) => {
     const stamped = { ...entry, ts: Date.now() };
-    const list = readJson(KEYS.recentSearch, []).filter((x) => x.key !== entry.key);
+    const list = readArray(KEYS.recentSearch).filter((x) => x && x.key !== entry.key);
     const next = [stamped, ...list].slice(0, 8);
     writeJson(KEYS.recentSearch, next);
     return next;
   },
   removeRecentSearch: (key) => {
-    const next = readJson(KEYS.recentSearch, []).filter((x) => x.key !== key);
+    const next = readArray(KEYS.recentSearch).filter((x) => x && x.key !== key);
     writeJson(KEYS.recentSearch, next);
     return next;
   },
 
   // PNR recents
-  getRecentPnr: () => readJson(KEYS.recentPnr, []),
+  getRecentPnr: () => readArray(KEYS.recentPnr),
   upsertRecentPnr: (pnrObj) => {
     const stamped = { ...pnrObj, ts: Date.now() };
-    const list = readJson(KEYS.recentPnr, []).filter((x) => x.pnr !== pnrObj.pnr);
+    const list = readArray(KEYS.recentPnr).filter((x) => x && x.pnr !== pnrObj.pnr);
     const next = [stamped, ...list].slice(0, 10);
     writeJson(KEYS.recentPnr, next);
     return next;
   },
   removeRecentPnr: (pnr) => {
-    const next = readJson(KEYS.recentPnr, []).filter((x) => x.pnr !== pnr);
+    const next = readArray(KEYS.recentPnr).filter((x) => x && x.pnr !== pnr);
     writeJson(KEYS.recentPnr, next);
     return next;
   },
 
   // Track Train recents
-  getRecentTrack: () => readJson(KEYS.recentTrack, []),
+  getRecentTrack: () => readArray(KEYS.recentTrack),
   addRecentTrack: (entry) => {
     const stamped = { ...entry, ts: Date.now() };
-    const list = readJson(KEYS.recentTrack, []).filter((x) => x.trainNo !== entry.trainNo);
+    const list = readArray(KEYS.recentTrack).filter((x) => x && x.trainNo !== entry.trainNo);
     const next = [stamped, ...list].slice(0, 8);
     writeJson(KEYS.recentTrack, next);
     return next;
   },
   removeRecentTrack: (trainNo) => {
-    const next = readJson(KEYS.recentTrack, []).filter((x) => x.trainNo !== trainNo);
+    const next = readArray(KEYS.recentTrack).filter((x) => x && x.trainNo !== trainNo);
     writeJson(KEYS.recentTrack, next);
     return next;
   },
@@ -124,7 +148,8 @@ export const storage = {
   // Combined recent items across all 4 cards for the Homepage
   getCombinedRecents: () => {
     const items = [];
-    for (const j of readJson(KEYS.recentJourney, [])) {
+    for (const j of readArray(KEYS.recentJourney)) {
+      if (!j?.fromCode || !j?.toCode) continue;
       items.push({
         uid: `journey:${j.fromCode}:${j.toCode}`,
         kind: "journey",
@@ -134,7 +159,8 @@ export const storage = {
         data: j,
       });
     }
-    for (const s of readJson(KEYS.recentSearch, [])) {
+    for (const s of readArray(KEYS.recentSearch)) {
+      if (!s?.key) continue;
       items.push({
         uid: `search:${s.key}`,
         kind: "search",
@@ -149,7 +175,8 @@ export const storage = {
         data: s,
       });
     }
-    for (const p of readJson(KEYS.recentPnr, [])) {
+    for (const p of readArray(KEYS.recentPnr)) {
+      if (!p?.pnr) continue;
       items.push({
         uid: `pnr:${p.pnr}`,
         kind: "pnr",
@@ -159,7 +186,8 @@ export const storage = {
         data: p,
       });
     }
-    for (const t of readJson(KEYS.recentTrack, [])) {
+    for (const t of readArray(KEYS.recentTrack)) {
+      if (!t?.trainNo) continue;
       items.push({
         uid: `track:${t.trainNo}`,
         kind: "track",

@@ -29,7 +29,15 @@ export default function AutocompleteInput({
   const [loading, setLoading] = useState(false);
   const wrapRef = useRef(null);
   const timerRef = useRef(null);
+  const abortRef = useRef(null);
   const lastPropStr = useRef(formatVal(value));
+
+  useEffect(() => {
+    return () => {
+      if (timerRef.current) clearTimeout(timerRef.current);
+      if (abortRef.current) abortRef.current.abort();
+    };
+  }, []);
 
   useEffect(() => {
     const nextStr = formatVal(value);
@@ -49,12 +57,12 @@ export default function AutocompleteInput({
     return () => document.removeEventListener("mousedown", onDocClick);
   }, []);
 
-  const fetchMatches = async (q) => {
+  const fetchMatches = async (q, signal) => {
     if (mode === "train") {
-      const res = await api.searchTrainsAutocomplete(q, 15);
+      const res = await api.searchTrainsAutocomplete(q, 15, signal);
       return res.trains || [];
     }
-    const res = await api.searchStations(q, 15);
+    const res = await api.searchStations(q, 15, signal);
     return res.stations || [];
   };
 
@@ -63,6 +71,7 @@ export default function AutocompleteInput({
     setText(q);
     setActiveIdx(0);
     if (timerRef.current) clearTimeout(timerRef.current);
+    if (abortRef.current) abortRef.current.abort();
 
     if (q.trim().length < 2) {
       setItems([]);
@@ -74,15 +83,19 @@ export default function AutocompleteInput({
 
     setLoading(true);
     timerRef.current = setTimeout(async () => {
+      const ctrl = new AbortController();
+      abortRef.current = ctrl;
       try {
-        const list = await fetchMatches(q.trim());
+        const list = await fetchMatches(q.trim(), ctrl.signal);
+        if (ctrl.signal.aborted) return;
         setItems(list);
         setActiveIdx(0);
         setOpen(list.length > 0);
-      } catch {
+      } catch (err) {
+        if (err?.name === "AbortError") return;
         setItems([]);
       } finally {
-        setLoading(false);
+        if (!ctrl.signal.aborted) setLoading(false);
       }
     }, 160);
   };

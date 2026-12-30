@@ -5,6 +5,9 @@ import basicSsl from "@vitejs/plugin-basic-ssl";
 import { VitePWA } from "vite-plugin-pwa";
 
 export default defineConfig({
+  define: {
+    __APP_VERSION__: JSON.stringify(process.env.RAILDIP_VERSION_NAME || "1.0.0"),
+  },
   plugins: [
     react(),
     tailwindcss(),
@@ -32,6 +35,9 @@ export default defineConfig({
       },
     }),
   ],
+  build: {
+    sourcemap: false,
+  },
   server: {
     https: true,
     proxy: {

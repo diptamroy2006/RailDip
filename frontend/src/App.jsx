@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { WifiOff } from "lucide-react";
 import { ScheduleModal } from "./components/Modals";
 import { LiveStationModal } from "./components/OfferingModals";
 import SidebarDrawer from "./components/SidebarDrawer";
@@ -32,6 +33,7 @@ export default function App() {
   const [liveStationModal, setLiveStationModal] = useState(null);
   const [quickScheduleTrain, setQuickScheduleTrain] = useState("");
   const [toast, setToast] = useState("");
+  const [isOnline, setIsOnline] = useState(() => (typeof navigator !== "undefined" ? navigator.onLine : true));
 
   useEffect(() => {
     document.documentElement.setAttribute("data-theme", theme);
@@ -40,7 +42,45 @@ export default function App() {
     if (meta) {
       meta.setAttribute("content", theme === "dark" ? "#7F1D32" : "#7A1B2F");
     }
+    try {
+      window.RailDipNative?.setDarkMode?.(theme === "dark");
+    } catch {}
   }, [theme]);
+
+  useEffect(() => {
+    const onOnline = () => setIsOnline(true);
+    const onOffline = () => setIsOnline(false);
+    window.addEventListener("online", onOnline);
+    window.addEventListener("offline", onOffline);
+    return () => {
+      window.removeEventListener("online", onOnline);
+      window.removeEventListener("offline", onOffline);
+    };
+  }, []);
+
+  useEffect(() => {
+    window.__raildipCloseOverlay = () => {
+      const ev = new CustomEvent("raildip:back", { cancelable: true });
+      window.dispatchEvent(ev);
+      if (ev.defaultPrevented) return true;
+      if (quickScheduleTrain) {
+        setQuickScheduleTrain("");
+        return true;
+      }
+      if (liveStationModal) {
+        setLiveStationModal(null);
+        return true;
+      }
+      if (sidebarOpen) {
+        setSidebarOpen(false);
+        return true;
+      }
+      return false;
+    };
+    return () => {
+      delete window.__raildipCloseOverlay;
+    };
+  }, [sidebarOpen, liveStationModal, quickScheduleTrain]);
 
   useEffect(() => {
     storage.setLang(lang);
@@ -171,6 +211,13 @@ export default function App() {
 
   return (
     <div className="rd-shell">
+      {!isOnline && (
+        <div className="bg-[var(--amber-100)] text-[var(--amber-700)] px-3 py-1.5 text-[11.5px] font-bold flex items-center justify-center gap-1.5 border-b border-[var(--border-soft)]">
+          <WifiOff className="w-3.5 h-3.5 shrink-0" />
+          <span>Offline mode — timetables & routes work, live updates paused</span>
+        </div>
+      )}
+      <div key={nav.page} className="rd-page-enter flex-1 flex flex-col">
       {nav.page === "home" && (
         <HomePage
           lang={lang}
@@ -232,6 +279,8 @@ export default function App() {
         />
       )}
 
+      </div>
+
       <SidebarDrawer
         open={sidebarOpen}
         onClose={() => setSidebarOpen(false)}
@@ -267,7 +316,7 @@ export default function App() {
 
       {toast && (
         <div
-          className="fixed bottom-20 left-1/2 -translate-x-1/2 z-[70] px-4 py-2 rounded-[8px] text-[12.5px] font-bold text-[#fffaf4]"
+          className="rd-toast-pop fixed bottom-20 left-1/2 -translate-x-1/2 z-[70] px-4 py-2 rounded-[8px] text-[12.5px] font-bold text-[#fffaf4]"
           style={{
             background: "rgba(38, 20, 24, 0.94)",
             boxShadow: "var(--shadow-pop)",

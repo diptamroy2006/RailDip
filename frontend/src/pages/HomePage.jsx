@@ -151,10 +151,10 @@ export default function HomePage({
               />
             </div>
             <div className="relative z-10 max-w-[60%] sm:max-w-[54%]">
-              <h1 className="text-[26px] sm:text-[32px] font-extrabold leading-[1.08] tracking-[-0.025em] text-[var(--maroon-900)] dark:text-[var(--text-primary)]">
+              <h1 className="text-[length:calc(26px*var(--rd-fs))] sm:text-[length:calc(32px*var(--rd-fs))] font-extrabold leading-[1.08] tracking-[-0.025em] text-[var(--maroon-900)] dark:text-[var(--text-primary)]">
                 {getTimeGreeting(lang)}
               </h1>
-              <p className="text-[14px] sm:text-[15.5px] font-medium text-[var(--text-secondary)] mt-1">
+              <p className="text-[length:calc(14px*var(--rd-fs))] sm:text-[length:calc(15.5px*var(--rd-fs))] font-medium text-[var(--text-secondary)] mt-1">
                 {t(lang, "subtitle")}
               </p>
             </div>
@@ -179,7 +179,7 @@ export default function HomePage({
                     className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300"
                   />
                 </div>
-                <div className="pt-2.5 pb-1 px-1 text-[14.5px] sm:text-[16px] font-extrabold tracking-[-0.01em] text-[var(--text-primary)] group-hover:text-[var(--maroon-800)] transition">
+                <div className="pt-2.5 pb-1 px-1 text-[length:calc(14.5px*var(--rd-fs))] sm:text-[length:calc(16px*var(--rd-fs))] font-extrabold tracking-[-0.01em] text-[var(--text-primary)] group-hover:text-[var(--maroon-800)] transition">
                   {card.title}
                 </div>
               </button>
@@ -190,7 +190,7 @@ export default function HomePage({
           <div className="space-y-6">
             {/* More Offerings (4 Quick Tools) */}
             <section className="space-y-3">
-              <h2 className="text-[16px] sm:text-[17px] font-extrabold text-[var(--text-primary)]">
+              <h2 className="text-[length:calc(16px*var(--rd-fs))] sm:text-[length:calc(17px*var(--rd-fs))] font-extrabold text-[var(--text-primary)]">
                 {t(lang, "moreOfferings")}
               </h2>
 
@@ -215,7 +215,7 @@ export default function HomePage({
                         className="w-5 h-5 shrink-0"
                         style={{ color: item.color }}
                       />
-                      <span className="text-[10px] sm:text-[11.5px] lg:text-[13px] font-bold leading-[1.15] text-[var(--text-primary)]">
+                      <span className="text-[length:calc(10px*var(--rd-fs))] sm:text-[length:calc(11.5px*var(--rd-fs))] lg:text-[length:calc(13px*var(--rd-fs))] font-bold leading-[1.15] text-[var(--text-primary)]">
                         {item.label}
                       </span>
                     </button>
@@ -226,12 +226,12 @@ export default function HomePage({
 
             {/* Combined Recent Searches (All 4 Cards) with Individual Delete X */}
             <section className="space-y-3">
-              <h2 className="text-[16px] sm:text-[17px] font-extrabold text-[var(--text-primary)]">
+              <h2 className="text-[length:calc(16px*var(--rd-fs))] sm:text-[length:calc(17px*var(--rd-fs))] font-extrabold text-[var(--text-primary)]">
                 {t(lang, "recentSearches")}
               </h2>
 
               {recents.length === 0 ? (
-                <div className="rd-subcard px-4 py-5 text-[12.5px] text-[var(--text-muted)] text-center">
+                <div className="rd-subcard px-4 py-5 text-[length:calc(12.5px*var(--rd-fs))] text-[var(--text-muted)] text-center">
                   {t(lang, "noRecent")}
                 </div>
               ) : (
@@ -243,7 +243,7 @@ export default function HomePage({
                       className="rd-card inline-flex items-center gap-2 pl-3 pr-1.5 py-2 hover:border-[var(--maroon-800)] transition cursor-pointer max-w-full"
                     >
                       <span className="shrink-0">{recentIcon(item.kind)}</span>
-                      <span className="text-[12.5px] font-bold text-[var(--text-primary)] truncate max-w-[190px]">
+                      <span className="text-[length:calc(12.5px*var(--rd-fs))] font-bold text-[var(--text-primary)] truncate max-w-[190px]">
                         {item.label}
                       </span>
                       <button

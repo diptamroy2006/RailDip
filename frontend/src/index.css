@@ -3,6 +3,14 @@
 @import "leaflet/dist/leaflet.css";
 
 :root {
+  --rd-fs: 1.15;
+  --text-xs: calc(0.75rem * var(--rd-fs));
+  --text-sm: calc(0.875rem * var(--rd-fs));
+  --text-base: calc(1rem * var(--rd-fs));
+  --text-lg: calc(1.125rem * var(--rd-fs));
+  --text-xl: calc(1.25rem * var(--rd-fs));
+  --text-2xl: calc(1.5rem * var(--rd-fs));
+  --text-3xl: calc(1.875rem * var(--rd-fs));
   --bg-canvas: #faf5ee;
   --bg-surface: #ffffff;
   --bg-subtle: #f3eae0;
@@ -372,6 +380,56 @@ button.rd-card:active {
 }
 
 /* === Global Jersey 15 Enforcement === */
+body {
+  font-size: calc(16px * var(--rd-fs));
+}
+
 body, button, input, textarea, select, code, pre {
   font-family: "Jersey 15", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
+  font-synthesis: none;
+  letter-spacing: 0.03em !important;
+  word-spacing: 0.04em;
+}
+
+.font-mono-num {
+  letter-spacing: 0.045em !important;
+}
+
+/* === Font Size Range Slider === */
+.rd-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  outline: none;
+  cursor: pointer;
+}
+
+.rd-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: var(--bg-surface);
+  border: 2.5px solid var(--maroon-800);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
+  cursor: pointer;
+  transition: transform 0.14s ease, box-shadow 0.14s ease;
+}
+
+.rd-slider::-webkit-slider-thumb:active {
+  transform: scale(1.14);
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--maroon-800) 20%, transparent);
+}
+
+.rd-slider::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: var(--bg-surface);
+  border: 2.5px solid var(--maroon-800);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
+  cursor: pointer;
 }

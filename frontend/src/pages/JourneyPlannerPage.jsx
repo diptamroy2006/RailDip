@@ -428,7 +428,7 @@ export default function JourneyPlannerPage({
             <button
               type="button"
               onClick={() => setEditBarOpen((v) => !v)}
-              className="px-2.5 py-1.5 rounded-[7px] bg-white/14 hover:bg-white/22 text-[12px] font-bold flex items-center gap-1 cursor-pointer"
+              className="px-2.5 py-1.5 rounded-[7px] bg-white/14 hover:bg-white/22 text-[length:calc(12px*var(--rd-fs))] font-bold flex items-center gap-1 cursor-pointer"
             >
               <Edit3 className="w-3.5 h-3.5" />
               <span>Edit</span>
@@ -469,7 +469,7 @@ export default function JourneyPlannerPage({
 
                 {/* Swap button centered vertically between From and To boxes on the right */}
                 <div className="flex items-end justify-between py-1.5">
-                  <label className="text-[11px] font-bold uppercase tracking-[0.06em] text-[var(--text-muted)] leading-none">
+                  <label className="text-[length:calc(11px*var(--rd-fs))] font-bold uppercase tracking-[0.06em] text-[var(--text-muted)] leading-none">
                     To Station
                   </label>
                   <button
@@ -493,7 +493,7 @@ export default function JourneyPlannerPage({
               </div>
 
               {distanceInfo && (
-                <div className="px-3 py-2 rounded-[8px] bg-[var(--teal-100)] border border-[var(--teal-700)]/20 flex items-center justify-between gap-2 text-[12px]">
+                <div className="px-3 py-2 rounded-[8px] bg-[var(--teal-100)] border border-[var(--teal-700)]/20 flex items-center justify-between gap-2 text-[length:calc(12px*var(--rd-fs))]">
                   <div className="flex items-center gap-1.5 text-[var(--teal-700)] font-semibold min-w-0">
                     <MapPin className="w-3.5 h-3.5 shrink-0" />
                     <span className="truncate">
@@ -519,7 +519,7 @@ export default function JourneyPlannerPage({
               )}
 
               {gpsError && (
-                <div className="text-[12px] font-semibold text-[var(--amber-700)]">{gpsError}</div>
+                <div className="text-[length:calc(12px*var(--rd-fs))] font-semibold text-[var(--amber-700)]">{gpsError}</div>
               )}
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5 items-end">
@@ -549,7 +549,7 @@ export default function JourneyPlannerPage({
                   </div>
 
                   <div className="flex flex-col items-center justify-end pb-1 shrink-0">
-                    <span className="text-[10px] font-extrabold uppercase tracking-wider text-[var(--text-muted)] text-center leading-tight mb-1.5">
+                    <span className="text-[length:calc(10px*var(--rd-fs))] font-extrabold uppercase tracking-wider text-[var(--text-muted)] text-center leading-tight mb-1.5">
                       Break
                     </span>
                     <button
@@ -570,7 +570,7 @@ export default function JourneyPlannerPage({
               </div>
 
               {error && (
-                <div className="px-3 py-2 rounded-[7px] bg-[var(--crimson-100)] text-[var(--crimson-700)] text-[12px] font-semibold">
+                <div className="px-3 py-2 rounded-[7px] bg-[var(--crimson-100)] text-[var(--crimson-700)] text-[length:calc(12px*var(--rd-fs))] font-semibold">
                   {error}
                 </div>
               )}
@@ -578,7 +578,7 @@ export default function JourneyPlannerPage({
               <button
                 type="button"
                 onClick={handleInitialSearch}
-                className="rd-btn-primary w-full py-3 text-[14px] flex items-center justify-center gap-2"
+                className="rd-btn-primary w-full py-3 text-[length:calc(14px*var(--rd-fs))] flex items-center justify-center gap-2"
               >
                 <Search className="w-4 h-4" />
                 <span>Search Trains</span>
@@ -587,7 +587,7 @@ export default function JourneyPlannerPage({
 
             {recents.length > 0 && (
               <section className="space-y-2.5">
-                <div className="flex items-center gap-1.5 text-[12px] font-extrabold uppercase tracking-[0.08em] text-[var(--text-muted)]">
+                <div className="flex items-center gap-1.5 text-[length:calc(12px*var(--rd-fs))] font-extrabold uppercase tracking-[0.08em] text-[var(--text-muted)]">
                   <History className="w-3.5 h-3.5" />
                   <span>{t(lang, "recentSearches")}</span>
                 </div>
@@ -599,7 +599,7 @@ export default function JourneyPlannerPage({
                       className="rd-card px-3.5 py-2.5 flex items-center justify-between gap-2 hover:border-[var(--maroon-800)] transition cursor-pointer"
                     >
                       <div className="min-w-0">
-                        <div className="flex items-center gap-1.5 text-[13.5px] font-extrabold text-[var(--text-primary)]">
+                        <div className="flex items-center gap-1.5 text-[length:calc(13.5px*var(--rd-fs))] font-extrabold text-[var(--text-primary)]">
                           <span className="font-mono-num text-[var(--maroon-800)]">
                             {r.fromCode}
                           </span>
@@ -608,17 +608,17 @@ export default function JourneyPlannerPage({
                             {r.toCode}
                           </span>
                           {r.breakEnabled && (
-                            <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-[4px] bg-[var(--amber-100)] text-[var(--amber-700)]">
+                            <span className="text-[length:calc(10px*var(--rd-fs))] font-bold px-1.5 py-0.5 rounded-[4px] bg-[var(--amber-100)] text-[var(--amber-700)]">
                               {r.viaCode ? `Via ${r.viaCode}` : "Break"}
                             </span>
                           )}
                         </div>
-                        <div className="text-[11px] text-[var(--text-muted)] truncate mt-0.5">
+                        <div className="text-[length:calc(11px*var(--rd-fs))] text-[var(--text-muted)] truncate mt-0.5">
                           {r.fromName} to {r.toName}
                         </div>
                       </div>
                       <div className="flex items-center gap-1.5 shrink-0">
-                        <span className="text-[11px] font-bold px-2 py-1 rounded-[6px] bg-[var(--bg-subtle)] text-[var(--text-secondary)]">
+                        <span className="text-[length:calc(11px*var(--rd-fs))] font-bold px-2 py-1 rounded-[6px] bg-[var(--bg-subtle)] text-[var(--text-secondary)]">
                           {isExpiredDate(r.date) ? "Today" : formatShortDate(r.date)}
                         </span>
                         <button
@@ -671,7 +671,7 @@ export default function JourneyPlannerPage({
                 <button
                   type="button"
                   onClick={() => executePlan({ breaksCount: activeBreaks })}
-                  className="rd-btn-primary w-full md:w-auto px-6 py-2.5 text-[13px]"
+                  className="rd-btn-primary w-full md:w-auto px-6 py-2.5 text-[length:calc(13px*var(--rd-fs))]"
                 >
                   Update Search
                 </button>
@@ -719,7 +719,7 @@ export default function JourneyPlannerPage({
             <div className="bg-[var(--bg-subtle)] border-b border-[var(--border-soft)]">
               <div className="rd-container px-4 py-3 flex flex-wrap items-center gap-3">
                 <div className="flex items-center gap-1.5">
-                  <span className="text-[11px] font-bold uppercase text-[var(--text-muted)]">
+                  <span className="text-[length:calc(11px*var(--rd-fs))] font-bold uppercase text-[var(--text-muted)]">
                     Sort:
                   </span>
                   {[
@@ -739,7 +739,7 @@ export default function JourneyPlannerPage({
                   ))}
                 </div>
                 <div className="flex items-center gap-1.5 flex-wrap">
-                  <span className="text-[11px] font-bold uppercase text-[var(--text-muted)]">
+                  <span className="text-[length:calc(11px*var(--rd-fs))] font-bold uppercase text-[var(--text-muted)]">
                     Type:
                   </span>
                   {["All", "Superfast", "Express", "MEMU / Local"].map((c) => (
@@ -763,7 +763,7 @@ export default function JourneyPlannerPage({
             {loading && (
               <div className="py-16 flex flex-col items-center gap-2 text-[var(--text-muted)]">
                 <Loader2 className="w-7 h-7 animate-spin text-[var(--maroon-800)]" />
-                <span className="text-[13px] font-semibold">
+                <span className="text-[length:calc(13px*var(--rd-fs))] font-semibold">
                   Finding{" "}
                   {activeBreaks === 0 ? "direct trains" : `${activeBreaks}-break connections`}...
                 </span>
@@ -771,7 +771,7 @@ export default function JourneyPlannerPage({
             )}
 
             {!loading && error && (
-              <div className="rd-card p-4 text-[13px] text-[var(--crimson-700)] font-semibold">
+              <div className="rd-card p-4 text-[length:calc(13px*var(--rd-fs))] text-[var(--crimson-700)] font-semibold">
                 {error}
               </div>
             )}
@@ -779,12 +779,12 @@ export default function JourneyPlannerPage({
             {!loading && !error && filteredRoutes.length === 0 && (
               <div className="rd-card p-8 text-center space-y-3 max-w-[480px] mx-auto">
                 <Compass className="w-8 h-8 mx-auto text-[var(--maroon-800)] opacity-75" />
-                <div className="text-[15px] font-extrabold text-[var(--text-primary)]">
+                <div className="text-[length:calc(15px*var(--rd-fs))] font-extrabold text-[var(--text-primary)]">
                   {activeBreaks === 0
                     ? "No direct trains found"
                     : `No ${activeBreaks}-break routes found`}
                 </div>
-                <p className="text-[12.5px] text-[var(--text-muted)]">
+                <p className="text-[length:calc(12.5px*var(--rd-fs))] text-[var(--text-muted)]">
                   {activeBreaks === 0
                     ? "Try finding alternate connecting trains with a short layover."
                     : "Try relaxing your preferred break station, minimum halt time, or checking another break count."}
@@ -801,7 +801,7 @@ export default function JourneyPlannerPage({
                       setBreakConfigs(autoCfg);
                       executePlan({ breaksCount: 1, configs: autoCfg });
                     }}
-                    className="rd-btn-primary px-5 py-2.5 text-[13px] inline-flex items-center gap-2"
+                    className="rd-btn-primary px-5 py-2.5 text-[length:calc(13px*var(--rd-fs))] inline-flex items-center gap-2"
                   >
                     <GitBranch className="w-4 h-4" />
                     <span>Find alternate ways</span>
@@ -811,7 +811,7 @@ export default function JourneyPlannerPage({
             )}
 
             {!loading && filteredRoutes.length > 0 && (
-              <div className="text-[12px] font-bold text-[var(--text-muted)]">
+              <div className="text-[length:calc(12px*var(--rd-fs))] font-bold text-[var(--text-muted)]">
                 {filteredRoutes.length}{" "}
                 {activeBreaks === 0 ? "direct trains" : "connecting itineraries"} found
               </div>
@@ -831,46 +831,46 @@ export default function JourneyPlannerPage({
                         >
                           <div className="flex items-start justify-between gap-2">
                             <div className="min-w-0 flex items-center gap-1.5 flex-wrap">
-                              <span className="font-mono-num text-[13px] font-extrabold px-1.5 py-0.5 rounded-[5px] bg-[var(--maroon-100)] text-[var(--maroon-800)]">
+                              <span className="font-mono-num text-[length:calc(13px*var(--rd-fs))] font-extrabold px-1.5 py-0.5 rounded-[5px] bg-[var(--maroon-100)] text-[var(--maroon-800)]">
                                 {leg.train_no}
                               </span>
-                              <span className="text-[14px] font-extrabold text-[var(--text-primary)] truncate">
+                              <span className="text-[length:calc(14px*var(--rd-fs))] font-extrabold text-[var(--text-primary)] truncate">
                                 {leg.train_name}
                               </span>
                             </div>
-                            <span className="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-[5px] bg-[var(--slate-100)] text-[var(--slate-700)] shrink-0">
+                            <span className="text-[length:calc(10px*var(--rd-fs))] font-extrabold uppercase px-2 py-0.5 rounded-[5px] bg-[var(--slate-100)] text-[var(--slate-700)] shrink-0">
                               {leg.category}
                             </span>
                           </div>
 
                           <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2">
                             <div>
-                              <div className="font-mono-num text-[17px] font-extrabold text-[var(--text-primary)]">
+                              <div className="font-mono-num text-[length:calc(17px*var(--rd-fs))] font-extrabold text-[var(--text-primary)]">
                                 {leg.dep_time}
                               </div>
-                              <div className="text-[11px] font-bold text-[var(--text-secondary)] truncate">
+                              <div className="text-[length:calc(11px*var(--rd-fs))] font-bold text-[var(--text-secondary)] truncate">
                                 {leg.from_code} • {leg.from_name}
                               </div>
                             </div>
 
                             <div className="text-center px-2">
-                              <div className="font-mono-num text-[11px] font-bold text-[var(--text-secondary)]">
+                              <div className="font-mono-num text-[length:calc(11px*var(--rd-fs))] font-bold text-[var(--text-secondary)]">
                                 {formatDuration(leg.duration_min)}
                               </div>
                               <div className="h-[2px] w-16 bg-[var(--border-strong)] my-1 mx-auto relative">
                                 <span className="w-1.5 h-1.5 rounded-full bg-[var(--maroon-800)] absolute -left-0.5 -top-[2px]" />
                                 <span className="w-1.5 h-1.5 rounded-full bg-[var(--gold-600)] absolute -right-0.5 -top-[2px]" />
                               </div>
-                              <div className="text-[10px] text-[var(--text-muted)] font-semibold">
+                              <div className="text-[length:calc(10px*var(--rd-fs))] text-[var(--text-muted)] font-semibold">
                                 {leg.intermediate_stops} stops • {leg.distance_km} km
                               </div>
                             </div>
 
                             <div className="text-right">
-                              <div className="font-mono-num text-[17px] font-extrabold text-[var(--text-primary)]">
+                              <div className="font-mono-num text-[length:calc(17px*var(--rd-fs))] font-extrabold text-[var(--text-primary)]">
                                 {leg.arr_time}
                               </div>
-                              <div className="text-[11px] font-bold text-[var(--text-secondary)] truncate">
+                              <div className="text-[length:calc(11px*var(--rd-fs))] font-bold text-[var(--text-secondary)] truncate">
                                 {leg.to_code} • {leg.to_name}
                               </div>
                             </div>
@@ -881,7 +881,7 @@ export default function JourneyPlannerPage({
                               {(leg.classes || []).map((c) => (
                                 <span
                                   key={c}
-                                  className="text-[10.5px] font-bold px-1.5 py-0.5 rounded-[4px] bg-[var(--bg-subtle)] text-[var(--text-secondary)] border border-[var(--border-soft)]"
+                                  className="text-[length:calc(10.5px*var(--rd-fs))] font-bold px-1.5 py-0.5 rounded-[4px] bg-[var(--bg-subtle)] text-[var(--text-secondary)] border border-[var(--border-soft)]"
                                 >
                                   {c}
                                 </span>
@@ -892,7 +892,7 @@ export default function JourneyPlannerPage({
                               {DAY_LABELS.map((d, i) => (
                                 <span
                                   key={i}
-                                  className={`text-[10px] font-extrabold w-4 text-center ${
+                                  className={`text-[length:calc(10px*var(--rd-fs))] font-extrabold w-4 text-center ${
                                     leg.runs_days?.[i]
                                       ? "text-[var(--emerald-700)]"
                                       : "text-[var(--text-muted)] opacity-35"
@@ -915,13 +915,13 @@ export default function JourneyPlannerPage({
                                   to: leg.to_code,
                                 });
                               }}
-                              className="inline-flex items-center gap-1 text-[12px] font-bold text-[var(--maroon-800)] hover:underline cursor-pointer"
+                              className="inline-flex items-center gap-1 text-[length:calc(12px*var(--rd-fs))] font-bold text-[var(--maroon-800)] hover:underline cursor-pointer"
                             >
                               <Route className="w-3.5 h-3.5" />
                               <span>View Schedule & Route</span>
                             </button>
 
-                            <span className="text-[11.5px] font-bold text-[var(--teal-700)]">
+                            <span className="text-[length:calc(11.5px*var(--rd-fs))] font-bold text-[var(--teal-700)]">
                               Track →
                             </span>
                           </div>
@@ -932,16 +932,16 @@ export default function JourneyPlannerPage({
                     <div key={`brk-${rIdx}`} className="rd-card overflow-hidden">
                       <div className="px-3.5 py-2 bg-[var(--bg-subtle)] border-b border-[var(--border-soft)] flex items-center justify-between gap-2">
                         <div className="flex items-center gap-1.5">
-                          <span className="text-[11px] font-extrabold px-2 py-0.5 rounded-[5px] bg-[var(--amber-100)] text-[var(--amber-700)]">
+                          <span className="text-[length:calc(11px*var(--rd-fs))] font-extrabold px-2 py-0.5 rounded-[5px] bg-[var(--amber-100)] text-[var(--amber-700)]">
                             {route.breaks} {route.breaks === 1 ? "Break" : "Breaks"}
                           </span>
                           {route.has_same_city && (
-                            <span className="text-[10.5px] font-bold px-1.5 py-0.5 rounded-[5px] bg-[var(--slate-100)] text-[var(--slate-700)]">
+                            <span className="text-[length:calc(10.5px*var(--rd-fs))] font-bold px-1.5 py-0.5 rounded-[5px] bg-[var(--slate-100)] text-[var(--slate-700)]">
                               Station Change
                             </span>
                           )}
                         </div>
-                        <div className="text-[12px] font-extrabold text-[var(--text-primary)] font-mono-num">
+                        <div className="text-[length:calc(12px*var(--rd-fs))] font-extrabold text-[var(--text-primary)] font-mono-num">
                           Total {formatDuration(route.total_minutes)}
                         </div>
                       </div>
@@ -950,7 +950,7 @@ export default function JourneyPlannerPage({
                         {route.legs.map((leg, lIdx) => (
                           <div key={`${leg.train_no}-${lIdx}`}>
                             {lIdx > 0 && (
-                              <div className="px-3.5 py-1.5 bg-[var(--gold-100)] text-[var(--amber-700)] text-[11.5px] font-bold flex items-center justify-between">
+                              <div className="px-3.5 py-1.5 bg-[var(--gold-100)] text-[var(--amber-700)] text-[length:calc(11.5px*var(--rd-fs))] font-bold flex items-center justify-between">
                                 <span className="inline-flex items-center gap-1">
                                   <Clock className="w-3.5 h-3.5" />
                                   {leg.transfer_type === "same_city"
@@ -968,31 +968,31 @@ export default function JourneyPlannerPage({
                               className="p-3.5 hover:bg-[var(--bg-subtle)]/50 transition cursor-pointer space-y-2"
                             >
                               <div className="flex items-center justify-between gap-2">
-                                <div className="text-[13px] font-extrabold text-[var(--text-primary)] truncate">
+                                <div className="text-[length:calc(13px*var(--rd-fs))] font-extrabold text-[var(--text-primary)] truncate">
                                   <span className="font-mono-num text-[var(--maroon-800)] mr-1.5">
                                     {leg.train_no}
                                   </span>
                                   {leg.train_name}
                                 </div>
-                                <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-[4px] bg-[var(--bg-subtle)] text-[var(--text-secondary)] shrink-0">
+                                <span className="text-[length:calc(10px*var(--rd-fs))] font-bold px-1.5 py-0.5 rounded-[4px] bg-[var(--bg-subtle)] text-[var(--text-secondary)] shrink-0">
                                   Leg {lIdx + 1}
                                 </span>
                               </div>
 
-                              <div className="flex items-center justify-between text-[13px]">
+                              <div className="flex items-center justify-between text-[length:calc(13px*var(--rd-fs))]">
                                 <div>
                                   <span className="font-mono-num font-extrabold">
                                     {leg.dep_time}
                                   </span>{" "}
-                                  <span className="text-[11.5px] font-bold text-[var(--text-secondary)]">
+                                  <span className="text-[length:calc(11.5px*var(--rd-fs))] font-bold text-[var(--text-secondary)]">
                                     {leg.from_code}
                                   </span>
                                 </div>
-                                <span className="text-[11px] font-mono-num text-[var(--text-muted)]">
+                                <span className="text-[length:calc(11px*var(--rd-fs))] font-mono-num text-[var(--text-muted)]">
                                   {formatDuration(leg.duration_min)} • {leg.distance_km} km
                                 </span>
                                 <div>
-                                  <span className="text-[11.5px] font-bold text-[var(--text-secondary)]">
+                                  <span className="text-[length:calc(11.5px*var(--rd-fs))] font-bold text-[var(--text-secondary)]">
                                     {leg.to_code}
                                   </span>{" "}
                                   <span className="font-mono-num font-extrabold">
@@ -1006,7 +1006,7 @@ export default function JourneyPlannerPage({
                                   {(leg.classes || []).slice(0, 5).map((c) => (
                                     <span
                                       key={c}
-                                      className="text-[10px] font-bold px-1.5 py-0.5 rounded-[4px] bg-[var(--bg-subtle)] text-[var(--text-secondary)]"
+                                      className="text-[length:calc(10px*var(--rd-fs))] font-bold px-1.5 py-0.5 rounded-[4px] bg-[var(--bg-subtle)] text-[var(--text-secondary)]"
                                     >
                                       {c}
                                     </span>
@@ -1022,7 +1022,7 @@ export default function JourneyPlannerPage({
                                       to: leg.to_code,
                                     });
                                   }}
-                                  className="text-[11.5px] font-bold text-[var(--maroon-800)] hover:underline cursor-pointer"
+                                  className="text-[length:calc(11.5px*var(--rd-fs))] font-bold text-[var(--maroon-800)] hover:underline cursor-pointer"
                                 >
                                   Schedule
                                 </button>
@@ -1051,10 +1051,10 @@ export default function JourneyPlannerPage({
           >
             <div className="rd-header-shine px-4 py-3 rounded-t-[12px] flex items-center justify-between">
               <div>
-                <div className="text-[15px] font-bold">
+                <div className="text-[length:calc(15px*var(--rd-fs))] font-bold">
                   {breakModalCount} {breakModalCount === 1 ? "Break" : "Breaks"} Options
                 </div>
-                <div className="text-[11.5px] text-white/80">
+                <div className="text-[length:calc(11.5px*var(--rd-fs))] text-white/80">
                   Leave stations blank for automatic best junctions
                 </div>
               </div>
@@ -1090,7 +1090,7 @@ export default function JourneyPlannerPage({
                     />
                   </div>
                   <div className="w-[88px] shrink-0">
-                    <label className="block text-[10px] font-bold uppercase text-[var(--text-muted)] mb-1">
+                    <label className="block text-[length:calc(10px*var(--rd-fs))] font-bold uppercase text-[var(--text-muted)] mb-1">
                       Min Halt
                     </label>
                     <select
@@ -1101,7 +1101,7 @@ export default function JourneyPlannerPage({
                           prev.map((row, i) => (i === idx ? { ...row, halt: val } : row))
                         );
                       }}
-                      className="rd-input-box w-full px-2 py-2.5 text-[12.5px] font-bold text-[var(--text-primary)] bg-[var(--bg-elevated)] outline-none cursor-pointer"
+                      className="rd-input-box w-full px-2 py-2.5 text-[length:calc(12.5px*var(--rd-fs))] font-bold text-[var(--text-primary)] bg-[var(--bg-elevated)] outline-none cursor-pointer"
                     >
                       {HALT_OPTIONS.map((h) => (
                         <option key={h} value={h}>
@@ -1122,14 +1122,14 @@ export default function JourneyPlannerPage({
                     Array.from({ length: breakModalCount }, () => ({ station: null, halt: 1 }))
                   )
                 }
-                className="rd-btn-secondary px-4 py-2.5 text-[13px]"
+                className="rd-btn-secondary px-4 py-2.5 text-[length:calc(13px*var(--rd-fs))]"
               >
                 Reset
               </button>
               <button
                 type="button"
                 onClick={applyBreakFilterPopup}
-                className="rd-btn-primary flex-1 py-2.5 text-[13.5px]"
+                className="rd-btn-primary flex-1 py-2.5 text-[length:calc(13.5px*var(--rd-fs))]"
               >
                 Find {breakModalCount}-Break Routes
               </button>

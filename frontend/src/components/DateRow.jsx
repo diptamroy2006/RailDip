@@ -26,7 +26,7 @@ export default function DateRow({
   return (
     <div>
       {label && (
-        <label className="block text-[11px] font-bold uppercase tracking-[0.06em] text-[var(--text-muted)] mb-1">
+        <label className="block text-[length:calc(11px*var(--rd-fs))] font-bold uppercase tracking-[0.06em] text-[var(--text-muted)] mb-1">
           {label}
         </label>
       )}
@@ -43,7 +43,7 @@ export default function DateRow({
           >
             <Calendar className="w-4 h-4 text-[var(--maroon-800)] shrink-0" />
             <span
-              className={`text-[13.5px] font-bold truncate ${
+              className={`text-[length:calc(13.5px*var(--rd-fs))] font-bold truncate ${
                 value ? "text-[var(--text-primary)]" : "text-[var(--text-muted)] font-normal"
               }`}
             >

@@ -16,7 +16,7 @@ export default function CardHero({ title }) {
 
         {/* Left headline sitting cleanly above fade */}
         <div className="relative z-10 max-w-[56%] sm:max-w-[52%] pb-1">
-          <h1 className="text-[26px] sm:text-[32px] font-extrabold leading-[1.08] tracking-[-0.025em] text-[var(--text-primary)]">
+          <h1 className="text-[length:calc(26px*var(--rd-fs))] sm:text-[length:calc(32px*var(--rd-fs))] font-extrabold leading-[1.08] tracking-[-0.025em] text-[var(--text-primary)]">
             {title}
           </h1>
         </div>

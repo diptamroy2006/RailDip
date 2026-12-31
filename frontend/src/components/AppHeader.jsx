@@ -19,7 +19,7 @@ export default function AppHeader({
               alt="RailDip"
               className="w-8 h-8 object-contain shrink-0 drop-shadow-[0_2px_6px_rgba(253,230,138,0.45)]"
             />
-            <span className="text-[20px] font-extrabold tracking-[-0.02em] text-[#fffaf4] truncate">
+            <span className="text-[length:calc(20px*var(--rd-fs))] font-extrabold tracking-[-0.02em] text-[#fffaf4] truncate">
               RailDip
             </span>
           </div>
@@ -37,11 +37,11 @@ export default function AppHeader({
             )}
 
             <div className="min-w-0 flex-1">
-              <div className="text-[16px] sm:text-[17px] font-bold leading-tight truncate">
+              <div className="text-[length:calc(16px*var(--rd-fs))] sm:text-[length:calc(17px*var(--rd-fs))] font-bold leading-tight truncate">
                 {title}
               </div>
               {subtitle && (
-                <div className="text-[12px] text-white/80 truncate mt-0.5">{subtitle}</div>
+                <div className="text-[length:calc(12px*var(--rd-fs))] text-white/80 truncate mt-0.5">{subtitle}</div>
               )}
             </div>
           </div>

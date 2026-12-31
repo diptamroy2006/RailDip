@@ -276,7 +276,7 @@ export default function PnrStatusPage({
                       if (e.key === "Enter") fetchPnr(pnrInput, false);
                     }}
                     placeholder="Enter 10-Digit PNR Number"
-                    className="w-full bg-transparent outline-none font-mono-num text-[15px] font-bold tracking-[0.06em] text-[var(--text-primary)] placeholder:font-sans placeholder:tracking-normal placeholder:font-normal placeholder:text-[var(--text-muted)] min-w-0"
+                    className="w-full bg-transparent outline-none font-mono-num text-[length:calc(15px*var(--rd-fs))] font-bold tracking-[0.06em] text-[var(--text-primary)] placeholder:font-sans placeholder:tracking-normal placeholder:font-normal placeholder:text-[var(--text-muted)] min-w-0"
                   />
 
                   {pnrInput ? (
@@ -292,7 +292,7 @@ export default function PnrStatusPage({
                     <button
                       type="button"
                       onClick={handlePaste}
-                      className="px-2.5 py-1 rounded-[6px] bg-[var(--maroon-100)] text-[var(--maroon-800)] hover:brightness-95 text-[12px] font-bold inline-flex items-center gap-1 shrink-0 cursor-pointer"
+                      className="px-2.5 py-1 rounded-[6px] bg-[var(--maroon-100)] text-[var(--maroon-800)] hover:brightness-95 text-[length:calc(12px*var(--rd-fs))] font-bold inline-flex items-center gap-1 shrink-0 cursor-pointer"
                     >
                       <ClipboardPaste className="w-3.5 h-3.5" />
                       <span>Paste</span>
@@ -301,7 +301,7 @@ export default function PnrStatusPage({
                 </div>
 
                 {error && (
-                  <div className="px-3 py-2 rounded-[7px] bg-[var(--crimson-100)] text-[var(--crimson-700)] text-[12px] font-semibold flex items-center gap-1.5">
+                  <div className="px-3 py-2 rounded-[7px] bg-[var(--crimson-100)] text-[var(--crimson-700)] text-[length:calc(12px*var(--rd-fs))] font-semibold flex items-center gap-1.5">
                     <AlertCircle className="w-4 h-4 shrink-0" />
                     <span>{error}</span>
                   </div>
@@ -311,7 +311,7 @@ export default function PnrStatusPage({
                   type="button"
                   disabled={loading}
                   onClick={() => fetchPnr(pnrInput, false)}
-                  className="rd-btn-primary w-full py-3 text-[14px] flex items-center justify-center gap-2"
+                  className="rd-btn-primary w-full py-3 text-[length:calc(14px*var(--rd-fs))] flex items-center justify-center gap-2"
                 >
                   {loading ? (
                     <>
@@ -331,10 +331,10 @@ export default function PnrStatusPage({
                 <section className="rd-card overflow-hidden">
                   <div className="rd-header-shine px-4 py-2.5 flex items-center justify-between gap-2">
                     <div className="min-w-0">
-                      <div className="text-[11px] text-white/75 font-bold uppercase tracking-wider">
+                      <div className="text-[length:calc(11px*var(--rd-fs))] text-white/75 font-bold uppercase tracking-wider">
                         PNR {activeResult.pnr}
                       </div>
-                      <div className="text-[14.5px] font-extrabold truncate">
+                      <div className="text-[length:calc(14.5px*var(--rd-fs))] font-extrabold truncate">
                         {activeResult.train_no} - {activeResult.train_name}
                       </div>
                     </div>
@@ -355,34 +355,34 @@ export default function PnrStatusPage({
 
                   <div className="p-4 space-y-3">
                     {activeResult.train_cancel_status && (
-                      <div className="px-3 py-2 rounded-[7px] bg-[var(--crimson-100)] text-[var(--crimson-700)] text-[12px] font-bold">
+                      <div className="px-3 py-2 rounded-[7px] bg-[var(--crimson-100)] text-[var(--crimson-700)] text-[length:calc(12px*var(--rd-fs))] font-bold">
                         Alert: {activeResult.train_cancel_status}
                       </div>
                     )}
 
                     <div className="grid grid-cols-3 gap-2 text-center rd-subcard p-2.5">
                       <div>
-                        <div className="text-[10px] uppercase font-bold text-[var(--text-muted)]">
+                        <div className="text-[length:calc(10px*var(--rd-fs))] uppercase font-bold text-[var(--text-muted)]">
                           From
                         </div>
-                        <div className="font-mono-num text-[14px] font-extrabold text-[var(--maroon-800)]">
+                        <div className="font-mono-num text-[length:calc(14px*var(--rd-fs))] font-extrabold text-[var(--maroon-800)]">
                           {activeResult.boarding_code || activeResult.source_code || "--"}
                         </div>
                         {activeResult.departure_time && (
-                          <div className="font-mono-num text-[11px] text-[var(--text-secondary)]">
+                          <div className="font-mono-num text-[length:calc(11px*var(--rd-fs))] text-[var(--text-secondary)]">
                             {activeResult.departure_time}
                           </div>
                         )}
                       </div>
 
                       <div className="border-x border-[var(--border-soft)] px-1">
-                        <div className="text-[10px] uppercase font-bold text-[var(--text-muted)]">
+                        <div className="text-[length:calc(10px*var(--rd-fs))] uppercase font-bold text-[var(--text-muted)]">
                           Journey Date
                         </div>
-                        <div className="text-[12px] font-extrabold text-[var(--text-primary)] mt-0.5">
+                        <div className="text-[length:calc(12px*var(--rd-fs))] font-extrabold text-[var(--text-primary)] mt-0.5">
                           {activeResult.date_of_journey || "--"}
                         </div>
-                        <div className="text-[10.5px] font-bold text-[var(--gold-600)]">
+                        <div className="text-[length:calc(10.5px*var(--rd-fs))] font-bold text-[var(--gold-600)]">
                           {[activeResult.journey_class, activeResult.quota]
                             .filter(Boolean)
                             .join(" • ") || "--"}
@@ -390,14 +390,14 @@ export default function PnrStatusPage({
                       </div>
 
                       <div>
-                        <div className="text-[10px] uppercase font-bold text-[var(--text-muted)]">
+                        <div className="text-[length:calc(10px*var(--rd-fs))] uppercase font-bold text-[var(--text-muted)]">
                           To
                         </div>
-                        <div className="font-mono-num text-[14px] font-extrabold text-[var(--maroon-800)]">
+                        <div className="font-mono-num text-[length:calc(14px*var(--rd-fs))] font-extrabold text-[var(--maroon-800)]">
                           {activeResult.reservation_upto || activeResult.dest_code || "--"}
                         </div>
                         {activeResult.arrival_time && (
-                          <div className="font-mono-num text-[11px] text-[var(--text-secondary)]">
+                          <div className="font-mono-num text-[length:calc(11px*var(--rd-fs))] text-[var(--text-secondary)]">
                             {activeResult.arrival_time}
                           </div>
                         )}
@@ -407,7 +407,7 @@ export default function PnrStatusPage({
                     {activeResult.boarding_code &&
                       activeResult.source_code &&
                       activeResult.boarding_code !== activeResult.source_code && (
-                        <div className="text-[11.5px] font-semibold text-[var(--text-secondary)]">
+                        <div className="text-[length:calc(11.5px*var(--rd-fs))] font-semibold text-[var(--text-secondary)]">
                           Booked from{" "}
                           <span className="font-mono-num font-bold">
                             {activeResult.source_code}
@@ -419,20 +419,20 @@ export default function PnrStatusPage({
                         </div>
                       )}
 
-                    <div className="flex items-center justify-between text-[12px]">
+                    <div className="flex items-center justify-between text-[length:calc(12px*var(--rd-fs))]">
                       <span className="inline-flex items-center gap-1 font-bold text-[var(--text-primary)]">
                         <CheckCircle2 className="w-3.5 h-3.5 text-[var(--emerald-700)]" />
                         {activeResult.chart_status || "Chart Not Prepared"}
                       </span>
-                      <span className="text-[11px] font-semibold text-[var(--text-muted)]">
+                      <span className="text-[length:calc(11px*var(--rd-fs))] font-semibold text-[var(--text-muted)]">
                         Updated {formatRelativeTime(activeResult.fetched_at)}
                       </span>
                     </div>
 
                     <div className="border border-[var(--border-soft)] rounded-[8px] overflow-hidden">
-                      <table className="w-full text-left border-collapse text-[12px]">
+                      <table className="w-full text-left border-collapse text-[length:calc(12px*var(--rd-fs))]">
                         <thead>
-                          <tr className="bg-[var(--bg-subtle)] text-[10.5px] uppercase text-[var(--text-muted)] border-b border-[var(--border-soft)]">
+                          <tr className="bg-[var(--bg-subtle)] text-[length:calc(10.5px*var(--rd-fs))] uppercase text-[var(--text-muted)] border-b border-[var(--border-soft)]">
                             <th className="py-2 px-3 font-bold">Pax</th>
                             <th className="py-2 px-2 font-bold">Booking</th>
                             <th className="py-2 px-3 font-bold text-right">Current Status</th>
@@ -452,7 +452,7 @@ export default function PnrStatusPage({
                                 </td>
                                 <td className="py-2 px-3 text-right">
                                   <span
-                                    className="inline-block font-mono-num text-[11.5px] font-extrabold px-2 py-0.5 rounded-[5px]"
+                                    className="inline-block font-mono-num text-[length:calc(11.5px*var(--rd-fs))] font-extrabold px-2 py-0.5 rounded-[5px]"
                                     style={{ background: st.bg, color: st.text }}
                                   >
                                     {summarizePassenger(p)}
@@ -469,7 +469,7 @@ export default function PnrStatusPage({
                       <button
                         type="button"
                         onClick={() => openCoachForItem(activeResult)}
-                        className="rd-btn-secondary py-2 text-[12px] inline-flex items-center justify-center gap-1.5"
+                        className="rd-btn-secondary py-2 text-[length:calc(12px*var(--rd-fs))] inline-flex items-center justify-center gap-1.5"
                       >
                         <Armchair className="w-3.5 h-3.5 text-[var(--maroon-800)]" />
                         <span>Coach</span>
@@ -477,7 +477,7 @@ export default function PnrStatusPage({
                       <button
                         type="button"
                         onClick={() => handleTrackFromPnr(activeResult)}
-                        className="rd-btn-secondary py-2 text-[12px] inline-flex items-center justify-center gap-1.5"
+                        className="rd-btn-secondary py-2 text-[length:calc(12px*var(--rd-fs))] inline-flex items-center justify-center gap-1.5"
                       >
                         <MapPin className="w-3.5 h-3.5 text-[var(--teal-700)]" />
                         <span>Track</span>
@@ -485,7 +485,7 @@ export default function PnrStatusPage({
                       <button
                         type="button"
                         onClick={() => handleSharePnr(activeResult)}
-                        className="rd-btn-secondary py-2 text-[12px] inline-flex items-center justify-center gap-1.5"
+                        className="rd-btn-secondary py-2 text-[length:calc(12px*var(--rd-fs))] inline-flex items-center justify-center gap-1.5"
                       >
                         <Share2 className="w-3.5 h-3.5 text-[var(--gold-600)]" />
                         <span>Share</span>
@@ -498,13 +498,13 @@ export default function PnrStatusPage({
 
             {/* Right Column on Desktop / Below on Mobile: Recent PNRs */}
             <section className="space-y-2.5">
-              <div className="flex items-center gap-1.5 text-[12px] font-extrabold uppercase tracking-[0.08em] text-[var(--text-muted)]">
+              <div className="flex items-center gap-1.5 text-[length:calc(12px*var(--rd-fs))] font-extrabold uppercase tracking-[0.08em] text-[var(--text-muted)]">
                 <History className="w-3.5 h-3.5" />
                 <span>{t(lang, "recentSearches")}</span>
               </div>
 
               {recents.length === 0 ? (
-                <div className="rd-subcard p-6 text-center text-[13px] text-[var(--text-muted)]">
+                <div className="rd-subcard p-6 text-center text-[length:calc(13px*var(--rd-fs))] text-[var(--text-muted)]">
                   Saved PNR cards will appear here for one-tap refresh and tracking.
                 </div>
               ) : (
@@ -526,11 +526,11 @@ export default function PnrStatusPage({
                         }}
                         className="rd-card overflow-hidden cursor-pointer hover:border-[var(--maroon-800)] transition"
                       >
-                        <div className="rd-header-shine px-3.5 py-1.5 flex items-center justify-between text-[12px] font-bold">
+                        <div className="rd-header-shine px-3.5 py-1.5 flex items-center justify-between text-[length:calc(12px*var(--rd-fs))] font-bold">
                           <span className="font-mono-num">
                             {item.boarding_code || item.source_code || "--"}
                           </span>
-                          <span className="text-white/90 text-[11.5px] truncate px-2">
+                          <span className="text-white/90 text-[length:calc(11.5px*var(--rd-fs))] truncate px-2">
                             {item.date_of_journey || "--"}
                             {item.departure_time ? ` • ${item.departure_time}` : ""}
                           </span>
@@ -543,17 +543,17 @@ export default function PnrStatusPage({
                           <span className="w-[4px] shrink-0" style={{ background: style.bar }} />
 
                           <div className="flex-1 p-3.5 min-w-0 space-y-1.5">
-                            <div className="text-[14px] font-extrabold text-[var(--text-primary)] truncate">
+                            <div className="text-[length:calc(14px*var(--rd-fs))] font-extrabold text-[var(--text-primary)] truncate">
                               {item.train_no} - {item.train_name}
                             </div>
-                            <div className="font-mono-num text-[12px] font-bold text-[var(--text-secondary)]">
+                            <div className="font-mono-num text-[length:calc(12px*var(--rd-fs))] font-bold text-[var(--text-secondary)]">
                               PNR {item.pnr}
                             </div>
-                            <div className="text-[12px] text-[var(--text-secondary)]">
+                            <div className="text-[length:calc(12px*var(--rd-fs))] text-[var(--text-secondary)]">
                               {item.chart_status || "Chart Not Prepared"}
                             </div>
                             <div
-                              className="text-[11.5px] font-semibold"
+                              className="text-[length:calc(11.5px*var(--rd-fs))] font-semibold"
                               style={{ color: style.text }}
                             >
                               Updated {formatRelativeTime(item.fetched_at)}
@@ -565,7 +565,7 @@ export default function PnrStatusPage({
                                 return (
                                   <span
                                     key={p.number}
-                                    className="font-mono-num text-[11px] font-extrabold px-2 py-0.5 rounded-[5px]"
+                                    className="font-mono-num text-[length:calc(11px*var(--rd-fs))] font-extrabold px-2 py-0.5 rounded-[5px]"
                                     style={{ background: pStyle.bg, color: pStyle.text }}
                                   >
                                     {summarizePassenger(p)}
@@ -573,7 +573,7 @@ export default function PnrStatusPage({
                                 );
                               })}
                               {(item.passengers || []).length > 3 && (
-                                <span className="text-[11px] font-bold px-2 py-0.5 rounded-[5px] bg-[var(--bg-subtle)] text-[var(--text-muted)]">
+                                <span className="text-[length:calc(11px*var(--rd-fs))] font-bold px-2 py-0.5 rounded-[5px] bg-[var(--bg-subtle)] text-[var(--text-muted)]">
                                   +{item.passengers.length - 3} more
                                 </span>
                               )}

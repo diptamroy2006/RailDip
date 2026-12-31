@@ -116,8 +116,8 @@ export default function ChartVacancyModal({ onClose }) {
           <div className="flex items-center gap-2 min-w-0">
             <ClipboardList className="w-4 h-4 shrink-0" />
             <div className="min-w-0">
-              <div className="text-[15px] font-bold leading-tight">Chart Vacancy</div>
-              <div className="text-[11px] text-white/80 truncate">
+              <div className="text-[length:calc(15px*var(--rd-fs))] font-bold leading-tight">Chart Vacancy</div>
+              <div className="text-[length:calc(11px*var(--rd-fs))] text-white/80 truncate">
                 Live vacant berths after reservation chart preparation
               </div>
             </div>
@@ -161,13 +161,13 @@ export default function ChartVacancyModal({ onClose }) {
             />
 
             <div>
-              <label className="block text-[11px] font-bold uppercase tracking-[0.06em] text-[var(--text-muted)] mb-1">
+              <label className="block text-[length:calc(11px*var(--rd-fs))] font-bold uppercase tracking-[0.06em] text-[var(--text-muted)] mb-1">
                 Boarding Station
               </label>
               <div className="rd-input-box px-2.5 py-2.5 flex items-center gap-2">
                 <MapPin className="w-4 h-4 text-[var(--maroon-800)] shrink-0" />
                 {stopsLoading ? (
-                  <span className="text-[13px] text-[var(--text-muted)] inline-flex items-center gap-1.5">
+                  <span className="text-[length:calc(13px*var(--rd-fs))] text-[var(--text-muted)] inline-flex items-center gap-1.5">
                     <Loader2 className="w-3.5 h-3.5 animate-spin" />
                     Loading route stations...
                   </span>
@@ -178,7 +178,7 @@ export default function ChartVacancyModal({ onClose }) {
                       setBoardingStation(e.target.value);
                       setError("");
                     }}
-                    className="w-full bg-transparent outline-none text-[13.5px] font-bold text-[var(--text-primary)] cursor-pointer"
+                    className="w-full bg-transparent outline-none text-[length:calc(13.5px*var(--rd-fs))] font-bold text-[var(--text-primary)] cursor-pointer"
                   >
                     {stops.map((st) => (
                       <option key={st.seq} value={st.code}>
@@ -193,7 +193,7 @@ export default function ChartVacancyModal({ onClose }) {
                     value={boardingStation}
                     onChange={(e) => setBoardingStation(e.target.value.toUpperCase())}
                     placeholder="Select a train or type code (e.g., HWH)"
-                    className="w-full bg-transparent outline-none text-[13.5px] font-bold text-[var(--text-primary)] uppercase"
+                    className="w-full bg-transparent outline-none text-[length:calc(13.5px*var(--rd-fs))] font-bold text-[var(--text-primary)] uppercase"
                   />
                 )}
               </div>
@@ -209,7 +209,7 @@ export default function ChartVacancyModal({ onClose }) {
             />
 
             {error && (
-              <div className="px-3 py-2 rounded-[7px] bg-[var(--crimson-100)] text-[var(--crimson-700)] text-[12px] font-semibold flex items-start gap-1.5">
+              <div className="px-3 py-2 rounded-[7px] bg-[var(--crimson-100)] text-[var(--crimson-700)] text-[length:calc(12px*var(--rd-fs))] font-semibold flex items-start gap-1.5">
                 <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
                 <span>{error}</span>
               </div>
@@ -219,7 +219,7 @@ export default function ChartVacancyModal({ onClose }) {
               type="button"
               disabled={loading}
               onClick={handleCheck}
-              className="rd-btn-primary w-full py-2.5 text-[13.5px] font-bold inline-flex items-center justify-center gap-2 disabled:opacity-60"
+              className="rd-btn-primary w-full py-2.5 text-[length:calc(13.5px*var(--rd-fs))] font-bold inline-flex items-center justify-center gap-2 disabled:opacity-60"
             >
               {loading ? (
                 <>
@@ -240,14 +240,14 @@ export default function ChartVacancyModal({ onClose }) {
               {/* Summary Card */}
               <div className="rd-subcard p-3 space-y-1.5">
                 <div className="flex items-center justify-between gap-2">
-                  <div className="text-[13.5px] font-extrabold text-[var(--text-primary)] truncate">
+                  <div className="text-[length:calc(13.5px*var(--rd-fs))] font-extrabold text-[var(--text-primary)] truncate">
                     {result.train_no} - {result.train_name || selectedTrain?.train_name || ""}
                   </div>
-                  <span className="px-2 py-0.5 rounded-[6px] bg-[var(--emerald-100)] text-[var(--emerald-700)] font-mono-num text-[11.5px] font-extrabold shrink-0">
+                  <span className="px-2 py-0.5 rounded-[6px] bg-[var(--emerald-100)] text-[var(--emerald-700)] font-mono-num text-[length:calc(11.5px*var(--rd-fs))] font-extrabold shrink-0">
                     {result.total_vacant} Vacant
                   </span>
                 </div>
-                <div className="text-[11.5px] text-[var(--text-secondary)] flex flex-wrap gap-x-3 gap-y-0.5">
+                <div className="text-[length:calc(11.5px*var(--rd-fs))] text-[var(--text-secondary)] flex flex-wrap gap-x-3 gap-y-0.5">
                   <span>
                     Route: <strong className="font-mono-num">{result.from} → {result.to}</strong>
                   </span>
@@ -261,7 +261,7 @@ export default function ChartVacancyModal({ onClose }) {
                   )}
                 </div>
                 {(result.chart_one_date || result.chart_two_date) && (
-                  <div className="text-[11px] text-[var(--text-muted)]">
+                  <div className="text-[length:calc(11px*var(--rd-fs))] text-[var(--text-muted)]">
                     {result.chart_two_date
                       ? `2nd Chart: ${result.chart_two_date}`
                       : `1st Chart: ${result.chart_one_date}`}
@@ -275,7 +275,7 @@ export default function ChartVacancyModal({ onClose }) {
                   <button
                     type="button"
                     onClick={() => setSelectedClass("ALL")}
-                    className={`px-2.5 py-1 text-[11.5px] font-bold ${
+                    className={`px-2.5 py-1 text-[length:calc(11.5px*var(--rd-fs))] font-bold ${
                       selectedClass === "ALL" ? "rd-chip rd-chip-active" : "rd-chip"
                     }`}
                   >
@@ -286,7 +286,7 @@ export default function ChartVacancyModal({ onClose }) {
                       key={cls.class_code}
                       type="button"
                       onClick={() => setSelectedClass(cls.class_code)}
-                      className={`px-2.5 py-1 text-[11.5px] font-bold ${
+                      className={`px-2.5 py-1 text-[length:calc(11.5px*var(--rd-fs))] font-bold ${
                         selectedClass === cls.class_code ? "rd-chip rd-chip-active" : "rd-chip"
                       }`}
                     >
@@ -298,15 +298,15 @@ export default function ChartVacancyModal({ onClose }) {
 
               {/* Vacant Berths Table */}
               {filteredBerths.length === 0 ? (
-                <div className="rd-subcard px-4 py-5 text-center text-[12.5px] text-[var(--text-muted)]">
+                <div className="rd-subcard px-4 py-5 text-center text-[length:calc(12.5px*var(--rd-fs))] text-[var(--text-muted)]">
                   No vacant berths reported in{" "}
                   {selectedClass === "ALL" ? "this chart" : `class ${selectedClass}`}.
                 </div>
               ) : (
                 <div className="border border-[var(--border-soft)] rounded-[9px] overflow-hidden">
-                  <table className="w-full text-left border-collapse text-[12px]">
+                  <table className="w-full text-left border-collapse text-[length:calc(12px*var(--rd-fs))]">
                     <thead>
-                      <tr className="bg-[var(--bg-subtle)] text-[10.5px] uppercase text-[var(--text-muted)] border-b border-[var(--border-soft)]">
+                      <tr className="bg-[var(--bg-subtle)] text-[length:calc(10.5px*var(--rd-fs))] uppercase text-[var(--text-muted)] border-b border-[var(--border-soft)]">
                         <th className="py-2 px-2.5 font-bold">Coach</th>
                         <th className="py-2 px-2 font-bold">Berth</th>
                         <th className="py-2 px-2 font-bold">Type</th>
@@ -318,7 +318,7 @@ export default function ChartVacancyModal({ onClose }) {
                         <tr key={`${b.coach}-${b.berth_no}-${b.from_station}-${idx}`}>
                           <td className="py-2 px-2.5 font-mono-num font-extrabold text-[var(--maroon-800)]">
                             {b.coach}
-                            <span className="ml-1 text-[10px] font-bold text-[var(--text-muted)]">
+                            <span className="ml-1 text-[length:calc(10px*var(--rd-fs))] font-bold text-[var(--text-muted)]">
                               {b.class_code}
                             </span>
                           </td>
@@ -328,7 +328,7 @@ export default function ChartVacancyModal({ onClose }) {
                           <td className="py-2 px-2 text-[var(--text-secondary)]">
                             <span className="font-mono-num font-bold">{b.berth_code || "--"}</span>
                             {BERTH_LABELS[b.berth_code] && (
-                              <span className="text-[10.5px] text-[var(--text-muted)] ml-1">
+                              <span className="text-[length:calc(10.5px*var(--rd-fs))] text-[var(--text-muted)] ml-1">
                                 ({BERTH_LABELS[b.berth_code]})
                               </span>
                             )}
@@ -346,14 +346,14 @@ export default function ChartVacancyModal({ onClose }) {
               {/* Coach Composition Strip */}
               {result.coaches?.length > 0 && (
                 <div className="space-y-1.5">
-                  <div className="text-[11px] font-bold uppercase tracking-[0.06em] text-[var(--text-muted)]">
+                  <div className="text-[length:calc(11px*var(--rd-fs))] font-bold uppercase tracking-[0.06em] text-[var(--text-muted)]">
                     Charted Coaches ({result.coaches.length})
                   </div>
                   <div className="flex flex-wrap gap-1.5">
                     {result.coaches.map((c, i) => (
                       <span
                         key={`${c.coach}-${i}`}
-                        className="px-2 py-0.5 rounded-[5px] bg-[var(--bg-subtle)] border border-[var(--border-soft)] font-mono-num text-[11px] font-bold text-[var(--text-primary)]"
+                        className="px-2 py-0.5 rounded-[5px] bg-[var(--bg-subtle)] border border-[var(--border-soft)] font-mono-num text-[length:calc(11px*var(--rd-fs))] font-bold text-[var(--text-primary)]"
                       >
                         {c.coach}
                         {c.class_code ? `·${c.class_code}` : ""}

@@ -28,6 +28,7 @@ const PAGE_SESSION_KEYS = {
 export default function App() {
   const [theme, setTheme] = useState(() => storage.getTheme());
   const [lang, setLang] = useState(() => storage.getLang());
+  const [fontScale, setFontScale] = useState(() => storage.getFontScale());
   const [nav, setNav] = useState(() => getInitialNavState());
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [liveStationModal, setLiveStationModal] = useState(null);
@@ -85,6 +86,11 @@ export default function App() {
   useEffect(() => {
     storage.setLang(lang);
   }, [lang]);
+
+  useEffect(() => {
+    document.documentElement.style.setProperty("--rd-fs", String(fontScale));
+    storage.setFontScale(fontScale);
+  }, [fontScale]);
 
   useEffect(() => {
     replaceNavHistory(nav);
@@ -212,7 +218,7 @@ export default function App() {
   return (
     <div className="rd-shell">
       {!isOnline && (
-        <div className="bg-[var(--amber-100)] text-[var(--amber-700)] px-3 py-1.5 text-[11.5px] font-bold flex items-center justify-center gap-1.5 border-b border-[var(--border-soft)]">
+        <div className="bg-[var(--amber-100)] text-[var(--amber-700)] px-3 py-1.5 text-[length:calc(11.5px*var(--rd-fs))] font-bold flex items-center justify-center gap-1.5 border-b border-[var(--border-soft)]">
           <WifiOff className="w-3.5 h-3.5 shrink-0" />
           <span>Offline mode — timetables & routes work, live updates paused</span>
         </div>
@@ -288,6 +294,8 @@ export default function App() {
         onToggleTheme={() => setTheme((p) => (p === "dark" ? "light" : "dark"))}
         lang={lang}
         onChangeLang={setLang}
+        fontScale={fontScale}
+        onChangeFontScale={setFontScale}
         onOpenRecentItem={handleOpenRecentFromHome}
         onToast={showToast}
       />
@@ -317,7 +325,7 @@ export default function App() {
 
       {toast && (
         <div
-          className="rd-toast-pop fixed bottom-20 left-1/2 -translate-x-1/2 z-[70] px-4 py-2 rounded-[8px] text-[12.5px] font-bold text-[#fffaf4]"
+          className="rd-toast-pop fixed bottom-20 left-1/2 -translate-x-1/2 z-[70] px-4 py-2 rounded-[8px] text-[length:calc(12.5px*var(--rd-fs))] font-bold text-[#fffaf4]"
           style={{
             background: "rgba(38, 20, 24, 0.94)",
             boxShadow: "var(--shadow-pop)",

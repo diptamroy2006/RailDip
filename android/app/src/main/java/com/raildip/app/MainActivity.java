@@ -100,6 +100,7 @@ public class MainActivity extends AppCompatActivity {
     private static final Set<String> ALLOWED_PREF_KEYS = new HashSet<>(Arrays.asList(
             "raildip_theme",
             "raildip_lang",
+            "raildip_font_scale",
             "raildip_recent_journey",
             "raildip_recent_search",
             "raildip_recent_pnr",

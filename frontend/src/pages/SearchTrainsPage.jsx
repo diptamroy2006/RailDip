@@ -361,7 +361,7 @@ export default function SearchTrainsPage({
 
                   {/* Swap button centered vertically between From and To boxes on the right */}
                   <div className="flex items-end justify-between py-1.5">
-                    <label className="text-[11px] font-bold uppercase tracking-[0.06em] text-[var(--text-muted)] leading-none">
+                    <label className="text-[length:calc(11px*var(--rd-fs))] font-bold uppercase tracking-[0.06em] text-[var(--text-muted)] leading-none">
                       To Station
                     </label>
                     <button
@@ -388,7 +388,7 @@ export default function SearchTrainsPage({
                   <button
                     type="button"
                     onClick={() => setRouteMode("all")}
-                    className={`py-2 rounded-[6px] text-[12.5px] font-bold transition cursor-pointer ${
+                    className={`py-2 rounded-[6px] text-[length:calc(12.5px*var(--rd-fs))] font-bold transition cursor-pointer ${
                       routeMode === "all"
                         ? "bg-[var(--bg-surface)] text-[var(--maroon-800)] shadow-sm border border-[var(--maroon-200)]"
                         : "text-[var(--text-secondary)]"
@@ -399,7 +399,7 @@ export default function SearchTrainsPage({
                   <button
                     type="button"
                     onClick={() => setRouteMode("running")}
-                    className={`py-2 rounded-[6px] text-[12.5px] font-bold transition cursor-pointer inline-flex items-center justify-center gap-1.5 ${
+                    className={`py-2 rounded-[6px] text-[length:calc(12.5px*var(--rd-fs))] font-bold transition cursor-pointer inline-flex items-center justify-center gap-1.5 ${
                       routeMode === "running"
                         ? "bg-[var(--bg-surface)] text-[var(--teal-700)] shadow-sm border border-[var(--teal-700)]/30"
                         : "text-[var(--text-secondary)]"
@@ -422,7 +422,7 @@ export default function SearchTrainsPage({
                   />
                 ) : (
                   <div>
-                    <label className="block text-[11px] font-bold uppercase tracking-[0.06em] text-[var(--text-muted)] mb-1">
+                    <label className="block text-[length:calc(11px*var(--rd-fs))] font-bold uppercase tracking-[0.06em] text-[var(--text-muted)] mb-1">
                       Train in Next
                     </label>
                     <div className="rd-input-box px-3 py-2 flex items-center gap-2">
@@ -430,7 +430,7 @@ export default function SearchTrainsPage({
                       <select
                         value={runHours}
                         onChange={(e) => setRunHours(Number(e.target.value))}
-                        className="w-full bg-transparent outline-none text-[14px] font-bold text-[var(--text-primary)] cursor-pointer"
+                        className="w-full bg-transparent outline-none text-[length:calc(14px*var(--rd-fs))] font-bold text-[var(--text-primary)] cursor-pointer"
                       >
                         <option value={2}>Next 2 Hours</option>
                         <option value={4}>Next 4 Hours</option>
@@ -443,7 +443,7 @@ export default function SearchTrainsPage({
                 <button
                   type="button"
                   onClick={() => runRouteSearch({})}
-                  className="rd-btn-primary w-full py-3 text-[14px] flex items-center justify-center gap-2"
+                  className="rd-btn-primary w-full py-3 text-[length:calc(14px*var(--rd-fs))] flex items-center justify-center gap-2"
                 >
                   <Search className="w-4 h-4" />
                   <span>Search Trains</span>
@@ -454,7 +454,7 @@ export default function SearchTrainsPage({
               <div className="space-y-4">
                 <div className="flex lg:hidden items-center gap-3">
                   <div className="h-px flex-1 bg-[var(--border-soft)]" />
-                  <span className="text-[11px] font-extrabold uppercase tracking-[0.12em] text-[var(--text-muted)]">
+                  <span className="text-[length:calc(11px*var(--rd-fs))] font-extrabold uppercase tracking-[0.12em] text-[var(--text-muted)]">
                     Or Search Directly
                   </span>
                   <div className="h-px flex-1 bg-[var(--border-soft)]" />
@@ -466,7 +466,7 @@ export default function SearchTrainsPage({
                     if (e.key === "Enter" && !e.defaultPrevented) handleDirectLookup();
                   }}
                 >
-                  <div className="text-[13px] font-extrabold text-[var(--text-primary)]">
+                  <div className="text-[length:calc(13px*var(--rd-fs))] font-extrabold text-[var(--text-primary)]">
                     Search by Train or Station
                   </div>
 
@@ -484,7 +484,7 @@ export default function SearchTrainsPage({
                     onClear={() => setDirectTrain(null)}
                   />
 
-                  <div className="text-center text-[11px] font-extrabold text-[var(--text-muted)]">
+                  <div className="text-center text-[length:calc(11px*var(--rd-fs))] font-extrabold text-[var(--text-muted)]">
                     — OR —
                   </div>
 
@@ -503,7 +503,7 @@ export default function SearchTrainsPage({
                   />
 
                   {error && (
-                    <div className="px-3 py-2 rounded-[7px] bg-[var(--crimson-100)] text-[var(--crimson-700)] text-[12px] font-semibold">
+                    <div className="px-3 py-2 rounded-[7px] bg-[var(--crimson-100)] text-[var(--crimson-700)] text-[length:calc(12px*var(--rd-fs))] font-semibold">
                       {error}
                     </div>
                   )}
@@ -511,7 +511,7 @@ export default function SearchTrainsPage({
                   <button
                     type="button"
                     onClick={handleDirectLookup}
-                    className="rd-btn-secondary w-full py-2.5 text-[13.5px] font-bold flex items-center justify-center gap-2"
+                    className="rd-btn-secondary w-full py-2.5 text-[length:calc(13.5px*var(--rd-fs))] font-bold flex items-center justify-center gap-2"
                   >
                     {directStation ? (
                       <Radio className="w-4 h-4 text-[var(--teal-700)]" />
@@ -526,7 +526,7 @@ export default function SearchTrainsPage({
 
             {recents.length > 0 && (
               <section className="space-y-2.5">
-                <div className="flex items-center gap-1.5 text-[12px] font-extrabold uppercase tracking-[0.08em] text-[var(--text-muted)]">
+                <div className="flex items-center gap-1.5 text-[length:calc(12px*var(--rd-fs))] font-extrabold uppercase tracking-[0.08em] text-[var(--text-muted)]">
                   <History className="w-3.5 h-3.5" />
                   <span>{t(lang, "recentSearches")}</span>
                 </div>
@@ -540,15 +540,15 @@ export default function SearchTrainsPage({
                       <div className="min-w-0">
                         {item.type === "route" ? (
                           <>
-                            <div className="flex items-center gap-1 font-mono-num text-[13px] font-extrabold text-[var(--maroon-800)]">
+                            <div className="flex items-center gap-1 font-mono-num text-[length:calc(13px*var(--rd-fs))] font-extrabold text-[var(--maroon-800)]">
                               <span>{item.fromCode}</span>
                               <ArrowRight className="w-3.5 h-3.5 text-[var(--gold-600)]" />
                               <span>{item.toCode}</span>
                             </div>
-                            <div className="text-[11px] text-[var(--text-secondary)] truncate mt-0.5">
+                            <div className="text-[length:calc(11px*var(--rd-fs))] text-[var(--text-secondary)] truncate mt-0.5">
                               {item.fromName} → {item.toName}
                             </div>
-                            <div className="text-[10.5px] font-bold text-[var(--text-muted)] mt-1">
+                            <div className="text-[length:calc(10.5px*var(--rd-fs))] font-bold text-[var(--text-muted)] mt-1">
                               {item.mode === "running"
                                 ? "Trains on Run"
                                 : item.date
@@ -560,25 +560,25 @@ export default function SearchTrainsPage({
                           </>
                         ) : item.type === "train" ? (
                           <>
-                            <div className="font-mono-num text-[13px] font-extrabold text-[var(--maroon-800)]">
+                            <div className="font-mono-num text-[length:calc(13px*var(--rd-fs))] font-extrabold text-[var(--maroon-800)]">
                               {item.trainNo}
                             </div>
-                            <div className="text-[11.5px] font-semibold text-[var(--text-primary)] truncate mt-0.5">
+                            <div className="text-[length:calc(11.5px*var(--rd-fs))] font-semibold text-[var(--text-primary)] truncate mt-0.5">
                               {item.trainName}
                             </div>
-                            <div className="text-[10px] font-bold text-[var(--teal-700)] mt-1">
+                            <div className="text-[length:calc(10px*var(--rd-fs))] font-bold text-[var(--teal-700)] mt-1">
                               Train Schedule
                             </div>
                           </>
                         ) : (
                           <>
-                            <div className="font-mono-num text-[13px] font-extrabold text-[var(--teal-700)]">
+                            <div className="font-mono-num text-[length:calc(13px*var(--rd-fs))] font-extrabold text-[var(--teal-700)]">
                               {item.stationCode}
                             </div>
-                            <div className="text-[11.5px] font-semibold text-[var(--text-primary)] truncate mt-0.5">
+                            <div className="text-[length:calc(11.5px*var(--rd-fs))] font-semibold text-[var(--text-primary)] truncate mt-0.5">
                               {item.stationName}
                             </div>
-                            <div className="text-[10px] font-bold text-[var(--text-muted)] mt-1">
+                            <div className="text-[length:calc(10px*var(--rd-fs))] font-bold text-[var(--text-muted)] mt-1">
                               Live Station
                             </div>
                           </>
@@ -632,12 +632,12 @@ export default function SearchTrainsPage({
             {loading && (
               <div className="py-16 flex flex-col items-center gap-2 text-[var(--text-muted)]">
                 <Loader2 className="w-7 h-7 animate-spin text-[var(--maroon-800)]" />
-                <span className="text-[13px] font-semibold">Fetching trains...</span>
+                <span className="text-[length:calc(13px*var(--rd-fs))] font-semibold">Fetching trains...</span>
               </div>
             )}
 
             {!loading && error && (
-              <div className="rd-card p-4 text-[13px] text-[var(--crimson-700)] font-semibold">
+              <div className="rd-card p-4 text-[length:calc(13px*var(--rd-fs))] text-[var(--crimson-700)] font-semibold">
                 {error}
               </div>
             )}
@@ -645,8 +645,8 @@ export default function SearchTrainsPage({
             {!loading && !error && filteredTrains.length === 0 && (
               <div className="rd-card p-8 text-center space-y-2 max-w-[460px] mx-auto">
                 <TrainFront className="w-8 h-8 mx-auto text-[var(--maroon-800)] opacity-70" />
-                <div className="text-[15px] font-extrabold">No trains found</div>
-                <p className="text-[12.5px] text-[var(--text-muted)]">
+                <div className="text-[length:calc(15px*var(--rd-fs))] font-extrabold">No trains found</div>
+                <p className="text-[length:calc(12.5px*var(--rd-fs))] text-[var(--text-muted)]">
                   {routeMode === "running"
                     ? `No live trains departing in the next ${runHours} hours. Try increasing the time window or switching to All Trains.`
                     : "Try clearing the date filter to view trains running on all days."}
@@ -655,7 +655,7 @@ export default function SearchTrainsPage({
             )}
 
             {!loading && filteredTrains.length > 0 && (
-              <div className="text-[12px] font-bold text-[var(--text-muted)]">
+              <div className="text-[length:calc(12px*var(--rd-fs))] font-bold text-[var(--text-muted)]">
                 {filteredTrains.length} Trains found
               </div>
             )}
@@ -666,13 +666,13 @@ export default function SearchTrainsPage({
                   <div key={tr.train_no} className="rd-card p-4 space-y-2.5">
                     <div className="flex items-start justify-between gap-2">
                       <div className="min-w-0">
-                        <div className="text-[14px] font-extrabold text-[var(--text-primary)] truncate">
+                        <div className="text-[length:calc(14px*var(--rd-fs))] font-extrabold text-[var(--text-primary)] truncate">
                           <span className="font-mono-num text-[var(--maroon-800)] mr-1.5">
                             {tr.train_no}
                           </span>
                           {tr.train_name}
                         </div>
-                        <div className="text-[11px] font-semibold text-[var(--text-muted)] mt-0.5">
+                        <div className="text-[length:calc(11px*var(--rd-fs))] font-semibold text-[var(--text-muted)] mt-0.5">
                           {tr.category}
                           {tr.platform ? ` • PF ${tr.platform}` : ""}
                           {tr.live && tr.delay_min > 0 ? (
@@ -703,23 +703,23 @@ export default function SearchTrainsPage({
 
                     <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2">
                       <div>
-                        <div className="font-mono-num text-[17px] font-extrabold text-[var(--text-primary)]">
+                        <div className="font-mono-num text-[length:calc(17px*var(--rd-fs))] font-extrabold text-[var(--text-primary)]">
                           {tr.dep_time}
                         </div>
-                        <div className="text-[11px] font-bold text-[var(--text-secondary)] truncate">
+                        <div className="text-[length:calc(11px*var(--rd-fs))] font-bold text-[var(--text-secondary)] truncate">
                           {tr.from_name || tr.from_code}
                         </div>
                       </div>
 
                       <div className="text-center px-1.5">
-                        <div className="font-mono-num text-[11px] font-bold text-[var(--text-secondary)]">
+                        <div className="font-mono-num text-[length:calc(11px*var(--rd-fs))] font-bold text-[var(--text-secondary)]">
                           {formatDuration(tr.duration_min)}
                         </div>
                         <div className="flex items-center justify-center gap-0.5 mt-1">
                           {DAY_LABELS.map((d, i) => (
                             <span
                               key={i}
-                              className={`text-[10px] font-extrabold ${
+                              className={`text-[length:calc(10px*var(--rd-fs))] font-extrabold ${
                                 tr.runs_days?.[i]
                                   ? "text-[var(--emerald-700)]"
                                   : "text-[var(--text-muted)] opacity-35"
@@ -730,17 +730,17 @@ export default function SearchTrainsPage({
                           ))}
                         </div>
                         {tr.distance_km > 0 && (
-                          <div className="text-[10px] font-mono-num text-[var(--text-muted)] mt-0.5">
+                          <div className="text-[length:calc(10px*var(--rd-fs))] font-mono-num text-[var(--text-muted)] mt-0.5">
                             {tr.distance_km} km
                           </div>
                         )}
                       </div>
 
                       <div className="text-right">
-                        <div className="font-mono-num text-[17px] font-extrabold text-[var(--text-primary)]">
+                        <div className="font-mono-num text-[length:calc(17px*var(--rd-fs))] font-extrabold text-[var(--text-primary)]">
                           {tr.arr_time}
                         </div>
-                        <div className="text-[11px] font-bold text-[var(--text-secondary)] truncate">
+                        <div className="text-[length:calc(11px*var(--rd-fs))] font-bold text-[var(--text-secondary)] truncate">
                           {tr.to_name || tr.to_code}
                         </div>
                       </div>
@@ -751,7 +751,7 @@ export default function SearchTrainsPage({
                         {(tr.classes || []).map((c) => (
                           <span
                             key={c}
-                            className="text-[10px] font-bold px-1.5 py-0.5 rounded-[4px] bg-[var(--bg-subtle)] text-[var(--text-secondary)] border border-[var(--border-soft)]"
+                            className="text-[length:calc(10px*var(--rd-fs))] font-bold px-1.5 py-0.5 rounded-[4px] bg-[var(--bg-subtle)] text-[var(--text-secondary)] border border-[var(--border-soft)]"
                           >
                             {c}
                           </span>
@@ -770,7 +770,7 @@ export default function SearchTrainsPage({
                             fallbackLastRun: true,
                           })
                         }
-                        className="rd-btn-primary px-3 py-1.5 text-[12px] inline-flex items-center gap-1.5 shrink-0"
+                        className="rd-btn-primary px-3 py-1.5 text-[length:calc(12px*var(--rd-fs))] inline-flex items-center gap-1.5 shrink-0"
                       >
                         <Radio className="w-3.5 h-3.5" />
                         <span>Track Live</span>
@@ -791,7 +791,7 @@ export default function SearchTrainsPage({
                 <button
                   type="button"
                   onClick={() => loadStationBoard(directStation, "live", stationHours, stationDate)}
-                  className={`py-1.5 rounded-[6px] text-[12.5px] font-bold cursor-pointer ${
+                  className={`py-1.5 rounded-[6px] text-[length:calc(12.5px*var(--rd-fs))] font-bold cursor-pointer ${
                     stationTab === "live"
                       ? "bg-[var(--bg-surface)] text-[var(--teal-700)] shadow-sm"
                       : "text-[var(--text-secondary)]"
@@ -804,7 +804,7 @@ export default function SearchTrainsPage({
                   onClick={() =>
                     loadStationBoard(directStation, "schedule", stationHours, stationDate)
                   }
-                  className={`py-1.5 rounded-[6px] text-[12.5px] font-bold cursor-pointer ${
+                  className={`py-1.5 rounded-[6px] text-[length:calc(12.5px*var(--rd-fs))] font-bold cursor-pointer ${
                     stationTab === "schedule"
                       ? "bg-[var(--bg-surface)] text-[var(--maroon-800)] shadow-sm"
                       : "text-[var(--text-secondary)]"
@@ -816,7 +816,7 @@ export default function SearchTrainsPage({
 
               {stationTab === "live" ? (
                 <div className="flex items-center gap-2">
-                  <span className="text-[11px] font-bold uppercase text-[var(--text-muted)]">
+                  <span className="text-[length:calc(11px*var(--rd-fs))] font-bold uppercase text-[var(--text-muted)]">
                     Window:
                   </span>
                   {[2, 4, 8].map((h) => (
@@ -858,17 +858,17 @@ export default function SearchTrainsPage({
             {loading && (
               <div className="py-16 flex flex-col items-center gap-2 text-[var(--text-muted)]">
                 <Loader2 className="w-7 h-7 animate-spin text-[var(--maroon-800)]" />
-                <span className="text-[13px] font-semibold">Loading station board...</span>
+                <span className="text-[length:calc(13px*var(--rd-fs))] font-semibold">Loading station board...</span>
               </div>
             )}
 
             {!loading && stationData && (
               <>
-                <div className="flex items-center justify-between text-[12px] font-bold text-[var(--text-muted)]">
+                <div className="flex items-center justify-between text-[length:calc(12px*var(--rd-fs))] font-bold text-[var(--text-muted)]">
                   <span>{stationData.count} Trains found</span>
                   {stationTab === "live" && (
                     <span
-                      className={`px-2 py-0.5 rounded-[5px] text-[10.5px] ${
+                      className={`px-2 py-0.5 rounded-[5px] text-[length:calc(10.5px*var(--rd-fs))] ${
                         stationData.source === "ntes"
                           ? "bg-[var(--emerald-100)] text-[var(--emerald-700)]"
                           : "bg-[var(--amber-100)] text-[var(--amber-700)]"
@@ -887,13 +887,13 @@ export default function SearchTrainsPage({
                     >
                       <div className="flex items-start justify-between gap-2">
                         <div className="min-w-0">
-                          <div className="text-[13.5px] font-extrabold text-[var(--text-primary)] truncate">
+                          <div className="text-[length:calc(13.5px*var(--rd-fs))] font-extrabold text-[var(--text-primary)] truncate">
                             <span className="font-mono-num text-[var(--maroon-800)] mr-1.5">
                               {tr.train_no}
                             </span>
                             {tr.train_name}
                           </div>
-                          <div className="text-[11px] font-semibold text-[var(--text-secondary)] truncate">
+                          <div className="text-[length:calc(11px*var(--rd-fs))] font-semibold text-[var(--text-secondary)] truncate">
                             {tr.source_name} → {tr.dest_name}
                           </div>
                         </div>
@@ -907,9 +907,9 @@ export default function SearchTrainsPage({
                       </div>
 
                       <div className="flex items-center justify-between gap-2 pt-1.5 border-t border-[var(--border-soft)]">
-                        <div className="flex items-center gap-4 text-[12px]">
+                        <div className="flex items-center gap-4 text-[length:calc(12px*var(--rd-fs))]">
                           <div>
-                            <div className="text-[10px] uppercase font-bold text-[var(--text-muted)]">
+                            <div className="text-[length:calc(10px*var(--rd-fs))] uppercase font-bold text-[var(--text-muted)]">
                               Arrival
                             </div>
                             <div className="font-mono-num font-extrabold text-[var(--text-primary)]">
@@ -917,7 +917,7 @@ export default function SearchTrainsPage({
                             </div>
                           </div>
                           <div>
-                            <div className="text-[10px] uppercase font-bold text-[var(--text-muted)]">
+                            <div className="text-[length:calc(10px*var(--rd-fs))] uppercase font-bold text-[var(--text-muted)]">
                               Departure
                             </div>
                             <div className="font-mono-num font-extrabold text-[var(--text-primary)]">
@@ -925,7 +925,7 @@ export default function SearchTrainsPage({
                             </div>
                           </div>
                           {tr.platform && (
-                            <span className="px-2 py-0.5 rounded-[5px] bg-[var(--slate-100)] text-[var(--slate-700)] font-mono-num text-[11px] font-extrabold">
+                            <span className="px-2 py-0.5 rounded-[5px] bg-[var(--slate-100)] text-[var(--slate-700)] font-mono-num text-[length:calc(11px*var(--rd-fs))] font-extrabold">
                               PF {tr.platform}
                             </span>
                           )}
@@ -942,7 +942,7 @@ export default function SearchTrainsPage({
                               fallbackLastRun: true,
                             })
                           }
-                          className="rd-btn-primary px-3 py-1.5 text-[11.5px] inline-flex items-center gap-1"
+                          className="rd-btn-primary px-3 py-1.5 text-[length:calc(11.5px*var(--rd-fs))] inline-flex items-center gap-1"
                         >
                           <Radio className="w-3 h-3" />
                           <span>Track</span>

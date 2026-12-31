@@ -1,6 +1,18 @@
+export const DEFAULT_FONT_SCALE = 1.15;
+export const MIN_FONT_SCALE = 0.85;
+export const MAX_FONT_SCALE = 1.35;
+
+function clampFontScale(val) {
+  const n = Number(val);
+  if (!Number.isFinite(n)) return DEFAULT_FONT_SCALE;
+  const clamped = Math.min(MAX_FONT_SCALE, Math.max(MIN_FONT_SCALE, n));
+  return Math.round(clamped * 100) / 100;
+}
+
 const KEYS = {
   theme: "raildip_theme",
   lang: "raildip_lang",
+  fontScale: "raildip_font_scale",
   recentJourney: "raildip_recent_journey",
   recentSearch: "raildip_recent_search",
   recentPnr: "raildip_recent_pnr",
@@ -155,6 +167,12 @@ export const storage = {
     return v && v.length <= 8 ? v : "en";
   },
   setLang: (lang) => setRaw(KEYS.lang, lang),
+
+  getFontScale: () => {
+    const v = getRaw(KEYS.fontScale);
+    return v !== null && v !== undefined && v !== "" ? clampFontScale(v) : DEFAULT_FONT_SCALE;
+  },
+  setFontScale: (scale) => setRaw(KEYS.fontScale, String(clampFontScale(scale))),
 
   // Journey Planner recents
   getRecentJourney: () => readArray(KEYS.recentJourney).slice(0, 6),

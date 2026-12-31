@@ -23,12 +23,14 @@ import {
   Paperclip,
   Radio,
   RefreshCw,
+  RotateCcw,
   Search,
   Send,
   Settings,
   Share2,
   Sun,
   Ticket,
+  Type,
   X,
 } from "lucide-react";
 import logoImg from "../assets/logo.png";
@@ -46,7 +48,12 @@ import {
 } from "../utils/appInfo";
 import { shareText } from "../utils/format";
 import { LANGUAGES, t } from "../utils/i18n";
-import { storage } from "../utils/storage";
+import {
+  DEFAULT_FONT_SCALE,
+  MAX_FONT_SCALE,
+  MIN_FONT_SCALE,
+  storage,
+} from "../utils/storage";
 
 const MAX_FILES = 5;
 const MAX_ISSUE_BYTES = 5 * 1024 * 1024;
@@ -257,7 +264,7 @@ function InfoDialog({ title, onClose, onBack, children }) {
                 <ArrowLeft className="w-4 h-4" />
               </button>
             )}
-            <span className="text-[15px] font-bold truncate">{title}</span>
+            <span className="text-[length:calc(15px*var(--rd-fs))] font-bold truncate">{title}</span>
           </div>
           <button
             type="button"
@@ -268,7 +275,7 @@ function InfoDialog({ title, onClose, onBack, children }) {
             <X className="w-4 h-4" />
           </button>
         </div>
-        <div className="p-4 overflow-y-auto overscroll-contain space-y-3 text-[13px] text-[var(--text-secondary)]">
+        <div className="p-4 overflow-y-auto overscroll-contain space-y-3 text-[length:calc(13px*var(--rd-fs))] text-[var(--text-secondary)]">
           {children}
         </div>
       </div>
@@ -413,14 +420,14 @@ function SupportForm({ mode, appVersion, onClose, onToast }) {
   return (
     <form onSubmit={handleSubmit} className="space-y-3">
       {!isIssue && (
-        <div className="px-3 py-2.5 rounded-[9px] bg-[var(--gold-100)] border border-[color-mix(in_srgb,var(--gold-500)_30%,transparent)] text-[12.5px] leading-relaxed text-[var(--text-primary)]">
+        <div className="px-3 py-2.5 rounded-[9px] bg-[var(--gold-100)] border border-[color-mix(in_srgb,var(--gold-500)_30%,transparent)] text-[length:calc(12.5px*var(--rd-fs))] leading-relaxed text-[var(--text-primary)]">
           We would be really glad to hear your ideas! Share any suggestion, mockup, or feature request
           to help us make RailDip better for every traveller.
         </div>
       )}
 
       <div>
-        <label className="block text-[11.5px] font-bold uppercase tracking-[0.05em] text-[var(--text-muted)] mb-1">
+        <label className="block text-[length:calc(11.5px*var(--rd-fs))] font-bold uppercase tracking-[0.05em] text-[var(--text-muted)] mb-1">
           Name (Optional)
         </label>
         <input
@@ -429,12 +436,12 @@ function SupportForm({ mode, appVersion, onClose, onToast }) {
           value={name}
           onChange={(e) => setName(e.target.value)}
           placeholder="Your name"
-          className="rd-input-box w-full px-3 py-2 text-[13.5px] text-[var(--text-primary)] outline-none"
+          className="rd-input-box w-full px-3 py-2 text-[length:calc(13.5px*var(--rd-fs))] text-[var(--text-primary)] outline-none"
         />
       </div>
 
       <div>
-        <label className="block text-[11.5px] font-bold uppercase tracking-[0.05em] text-[var(--text-muted)] mb-1">
+        <label className="block text-[length:calc(11.5px*var(--rd-fs))] font-bold uppercase tracking-[0.05em] text-[var(--text-muted)] mb-1">
           Email ID <span className="text-[var(--crimson-700)]">*</span>
         </label>
         <input
@@ -444,12 +451,12 @@ function SupportForm({ mode, appVersion, onClose, onToast }) {
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           placeholder="you@example.com"
-          className="rd-input-box w-full px-3 py-2 text-[13.5px] text-[var(--text-primary)] outline-none"
+          className="rd-input-box w-full px-3 py-2 text-[length:calc(13.5px*var(--rd-fs))] text-[var(--text-primary)] outline-none"
         />
       </div>
 
       <div>
-        <label className="block text-[11.5px] font-bold uppercase tracking-[0.05em] text-[var(--text-muted)] mb-1">
+        <label className="block text-[length:calc(11.5px*var(--rd-fs))] font-bold uppercase tracking-[0.05em] text-[var(--text-muted)] mb-1">
           {isIssue ? "Describe the Issue" : "Your Feedback / Suggestion"}{" "}
           <span className="text-[var(--crimson-700)]">*</span>
         </label>
@@ -464,18 +471,18 @@ function SupportForm({ mode, appVersion, onClose, onToast }) {
               ? "Tell us what happened, train/station involved, and steps to reproduce..."
               : "Tell us what you like, what can be improved, or any new feature you want..."
           }
-          className="rd-input-box w-full px-3 py-2 text-[13.5px] text-[var(--text-primary)] outline-none resize-y"
+          className="rd-input-box w-full px-3 py-2 text-[length:calc(13.5px*var(--rd-fs))] text-[var(--text-primary)] outline-none resize-y"
         />
       </div>
 
       <div className="space-y-2">
         <div className="flex items-center justify-between gap-2">
-          <label className="text-[11px] font-bold uppercase tracking-[0.05em] text-[var(--text-muted)]">
+          <label className="text-[length:calc(11px*var(--rd-fs))] font-bold uppercase tracking-[0.05em] text-[var(--text-muted)]">
             {isIssue
               ? "Screenshots (Optional, max 5 • 5 MB)"
               : "Attach Files (Optional, max 5 • 15 MB)"}
           </label>
-          <span className="font-mono-num text-[11px] font-bold text-[var(--text-muted)] shrink-0">
+          <span className="font-mono-num text-[length:calc(11px*var(--rd-fs))] font-bold text-[var(--text-muted)] shrink-0">
             {files.length}/{MAX_FILES} • {formatMb(totalBytes)}/{maxMbLabel}.00 MB
           </span>
         </div>
@@ -497,7 +504,7 @@ function SupportForm({ mode, appVersion, onClose, onToast }) {
           type="button"
           disabled={files.length >= MAX_FILES || sending}
           onClick={() => fileInputRef.current?.click()}
-          className="rd-btn-secondary w-full py-2 text-[12.5px] font-bold inline-flex items-center justify-center gap-2 disabled:opacity-50"
+          className="rd-btn-secondary w-full py-2 text-[length:calc(12.5px*var(--rd-fs))] font-bold inline-flex items-center justify-center gap-2 disabled:opacity-50"
         >
           {isIssue ? (
             <ImagePlus className="w-4 h-4 text-[var(--maroon-800)]" />
@@ -512,11 +519,11 @@ function SupportForm({ mode, appVersion, onClose, onToast }) {
             {files.map((f, idx) => (
               <div
                 key={`${f.name}-${idx}`}
-                className="rd-subcard px-2.5 py-1.5 flex items-center justify-between gap-2 text-[12px]"
+                className="rd-subcard px-2.5 py-1.5 flex items-center justify-between gap-2 text-[length:calc(12px*var(--rd-fs))]"
               >
                 <span className="truncate font-semibold text-[var(--text-primary)]">{f.name}</span>
                 <div className="flex items-center gap-2 shrink-0">
-                  <span className="font-mono-num text-[11px] text-[var(--text-muted)]">
+                  <span className="font-mono-num text-[length:calc(11px*var(--rd-fs))] text-[var(--text-muted)]">
                     {formatMb(f.size)} MB
                   </span>
                   <button
@@ -535,12 +542,12 @@ function SupportForm({ mode, appVersion, onClose, onToast }) {
       </div>
 
       {formError && (
-        <div className="px-3 py-2 rounded-[7px] bg-[var(--crimson-100)] text-[var(--crimson-700)] text-[12px] font-semibold">
+        <div className="px-3 py-2 rounded-[7px] bg-[var(--crimson-100)] text-[var(--crimson-700)] text-[length:calc(12px*var(--rd-fs))] font-semibold">
           {formError}
         </div>
       )}
 
-      <p className="text-[11px] text-[var(--text-muted)] leading-snug">
+      <p className="text-[length:calc(11px*var(--rd-fs))] text-[var(--text-muted)] leading-snug">
         Your email and any attached files are sent directly to RailDip Support and used solely to
         review and respond to your submission.
       </p>
@@ -548,7 +555,7 @@ function SupportForm({ mode, appVersion, onClose, onToast }) {
       <button
         type="submit"
         disabled={sending}
-        className="rd-btn-primary w-full py-2.5 text-[13.5px] font-bold inline-flex items-center justify-center gap-2 disabled:opacity-60"
+        className="rd-btn-primary w-full py-2.5 text-[length:calc(13.5px*var(--rd-fs))] font-bold inline-flex items-center justify-center gap-2 disabled:opacity-60"
       >
         {sending ? (
           <>
@@ -574,6 +581,8 @@ export default function SidebarDrawer({
   lang,
   onChangeLang,
   onOpenRecentItem,
+  fontScale = DEFAULT_FONT_SCALE,
+  onChangeFontScale,
   onToast,
 }) {
   // "recents" | "settings" | "faqs" | "help" | "terms" | "about" | "update" | "issue" | "feedback" | null
@@ -584,6 +593,8 @@ export default function SidebarDrawer({
   const [pendingDelete, setPendingDelete] = useState(null);
 
   const appVersion = getAppVersion();
+  const fontPct = Math.round(fontScale * 100);
+  const sliderFillPct = Math.max(0, Math.min(100, ((fontScale - MIN_FONT_SCALE) / (MAX_FONT_SCALE - MIN_FONT_SCALE)) * 100));
 
   useEffect(() => {
     if (modal === "recents") {
@@ -620,7 +631,6 @@ export default function SidebarDrawer({
   };
 
   const handleShare = async () => {
-    onClose();
     if (window.RailDipNative?.shareApk) {
       window.RailDipNative.shareApk();
       return;
@@ -707,8 +717,8 @@ export default function SidebarDrawer({
                   />
                 </div>
                 <div>
-                  <div className="text-[17px] font-extrabold leading-tight">RailDip</div>
-                  <div className="text-[11px] text-[#f4d7dd]">Indian Railways Helper</div>
+                  <div className="text-[length:calc(17px*var(--rd-fs))] font-extrabold leading-tight">RailDip</div>
+                  <div className="text-[length:calc(11px*var(--rd-fs))] text-[#f4d7dd]">Indian Railways Helper</div>
                 </div>
               </div>
               <button
@@ -727,17 +737,14 @@ export default function SidebarDrawer({
                 {/* Recent Searches (30-Day Dedicated Tab) */}
                 <button
                   type="button"
-                  onClick={() => {
-                    onClose();
-                    setModal("recents");
-                  }}
+                  onClick={() => setModal("recents")}
                   className="w-full px-3 py-2.5 rounded-[9px] hover:bg-[var(--bg-subtle)] flex items-center justify-between gap-3 transition cursor-pointer text-left"
                 >
                   <span className="flex items-center gap-3">
                     <span className="w-8 h-8 rounded-[7px] bg-[var(--amber-100)] text-[var(--amber-700)] flex items-center justify-center">
                       <History className="w-4 h-4" />
                     </span>
-                    <span className="text-[14px] font-semibold text-[var(--text-primary)]">
+                    <span className="text-[length:calc(14px*var(--rd-fs))] font-semibold text-[var(--text-primary)]">
                       {t(lang, "recentSearches")}
                     </span>
                   </span>
@@ -747,17 +754,14 @@ export default function SidebarDrawer({
                 {/* Settings */}
                 <button
                   type="button"
-                  onClick={() => {
-                    onClose();
-                    setModal("settings");
-                  }}
+                  onClick={() => setModal("settings")}
                   className="w-full px-3 py-2.5 rounded-[9px] hover:bg-[var(--bg-subtle)] flex items-center justify-between gap-3 transition cursor-pointer text-left"
                 >
                   <span className="flex items-center gap-3">
                     <span className="w-8 h-8 rounded-[7px] bg-[var(--gold-100)] text-[var(--gold-600)] flex items-center justify-center">
                       <Settings className="w-4 h-4" />
                     </span>
-                    <span className="text-[14px] font-semibold text-[var(--text-primary)]">
+                    <span className="text-[length:calc(14px*var(--rd-fs))] font-semibold text-[var(--text-primary)]">
                       {t(lang, "settings")}
                     </span>
                   </span>
@@ -766,17 +770,14 @@ export default function SidebarDrawer({
 
                 <button
                   type="button"
-                  onClick={() => {
-                    onClose();
-                    setModal("faqs");
-                  }}
+                  onClick={() => setModal("faqs")}
                   className="w-full px-3 py-2.5 rounded-[9px] hover:bg-[var(--bg-subtle)] flex items-center justify-between gap-3 transition cursor-pointer text-left"
                 >
                   <span className="flex items-center gap-3">
                     <span className="w-8 h-8 rounded-[7px] bg-[var(--maroon-100)] text-[var(--maroon-800)] flex items-center justify-center">
                       <HelpCircle className="w-4 h-4" />
                     </span>
-                    <span className="text-[14px] font-semibold text-[var(--text-primary)]">
+                    <span className="text-[length:calc(14px*var(--rd-fs))] font-semibold text-[var(--text-primary)]">
                       {t(lang, "faqs")}
                     </span>
                   </span>
@@ -785,17 +786,14 @@ export default function SidebarDrawer({
 
                 <button
                   type="button"
-                  onClick={() => {
-                    onClose();
-                    setModal("help");
-                  }}
+                  onClick={() => setModal("help")}
                   className="w-full px-3 py-2.5 rounded-[9px] hover:bg-[var(--bg-subtle)] flex items-center justify-between gap-3 transition cursor-pointer text-left"
                 >
                   <span className="flex items-center gap-3">
                     <span className="w-8 h-8 rounded-[7px] bg-[var(--teal-100)] text-[var(--teal-700)] flex items-center justify-center">
                       <Headphones className="w-4 h-4" />
                     </span>
-                    <span className="text-[14px] font-semibold text-[var(--text-primary)]">
+                    <span className="text-[length:calc(14px*var(--rd-fs))] font-semibold text-[var(--text-primary)]">
                       {t(lang, "helpSupport")}
                     </span>
                   </span>
@@ -804,17 +802,14 @@ export default function SidebarDrawer({
 
                 <button
                   type="button"
-                  onClick={() => {
-                    onClose();
-                    setModal("about");
-                  }}
+                  onClick={() => setModal("about")}
                   className="w-full px-3 py-2.5 rounded-[9px] hover:bg-[var(--bg-subtle)] flex items-center justify-between gap-3 transition cursor-pointer text-left"
                 >
                   <span className="flex items-center gap-3">
                     <span className="w-8 h-8 rounded-[7px] bg-[var(--slate-100)] text-[var(--slate-700)] flex items-center justify-center">
                       <Info className="w-4 h-4" />
                     </span>
-                    <span className="text-[14px] font-semibold text-[var(--text-primary)]">
+                    <span className="text-[length:calc(14px*var(--rd-fs))] font-semibold text-[var(--text-primary)]">
                       {t(lang, "about")}
                     </span>
                   </span>
@@ -830,7 +825,7 @@ export default function SidebarDrawer({
                     <span className="w-8 h-8 rounded-[7px] bg-[var(--plum-100)] text-[var(--plum-700)] flex items-center justify-center">
                       <Share2 className="w-4 h-4" />
                     </span>
-                    <span className="text-[14px] font-semibold text-[var(--text-primary)]">
+                    <span className="text-[length:calc(14px*var(--rd-fs))] font-semibold text-[var(--text-primary)]">
                       {t(lang, "shareApp")}
                     </span>
                   </span>
@@ -842,17 +837,14 @@ export default function SidebarDrawer({
                 {/* Report Issue */}
                 <button
                   type="button"
-                  onClick={() => {
-                    onClose();
-                    setModal("issue");
-                  }}
+                  onClick={() => setModal("issue")}
                   className="w-full px-3 py-2.5 rounded-[9px] hover:bg-[var(--bg-subtle)] flex items-center justify-between gap-3 transition cursor-pointer text-left"
                 >
                   <span className="flex items-center gap-3">
                     <span className="w-8 h-8 rounded-[7px] bg-[var(--crimson-100)] text-[var(--crimson-700)] flex items-center justify-center">
                       <Bug className="w-4 h-4" />
                     </span>
-                    <span className="text-[14px] font-semibold text-[var(--text-primary)]">
+                    <span className="text-[length:calc(14px*var(--rd-fs))] font-semibold text-[var(--text-primary)]">
                       Report Issue
                     </span>
                   </span>
@@ -862,17 +854,14 @@ export default function SidebarDrawer({
                 {/* Send Feedback */}
                 <button
                   type="button"
-                  onClick={() => {
-                    onClose();
-                    setModal("feedback");
-                  }}
+                  onClick={() => setModal("feedback")}
                   className="w-full px-3 py-2.5 rounded-[9px] hover:bg-[var(--bg-subtle)] flex items-center justify-between gap-3 transition cursor-pointer text-left"
                 >
                   <span className="flex items-center gap-3">
                     <span className="w-8 h-8 rounded-[7px] bg-[var(--emerald-100)] text-[var(--emerald-700)] flex items-center justify-center">
                       <MessageSquare className="w-4 h-4" />
                     </span>
-                    <span className="text-[14px] font-semibold text-[var(--text-primary)]">
+                    <span className="text-[length:calc(14px*var(--rd-fs))] font-semibold text-[var(--text-primary)]">
                       Send Feedback
                     </span>
                   </span>
@@ -883,7 +872,7 @@ export default function SidebarDrawer({
 
             {/* Dynamic Version Footer */}
             <div className="px-4 py-3 border-t border-[var(--border-soft)] text-center">
-              <span className="font-mono-num text-[11.5px] font-semibold text-[var(--text-muted)]">
+              <span className="font-mono-num text-[length:calc(11.5px*var(--rd-fs))] font-semibold text-[var(--text-muted)]">
                 RailDip v{appVersion}
               </span>
             </div>
@@ -894,7 +883,7 @@ export default function SidebarDrawer({
       {/* Dedicated 30-Day Recent Searches Tab */}
       {modal === "recents" && (
         <InfoDialog title={t(lang, "recentSearches")} onClose={() => setModal(null)}>
-          <div className="flex items-center justify-between text-[11.5px] text-[var(--text-muted)] pb-1">
+          <div className="flex items-center justify-between text-[length:calc(11.5px*var(--rd-fs))] text-[var(--text-muted)] pb-1">
             <span>Saved locally for up to 30 days</span>
             <span className="font-mono-num font-bold">{allRecents.length} saved</span>
           </div>
@@ -902,10 +891,10 @@ export default function SidebarDrawer({
           {allRecents.length === 0 ? (
             <div className="rd-subcard px-4 py-8 text-center space-y-1.5">
               <History className="w-7 h-7 mx-auto text-[var(--text-muted)] opacity-60" />
-              <div className="text-[13.5px] font-bold text-[var(--text-primary)]">
+              <div className="text-[length:calc(13.5px*var(--rd-fs))] font-bold text-[var(--text-primary)]">
                 No recent searches yet
               </div>
-              <p className="text-[12px] text-[var(--text-muted)]">{t(lang, "noRecent")}</p>
+              <p className="text-[length:calc(12px*var(--rd-fs))] text-[var(--text-muted)]">{t(lang, "noRecent")}</p>
             </div>
           ) : (
             <div className="space-y-2">
@@ -914,6 +903,7 @@ export default function SidebarDrawer({
                   key={item.uid}
                   onClick={() => {
                     setModal(null);
+                    onClose();
                     onOpenRecentItem?.(item);
                   }}
                   className="rd-subcard px-3 py-2.5 hover:border-[var(--maroon-800)] flex items-center justify-between gap-2.5 transition cursor-pointer"
@@ -923,10 +913,10 @@ export default function SidebarDrawer({
                       {recentKindIcon(item.kind)}
                     </div>
                     <div className="min-w-0">
-                      <div className="text-[13.5px] font-bold text-[var(--text-primary)] truncate">
+                      <div className="text-[length:calc(13.5px*var(--rd-fs))] font-bold text-[var(--text-primary)] truncate">
                         {item.label}
                       </div>
-                      <div className="text-[11px] text-[var(--text-muted)] flex items-center gap-1.5">
+                      <div className="text-[length:calc(11px*var(--rd-fs))] text-[var(--text-muted)] flex items-center gap-1.5">
                         <span className="font-semibold">{item.sub}</span>
                         <span>•</span>
                         <span>{formatRecentDate(item.ts)}</span>
@@ -967,10 +957,10 @@ export default function SidebarDrawer({
                 <AlertTriangle className="w-5 h-5" />
               </div>
               <div className="min-w-0">
-                <div className="text-[15px] font-extrabold text-[var(--text-primary)]">
+                <div className="text-[length:calc(15px*var(--rd-fs))] font-extrabold text-[var(--text-primary)]">
                   Delete Recent Search?
                 </div>
-                <p className="text-[12.5px] text-[var(--text-secondary)] mt-1 leading-relaxed">
+                <p className="text-[length:calc(12.5px*var(--rd-fs))] text-[var(--text-secondary)] mt-1 leading-relaxed">
                   Remove <strong className="text-[var(--text-primary)]">{pendingDelete.label}</strong>{" "}
                   from your saved search history?
                 </p>
@@ -981,14 +971,14 @@ export default function SidebarDrawer({
               <button
                 type="button"
                 onClick={() => setPendingDelete(null)}
-                className="rd-btn-secondary py-2 text-[13px] font-bold"
+                className="rd-btn-secondary py-2 text-[length:calc(13px*var(--rd-fs))] font-bold"
               >
                 Cancel
               </button>
               <button
                 type="button"
                 onClick={handleConfirmDeleteRecent}
-                className="py-2 rounded-[9px] bg-[var(--crimson-700)] text-white text-[13px] font-bold hover:brightness-110 transition cursor-pointer"
+                className="py-2 rounded-[9px] bg-[var(--crimson-700)] text-white text-[length:calc(13px*var(--rd-fs))] font-bold hover:brightness-110 transition cursor-pointer"
               >
                 Delete
               </button>
@@ -1008,10 +998,10 @@ export default function SidebarDrawer({
                   <Globe className="w-4 h-4" />
                 </div>
                 <div>
-                  <div className="text-[13.5px] font-bold text-[var(--text-primary)]">
+                  <div className="text-[length:calc(13.5px*var(--rd-fs))] font-bold text-[var(--text-primary)]">
                     {t(lang, "language")}
                   </div>
-                  <div className="text-[11.5px] text-[var(--text-muted)]">
+                  <div className="text-[length:calc(11.5px*var(--rd-fs))] text-[var(--text-muted)]">
                     Choose your preferred app language
                   </div>
                 </div>
@@ -1022,7 +1012,7 @@ export default function SidebarDrawer({
                     key={item.code}
                     type="button"
                     onClick={() => onChangeLang(item.code)}
-                    className={`py-1.5 px-1 text-[12px] ${
+                    className={`py-1.5 px-1 text-[length:calc(12px*var(--rd-fs))] ${
                       lang === item.code ? "rd-chip rd-chip-active" : "rd-chip"
                     }`}
                   >
@@ -1039,10 +1029,10 @@ export default function SidebarDrawer({
                   {theme === "dark" ? <Moon className="w-4 h-4" /> : <Sun className="w-4 h-4" />}
                 </div>
                 <div>
-                  <div className="text-[13.5px] font-bold text-[var(--text-primary)]">
+                  <div className="text-[length:calc(13.5px*var(--rd-fs))] font-bold text-[var(--text-primary)]">
                     {t(lang, "darkTheme")}
                   </div>
-                  <div className="text-[11.5px] text-[var(--text-muted)]">
+                  <div className="text-[length:calc(11.5px*var(--rd-fs))] text-[var(--text-muted)]">
                     {theme === "dark" ? "Dark appearance enabled" : "Light appearance enabled"}
                   </div>
                 </div>
@@ -1063,6 +1053,67 @@ export default function SidebarDrawer({
               </button>
             </div>
 
+            {/* Font Size Slider */}
+            <div className="rd-subcard p-3.5 space-y-3">
+              <div className="flex items-center justify-between gap-2">
+                <div className="flex items-center gap-2.5">
+                  <div className="w-9 h-9 rounded-[8px] bg-[var(--slate-100)] text-[var(--slate-700)] flex items-center justify-center shrink-0">
+                    <Type className="w-4 h-4" />
+                  </div>
+                  <div>
+                    <div className="text-[length:calc(13.5px*var(--rd-fs))] font-bold text-[var(--text-primary)]">
+                      Font Size
+                    </div>
+                    <div className="text-[length:calc(11.5px*var(--rd-fs))] text-[var(--text-muted)]">
+                      Adjust text size across the app
+                    </div>
+                  </div>
+                </div>
+                <div className="flex items-center gap-1.5 shrink-0">
+                  {Math.abs(fontScale - DEFAULT_FONT_SCALE) > 0.005 && (
+                    <button
+                      type="button"
+                      onClick={() => onChangeFontScale?.(DEFAULT_FONT_SCALE)}
+                      aria-label="Reset font size"
+                      title="Reset to default"
+                      className="w-7 h-7 rounded-[6px] bg-[var(--bg-surface)] border border-[var(--border-soft)] text-[var(--text-secondary)] hover:border-[var(--maroon-800)] hover:text-[var(--maroon-800)] flex items-center justify-center cursor-pointer transition"
+                    >
+                      <RotateCcw className="w-3.5 h-3.5" />
+                    </button>
+                  )}
+                  <span className="font-mono-num px-2 py-0.5 rounded-[6px] bg-[var(--maroon-100)] text-[var(--maroon-800)] text-[length:calc(12px*var(--rd-fs))] font-bold">
+                    {fontPct}%
+                  </span>
+                </div>
+              </div>
+
+              <div className="flex items-center gap-3 px-0.5">
+                <span style={{ fontSize: "12px" }} className="font-bold text-[var(--text-muted)] select-none">
+                  A
+                </span>
+                <input
+                  type="range"
+                  min={MIN_FONT_SCALE}
+                  max={MAX_FONT_SCALE}
+                  step={0.05}
+                  value={fontScale}
+                  aria-label="Font size"
+                  onChange={(e) => onChangeFontScale?.(parseFloat(e.target.value))}
+                  className="rd-slider flex-1"
+                  style={{
+                    background: `linear-gradient(to right, var(--maroon-800) 0%, var(--maroon-800) ${sliderFillPct}%, var(--border-strong) ${sliderFillPct}%, var(--border-strong) 100%)`,
+                  }}
+                />
+                <span style={{ fontSize: "20px" }} className="font-bold text-[var(--text-primary)] select-none">
+                  A
+                </span>
+              </div>
+
+              <div className="px-3 py-2 rounded-[8px] bg-[var(--bg-surface)] border border-[var(--border-soft)] text-[length:calc(13px*var(--rd-fs))] text-[var(--text-primary)]">
+                12884 Rupashi Bangla • PNR 1007878423
+              </div>
+            </div>
+
             {/* Check for Updates */}
             <button
               type="button"
@@ -1074,10 +1125,10 @@ export default function SidebarDrawer({
                   <RefreshCw className="w-4 h-4" />
                 </span>
                 <span>
-                  <span className="block text-[13.5px] font-bold text-[var(--text-primary)]">
+                  <span className="block text-[length:calc(13.5px*var(--rd-fs))] font-bold text-[var(--text-primary)]">
                     Check for Updates
                   </span>
-                  <span className="block text-[11.5px] text-[var(--text-muted)] font-mono-num">
+                  <span className="block text-[length:calc(11.5px*var(--rd-fs))] text-[var(--text-muted)] font-mono-num">
                     Current version: v{appVersion}
                   </span>
                 </span>
@@ -1096,10 +1147,10 @@ export default function SidebarDrawer({
                   <FileText className="w-4 h-4" />
                 </span>
                 <span>
-                  <span className="block text-[13.5px] font-bold text-[var(--text-primary)]">
+                  <span className="block text-[length:calc(13.5px*var(--rd-fs))] font-bold text-[var(--text-primary)]">
                     View Terms & Conditions
                   </span>
-                  <span className="block text-[11.5px] text-[var(--text-muted)]">
+                  <span className="block text-[length:calc(11.5px*var(--rd-fs))] text-[var(--text-muted)]">
                     Usage rules, data sources & privacy notice
                   </span>
                 </span>
@@ -1148,18 +1199,18 @@ export default function SidebarDrawer({
           </p>
 
           <div className="rd-subcard p-3 space-y-2">
-            <div className="text-[11px] font-bold uppercase text-[var(--text-muted)]">
+            <div className="text-[length:calc(11px*var(--rd-fs))] font-bold uppercase text-[var(--text-muted)]">
               RailDip Official Support Email
             </div>
             <div className="flex items-center justify-between gap-2">
-              <span className="font-mono-num text-[13px] font-bold text-[var(--maroon-800)] truncate">
+              <span className="font-mono-num text-[length:calc(13px*var(--rd-fs))] font-bold text-[var(--maroon-800)] truncate">
                 {SUPPORT_EMAIL}
               </span>
               <div className="flex items-center gap-1.5 shrink-0">
                 <button
                   type="button"
                   onClick={handleCopySupportEmail}
-                  className="px-2.5 py-1 rounded-[6px] bg-[var(--bg-surface)] border border-[var(--border-soft)] text-[11.5px] font-bold text-[var(--text-primary)] inline-flex items-center gap-1 cursor-pointer"
+                  className="px-2.5 py-1 rounded-[6px] bg-[var(--bg-surface)] border border-[var(--border-soft)] text-[length:calc(11.5px*var(--rd-fs))] font-bold text-[var(--text-primary)] inline-flex items-center gap-1 cursor-pointer"
                 >
                   <Copy className="w-3 h-3" />
                   <span>Copy</span>
@@ -1167,7 +1218,7 @@ export default function SidebarDrawer({
                 <button
                   type="button"
                   onClick={() => openSafeExternalUrl(`mailto:${SUPPORT_EMAIL}?subject=RailDip%20Support`)}
-                  className="px-2.5 py-1 rounded-[6px] bg-[var(--maroon-800)] text-white text-[11.5px] font-bold inline-flex items-center gap-1 cursor-pointer"
+                  className="px-2.5 py-1 rounded-[6px] bg-[var(--maroon-800)] text-white text-[length:calc(11.5px*var(--rd-fs))] font-bold inline-flex items-center gap-1 cursor-pointer"
                 >
                   <Mail className="w-3 h-3" />
                   <span>Email</span>
@@ -1183,10 +1234,10 @@ export default function SidebarDrawer({
           </ul>
 
           <div className="rd-subcard p-3">
-            <div className="text-[11px] font-bold uppercase text-[var(--text-muted)]">
+            <div className="text-[length:calc(11px*var(--rd-fs))] font-bold uppercase text-[var(--text-muted)]">
               Railway Helplines (India)
             </div>
-            <div className="font-mono-num text-[13px] font-bold text-[var(--text-primary)] mt-1">
+            <div className="font-mono-num text-[length:calc(13px*var(--rd-fs))] font-bold text-[var(--text-primary)] mt-1">
               RailMadad / Enquiry: 139 • Security (RPF): 182
             </div>
           </div>
@@ -1200,7 +1251,7 @@ export default function SidebarDrawer({
           onClose={() => setModal(null)}
         >
           <div className="space-y-3 leading-relaxed">
-            <p className="text-[12px] text-[var(--text-muted)]">
+            <p className="text-[length:calc(12px*var(--rd-fs))] text-[var(--text-muted)]">
               Please review the following terms governing your use of RailDip:
             </p>
             {TERMS_CLAUSES.map((clause, i) => (
@@ -1220,8 +1271,8 @@ export default function SidebarDrawer({
               <img src={logoImg} alt="RailDip" className="w-8 h-8 object-contain" />
             </div>
             <div>
-              <div className="text-[16px] font-extrabold text-[var(--text-primary)]">RailDip</div>
-              <div className="text-[11.5px] font-mono-num text-[var(--text-muted)]">
+              <div className="text-[length:calc(16px*var(--rd-fs))] font-extrabold text-[var(--text-primary)]">RailDip</div>
+              <div className="text-[length:calc(11.5px*var(--rd-fs))] font-mono-num text-[var(--text-muted)]">
                 Version {appVersion} • Indian Railways Companion
               </div>
             </div>
@@ -1234,10 +1285,10 @@ export default function SidebarDrawer({
           </p>
 
           <div className="rd-subcard p-3 space-y-1.5">
-            <div className="text-[11px] font-bold uppercase tracking-[0.05em] text-[var(--text-muted)]">
+            <div className="text-[length:calc(11px*var(--rd-fs))] font-bold uppercase tracking-[0.05em] text-[var(--text-muted)]">
               What You Can Do in RailDip
             </div>
-            <ul className="list-disc pl-4 space-y-1 text-[12.5px] leading-snug">
+            <ul className="list-disc pl-4 space-y-1 text-[length:calc(12.5px*var(--rd-fs))] leading-snug">
               <li>
                 <strong className="text-[var(--text-primary)]">Multi-Break Journey Planner:</strong>{" "}
                 Find direct or 1, 2, and 3-break train combinations with customizable halt durations
@@ -1270,8 +1321,8 @@ export default function SidebarDrawer({
             </ul>
           </div>
 
-          <div className="rd-subcard p-3 space-y-1.5 text-[12.5px]">
-            <div className="text-[11px] font-bold uppercase tracking-[0.05em] text-[var(--text-muted)]">
+          <div className="rd-subcard p-3 space-y-1.5 text-[length:calc(12.5px*var(--rd-fs))]">
+            <div className="text-[length:calc(11px*var(--rd-fs))] font-bold uppercase tracking-[0.05em] text-[var(--text-muted)]">
               Built for Speed, Privacy & Everyday Use
             </div>
             <p className="leading-relaxed">
@@ -1281,7 +1332,7 @@ export default function SidebarDrawer({
             </p>
           </div>
 
-          <p className="text-[11.5px] text-[var(--text-muted)] leading-relaxed">
+          <p className="text-[length:calc(11.5px*var(--rd-fs))] text-[var(--text-muted)] leading-relaxed">
             RailDip is an independent utility and is not affiliated with Indian Railways, IRCTC, or
             CRIS. Need help or want to suggest an improvement? Write to{" "}
             <strong className="font-mono-num text-[var(--text-secondary)]">{SUPPORT_EMAIL}</strong>.
@@ -1296,8 +1347,8 @@ export default function SidebarDrawer({
           onClose={() => setModal(null)}
         >
           <div className="rd-subcard p-3 flex items-center justify-between">
-            <span className="text-[12.5px] font-semibold">Installed Version</span>
-            <span className="font-mono-num text-[13px] font-extrabold text-[var(--maroon-800)]">
+            <span className="text-[length:calc(12.5px*var(--rd-fs))] font-semibold">Installed Version</span>
+            <span className="font-mono-num text-[length:calc(13px*var(--rd-fs))] font-extrabold text-[var(--maroon-800)]">
               v{appVersion}
             </span>
           </div>
@@ -1305,17 +1356,17 @@ export default function SidebarDrawer({
           {updateState.status === "checking" && (
             <div className="py-6 flex flex-col items-center gap-2 text-center">
               <Loader2 className="w-6 h-6 animate-spin text-[var(--maroon-800)]" />
-              <span className="text-[13px] font-semibold">Checking GitHub Releases...</span>
+              <span className="text-[length:calc(13px*var(--rd-fs))] font-semibold">Checking GitHub Releases...</span>
             </div>
           )}
 
           {updateState.status === "uptodate" && (
             <div className="py-4 flex flex-col items-center gap-2 text-center">
               <CheckCircle2 className="w-9 h-9 text-[var(--emerald-700)]" />
-              <div className="text-[14.5px] font-extrabold text-[var(--text-primary)]">
+              <div className="text-[length:calc(14.5px*var(--rd-fs))] font-extrabold text-[var(--text-primary)]">
                 You are up to date!
               </div>
-              <p className="text-[12.5px]">
+              <p className="text-[length:calc(12.5px*var(--rd-fs))]">
                 RailDip v{appVersion} is the latest available release.
               </p>
             </div>
@@ -1323,18 +1374,18 @@ export default function SidebarDrawer({
 
           {updateState.status === "available" && (
             <div className="space-y-3 py-2">
-              <div className="px-3 py-2.5 rounded-[9px] bg-[var(--emerald-100)] text-[var(--emerald-700)] font-bold text-[13px]">
+              <div className="px-3 py-2.5 rounded-[9px] bg-[var(--emerald-100)] text-[var(--emerald-700)] font-bold text-[length:calc(13px*var(--rd-fs))]">
                 New update available: RailDip v{updateState.latestVer}
               </div>
               {updateState.notes && (
-                <p className="text-[12.5px] leading-relaxed whitespace-pre-line">
+                <p className="text-[length:calc(12.5px*var(--rd-fs))] leading-relaxed whitespace-pre-line">
                   {updateState.notes}
                 </p>
               )}
               <button
                 type="button"
                 onClick={() => openSafeExternalUrl(updateState.downloadUrl)}
-                className="rd-btn-primary w-full py-2.5 text-[13.5px] font-bold inline-flex items-center justify-center gap-2"
+                className="rd-btn-primary w-full py-2.5 text-[length:calc(13.5px*var(--rd-fs))] font-bold inline-flex items-center justify-center gap-2"
               >
                 <Download className="w-4 h-4" />
                 <span>Download v{updateState.latestVer} APK</span>
@@ -1344,13 +1395,13 @@ export default function SidebarDrawer({
 
           {updateState.status === "error" && (
             <div className="space-y-3">
-              <div className="px-3 py-2 rounded-[7px] bg-[var(--crimson-100)] text-[var(--crimson-700)] text-[12px] font-semibold">
+              <div className="px-3 py-2 rounded-[7px] bg-[var(--crimson-100)] text-[var(--crimson-700)] text-[length:calc(12px*var(--rd-fs))] font-semibold">
                 {updateState.error}
               </div>
               <button
                 type="button"
                 onClick={handleCheckUpdates}
-                className="rd-btn-secondary w-full py-2 text-[13px] font-bold"
+                className="rd-btn-secondary w-full py-2 text-[length:calc(13px*var(--rd-fs))] font-bold"
               >
                 Try Again
               </button>

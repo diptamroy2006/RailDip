@@ -25,9 +25,9 @@ function ModalFrame({ title, subtitle, onClose, children, footer, maxWidth = "54
       >
         <div className="rd-header-shine px-4 py-3 flex items-center justify-between gap-2 shrink-0">
           <div className="min-w-0">
-            <div className="text-[15px] font-bold truncate">{title}</div>
+            <div className="text-[length:calc(15px*var(--rd-fs))] font-bold truncate">{title}</div>
             {subtitle && (
-              <div className="text-[12px] text-white/80 truncate">{subtitle}</div>
+              <div className="text-[length:calc(12px*var(--rd-fs))] text-white/80 truncate">{subtitle}</div>
             )}
           </div>
           <button
@@ -95,7 +95,7 @@ export function ScheduleModal({ trainNo, highlightFrom, highlightTo, onClose, on
               onClose();
               onTrackLive(trainNo);
             }}
-            className="rd-btn-primary flex-1 py-2.5 text-[13px] flex items-center justify-center gap-2"
+            className="rd-btn-primary flex-1 py-2.5 text-[length:calc(13px*var(--rd-fs))] flex items-center justify-center gap-2"
           >
             <Radio className="w-4 h-4" />
             <span>Track Live Status</span>
@@ -103,7 +103,7 @@ export function ScheduleModal({ trainNo, highlightFrom, highlightTo, onClose, on
           <button
             type="button"
             onClick={onClose}
-            className="rd-btn-secondary px-4 py-2.5 text-[13px]"
+            className="rd-btn-secondary px-4 py-2.5 text-[length:calc(13px*var(--rd-fs))]"
           >
             Close
           </button>
@@ -113,11 +113,11 @@ export function ScheduleModal({ trainNo, highlightFrom, highlightTo, onClose, on
       {loading && (
         <div className="p-10 flex flex-col items-center gap-2 text-[var(--text-muted)]">
           <Loader2 className="w-6 h-6 animate-spin text-[var(--maroon-800)]" />
-          <span className="text-[13px]">Loading schedule...</span>
+          <span className="text-[length:calc(13px*var(--rd-fs))]">Loading schedule...</span>
         </div>
       )}
 
-      {err && <div className="p-5 text-[13px] text-[var(--crimson-700)] font-semibold">{err}</div>}
+      {err && <div className="p-5 text-[length:calc(13px*var(--rd-fs))] text-[var(--crimson-700)] font-semibold">{err}</div>}
 
       {data && (
         <div>
@@ -126,7 +126,7 @@ export function ScheduleModal({ trainNo, highlightFrom, highlightTo, onClose, on
               {DAY_LABELS.map((d, i) => (
                 <span
                   key={i}
-                  className={`w-5 h-5 rounded-[4px] text-[10px] font-extrabold flex items-center justify-center ${
+                  className={`w-5 h-5 rounded-[4px] text-[length:calc(10px*var(--rd-fs))] font-extrabold flex items-center justify-center ${
                     data.runs_days[i]
                       ? "bg-[var(--emerald-100)] text-[var(--emerald-700)]"
                       : "bg-[var(--bg-surface)] text-[var(--text-muted)] opacity-50"
@@ -140,7 +140,7 @@ export function ScheduleModal({ trainNo, highlightFrom, highlightTo, onClose, on
               {(data.classes || []).map((c) => (
                 <span
                   key={c}
-                  className="text-[10px] font-bold px-1.5 py-0.5 rounded-[4px] bg-[var(--maroon-100)] text-[var(--maroon-800)]"
+                  className="text-[length:calc(10px*var(--rd-fs))] font-bold px-1.5 py-0.5 rounded-[4px] bg-[var(--maroon-100)] text-[var(--maroon-800)]"
                 >
                   {c}
                 </span>
@@ -150,7 +150,7 @@ export function ScheduleModal({ trainNo, highlightFrom, highlightTo, onClose, on
 
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="text-[11px] uppercase tracking-wider text-[var(--text-muted)] border-b border-[var(--border-soft)] bg-[var(--bg-elevated)]">
+              <tr className="text-[length:calc(11px*var(--rd-fs))] uppercase tracking-wider text-[var(--text-muted)] border-b border-[var(--border-soft)] bg-[var(--bg-elevated)]">
                 <th className="py-2 pl-3 pr-1.5 font-bold">#</th>
                 <th className="py-2 px-1.5 font-bold">Station</th>
                 <th className="py-2 px-1.5 font-bold text-center">Day</th>
@@ -159,7 +159,7 @@ export function ScheduleModal({ trainNo, highlightFrom, highlightTo, onClose, on
                 <th className="py-2 pl-1.5 pr-3 font-bold text-right">Dist</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[var(--border-soft)] text-[12px]">
+            <tbody className="divide-y divide-[var(--border-soft)] text-[length:calc(12px*var(--rd-fs))]">
               {data.stops.map((st) => {
                 const isMark = st.code === highlightFrom || st.code === highlightTo;
                 return (
@@ -174,7 +174,7 @@ export function ScheduleModal({ trainNo, highlightFrom, highlightTo, onClose, on
                       <div className="font-bold text-[var(--text-primary)] leading-tight">
                         {st.name}
                       </div>
-                      <div className="font-mono-num text-[11px] text-[var(--maroon-800)] font-semibold">
+                      <div className="font-mono-num text-[length:calc(11px*var(--rd-fs))] text-[var(--maroon-800)] font-semibold">
                         {st.code}
                       </div>
                     </td>
@@ -231,14 +231,14 @@ function SeatTile({ num, label, isMine }) {
       }`}
     >
       <div
-        className={`font-mono-num text-[14px] font-extrabold leading-none ${
+        className={`font-mono-num text-[length:calc(14px*var(--rd-fs))] font-extrabold leading-none ${
           isMine ? "text-[var(--emerald-700)]" : "text-[var(--text-primary)]"
         }`}
       >
         {num}
       </div>
       <div
-        className={`text-[9px] font-bold uppercase tracking-wider mt-1 ${
+        className={`text-[length:calc(9px*var(--rd-fs))] font-bold uppercase tracking-wider mt-1 ${
           isMine ? "text-[var(--emerald-700)]" : "text-[var(--text-muted)]"
         }`}
       >
@@ -261,7 +261,7 @@ function BerthCoachLayout({ type, highlightBerth }) {
               key={cab}
               className="rd-subcard p-2.5 space-y-2 border-l-4 border-l-[var(--gold-600)]"
             >
-              <div className="flex items-center justify-between text-[10.5px] font-extrabold uppercase tracking-wider text-[var(--gold-600)]">
+              <div className="flex items-center justify-between text-[length:calc(10.5px*var(--rd-fs))] font-extrabold uppercase tracking-wider text-[var(--gold-600)]">
                 <span>Cabin {cab}</span>
                 <span className="text-[var(--text-muted)]">Corridor →</span>
               </div>
@@ -298,7 +298,7 @@ function BerthCoachLayout({ type, highlightBerth }) {
                   <SeatTile num={n + 1} label="LB" isMine={highlightBerth === n + 1} />
                   <SeatTile num={n + 2} label="UB" isMine={highlightBerth === n + 2} />
                 </div>
-                <div className="text-center text-[9px] text-[var(--text-muted)]">│</div>
+                <div className="text-center text-[length:calc(9px*var(--rd-fs))] text-[var(--text-muted)]">│</div>
                 <SeatTile num={n + 5} label="SL" isMine={highlightBerth === n + 5} />
               </div>
               <div className="grid grid-cols-[1fr_18px_72px] items-center gap-1.5">
@@ -306,7 +306,7 @@ function BerthCoachLayout({ type, highlightBerth }) {
                   <SeatTile num={n + 3} label="LB" isMine={highlightBerth === n + 3} />
                   <SeatTile num={n + 4} label="UB" isMine={highlightBerth === n + 4} />
                 </div>
-                <div className="text-center text-[9px] text-[var(--text-muted)]">│</div>
+                <div className="text-center text-[length:calc(9px*var(--rd-fs))] text-[var(--text-muted)]">│</div>
                 <SeatTile num={n + 6} label="SU" isMine={highlightBerth === n + 6} />
               </div>
             </div>
@@ -331,7 +331,7 @@ function BerthCoachLayout({ type, highlightBerth }) {
                 <SeatTile num={n + 2} label="MB" isMine={highlightBerth === n + 2} />
                 <SeatTile num={n + 3} label="UB" isMine={highlightBerth === n + 3} />
               </div>
-              <div className="text-center text-[9px] text-[var(--text-muted)]">│</div>
+              <div className="text-center text-[length:calc(9px*var(--rd-fs))] text-[var(--text-muted)]">│</div>
               <SeatTile num={n + 7} label="SL" isMine={highlightBerth === n + 7} />
             </div>
             <div className="grid grid-cols-[1fr_14px_64px] items-center gap-1.5">
@@ -340,7 +340,7 @@ function BerthCoachLayout({ type, highlightBerth }) {
                 <SeatTile num={n + 5} label="MB" isMine={highlightBerth === n + 5} />
                 <SeatTile num={n + 6} label="UB" isMine={highlightBerth === n + 6} />
               </div>
-              <div className="text-center text-[9px] text-[var(--text-muted)]">│</div>
+              <div className="text-center text-[length:calc(9px*var(--rd-fs))] text-[var(--text-muted)]">│</div>
               <SeatTile num={n + 8} label="SU" isMine={highlightBerth === n + 8} />
             </div>
           </div>
@@ -348,7 +348,7 @@ function BerthCoachLayout({ type, highlightBerth }) {
       })}
       {type === "3E" && (
         <div className="rd-subcard p-2.5">
-          <div className="text-[10px] font-bold uppercase text-[var(--text-muted)] mb-1.5">
+          <div className="text-[length:calc(10px*var(--rd-fs))] font-bold uppercase text-[var(--text-muted)] mb-1.5">
             Extra Bay (3E)
           </div>
           <div className="flex gap-1.5 max-w-[75%]">
@@ -455,7 +455,7 @@ function ChairCoachLayout({ type, highlightBerth }) {
                 />
               ))}
             </div>
-            <div className="text-center text-[9px] font-bold text-[var(--text-muted)]">│</div>
+            <div className="text-center text-[length:calc(9px*var(--rd-fs))] font-bold text-[var(--text-muted)]">│</div>
             <div className="rd-subcard p-1.5 flex gap-1">
               {row.right.map((seat) => (
                 <SeatTile
@@ -469,7 +469,7 @@ function ChairCoachLayout({ type, highlightBerth }) {
           </div>
 
           {row.splitAfter && (
-            <div className="my-2.5 flex items-center gap-2 text-[10px] font-bold uppercase tracking-wider text-[var(--text-muted)]">
+            <div className="my-2.5 flex items-center gap-2 text-[length:calc(10px*var(--rd-fs))] font-bold uppercase tracking-wider text-[var(--text-muted)]">
               <div className="h-px flex-1 bg-[var(--border-soft)]" />
               <span>{type === "2S" ? "Next Bay" : "Facing Direction Changes"}</span>
               <div className="h-px flex-1 bg-[var(--border-soft)]" />
@@ -543,11 +543,11 @@ export function CoachModal({ trainNo, highlightCoach, highlightBerth, onClose })
       {loading && (
         <div className="p-10 flex flex-col items-center gap-2 text-[var(--text-muted)]">
           <Loader2 className="w-6 h-6 animate-spin text-[var(--maroon-800)]" />
-          <span className="text-[13px]">Loading coaches & seat map...</span>
+          <span className="text-[length:calc(13px*var(--rd-fs))]">Loading coaches & seat map...</span>
         </div>
       )}
 
-      {err && <div className="p-5 text-[13px] text-[var(--crimson-700)] font-semibold">{err}</div>}
+      {err && <div className="p-5 text-[length:calc(13px*var(--rd-fs))] text-[var(--crimson-700)] font-semibold">{err}</div>}
 
       {data && coaches.length > 0 && (
         <div>
@@ -568,7 +568,7 @@ export function CoachModal({ trainNo, highlightCoach, highlightBerth, onClose })
                     className="flex flex-col items-center shrink-0 cursor-pointer group"
                   >
                     <span
-                      className={`font-mono-num text-[11px] font-extrabold mb-1 ${
+                      className={`font-mono-num text-[length:calc(11px*var(--rd-fs))] font-extrabold mb-1 ${
                         isSelected
                           ? "text-[var(--maroon-800)]"
                           : isMine
@@ -617,7 +617,7 @@ export function CoachModal({ trainNo, highlightCoach, highlightBerth, onClose })
 
                     {/* Position number pill below */}
                     <span
-                      className={`mt-1.5 w-6 h-6 rounded-full font-mono-num text-[11px] font-extrabold flex items-center justify-center transition ${
+                      className={`mt-1.5 w-6 h-6 rounded-full font-mono-num text-[length:calc(11px*var(--rd-fs))] font-extrabold flex items-center justify-center transition ${
                         isSelected
                           ? "bg-[var(--maroon-800)] text-[#fffaf4]"
                           : "text-[var(--text-muted)]"
@@ -632,7 +632,7 @@ export function CoachModal({ trainNo, highlightCoach, highlightBerth, onClose })
           </div>
 
           {/* Warning Banner */}
-          <div className="px-4 py-2 bg-[var(--crimson-100)] text-[var(--crimson-700)] border-b border-[var(--border-soft)] text-[11.5px] font-bold flex items-center gap-2">
+          <div className="px-4 py-2 bg-[var(--crimson-100)] text-[var(--crimson-700)] border-b border-[var(--border-soft)] text-[length:calc(11.5px*var(--rd-fs))] font-bold flex items-center gap-2">
             <AlertTriangle className="w-4 h-4 shrink-0" />
             <span>
               Coach position may vary for certain trains. Please verify on the platform indicator
@@ -643,7 +643,7 @@ export function CoachModal({ trainNo, highlightCoach, highlightBerth, onClose })
           {/* Interactive Seat / Berth Map */}
           <div className="p-4">
             {activeMatchesMine && targetBerthNum > 0 && (
-              <div className="mb-3 px-3 py-2 rounded-[8px] bg-[var(--emerald-100)] text-[var(--emerald-700)] text-[12px] font-bold">
+              <div className="mb-3 px-3 py-2 rounded-[8px] bg-[var(--emerald-100)] text-[var(--emerald-700)] text-[length:calc(12px*var(--rd-fs))] font-bold">
                 Your seat/berth <span className="font-mono-num">#{targetBerthNum}</span> is
                 highlighted in green.
               </div>
@@ -666,10 +666,10 @@ export function CoachModal({ trainNo, highlightCoach, highlightBerth, onClose })
             {!isBerthClass && !isChairClass && activeCoach && (
               <div className="rd-subcard p-6 text-center space-y-2">
                 <Info className="w-7 h-7 mx-auto text-[var(--maroon-800)]" />
-                <div className="text-[15px] font-extrabold text-[var(--text-primary)]">
+                <div className="text-[length:calc(15px*var(--rd-fs))] font-extrabold text-[var(--text-primary)]">
                   {activeCoach.code} • {activeCoach.label}
                 </div>
-                <p className="text-[12.5px] text-[var(--text-secondary)] max-w-[340px] mx-auto">
+                <p className="text-[length:calc(12.5px*var(--rd-fs))] text-[var(--text-secondary)] max-w-[340px] mx-auto">
                   {activeType === "GN"
                     ? "Unreserved General seating coach — seats are first-come, first-served. Tap any reserved coach above to view its seat map."
                     : activeType === "PC"
@@ -750,7 +750,7 @@ export function RouteMapModal({ trainNo, trainName, stations, activeStationCode,
           <button
             type="button"
             onClick={() => openDirectionsUrl(activeStop.lat, activeStop.lng, activeStop.name)}
-            className="rd-btn-primary w-full py-2.5 text-[13px] flex items-center justify-center gap-2"
+            className="rd-btn-primary w-full py-2.5 text-[length:calc(13px*var(--rd-fs))] flex items-center justify-center gap-2"
           >
             <Navigation className="w-4 h-4" />
             <span>Directions to {activeStop.name}</span>
@@ -759,7 +759,7 @@ export function RouteMapModal({ trainNo, trainName, stations, activeStationCode,
       }
     >
       {validStops.length === 0 ? (
-        <div className="p-8 text-center text-[13px] text-[var(--text-muted)]">
+        <div className="p-8 text-center text-[length:calc(13px*var(--rd-fs))] text-[var(--text-muted)]">
           <MapPin className="w-6 h-6 mx-auto mb-2 text-[var(--maroon-800)]" />
           Coordinates are not available for this route yet.
         </div>
@@ -800,8 +800,8 @@ export function ConfirmModal({
             <AlertTriangle className="w-5 h-5" />
           </div>
           <div>
-            <div className="text-[15px] font-extrabold text-[var(--text-primary)]">{title}</div>
-            <p className="text-[13px] text-[var(--text-secondary)] mt-1 leading-relaxed">
+            <div className="text-[length:calc(15px*var(--rd-fs))] font-extrabold text-[var(--text-primary)]">{title}</div>
+            <p className="text-[length:calc(13px*var(--rd-fs))] text-[var(--text-secondary)] mt-1 leading-relaxed">
               {message}
             </p>
           </div>
@@ -811,14 +811,14 @@ export function ConfirmModal({
           <button
             type="button"
             onClick={onCancel}
-            className="rd-btn-secondary px-4 py-2 text-[13px]"
+            className="rd-btn-secondary px-4 py-2 text-[length:calc(13px*var(--rd-fs))]"
           >
             Cancel
           </button>
           <button
             type="button"
             onClick={onConfirm}
-            className="px-4 py-2 rounded-[8px] text-[13px] font-bold text-white cursor-pointer"
+            className="px-4 py-2 rounded-[8px] text-[length:calc(13px*var(--rd-fs))] font-bold text-white cursor-pointer"
             style={{
               background: danger ? "var(--crimson-700)" : "var(--maroon-800)",
             }}

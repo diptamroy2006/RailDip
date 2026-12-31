@@ -173,7 +173,7 @@ export default function AutocompleteInput({
   return (
     <div ref={wrapRef} className="relative">
       {label && (
-        <label className="block text-[11px] font-bold uppercase tracking-[0.06em] text-[var(--text-muted)] mb-1">
+        <label className="block text-[length:calc(11px*var(--rd-fs))] font-bold uppercase tracking-[0.06em] text-[var(--text-muted)] mb-1">
           {label}
         </label>
       )}
@@ -203,7 +203,7 @@ export default function AutocompleteInput({
           }}
           placeholder={placeholder}
           autoComplete="off"
-          className="w-full bg-transparent outline-none text-[14px] font-semibold text-[var(--text-primary)] placeholder:text-[var(--text-muted)] placeholder:font-normal min-w-0"
+          className="w-full bg-transparent outline-none text-[length:calc(14px*var(--rd-fs))] font-semibold text-[var(--text-primary)] placeholder:text-[var(--text-muted)] placeholder:font-normal min-w-0"
         />
 
         {loading && (
@@ -257,17 +257,17 @@ export default function AutocompleteInput({
                 }`}
               >
                 <div className="min-w-0">
-                  <div className="text-[13px] font-bold text-[var(--text-primary)] truncate">
+                  <div className="text-[length:calc(13px*var(--rd-fs))] font-bold text-[var(--text-primary)] truncate">
                     <span className="font-mono-num text-[var(--maroon-800)] mr-1.5">
                       {item.train_no}
                     </span>
                     {item.train_name}
                   </div>
-                  <div className="text-[11px] text-[var(--text-muted)] truncate">
+                  <div className="text-[length:calc(11px*var(--rd-fs))] text-[var(--text-muted)] truncate">
                     {item.source_code} → {item.dest_code} • {item.category}
                   </div>
                 </div>
-                <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-[5px] bg-[var(--bg-subtle)] text-[var(--text-secondary)] shrink-0">
+                <span className="text-[length:calc(10px*var(--rd-fs))] font-bold px-1.5 py-0.5 rounded-[5px] bg-[var(--bg-subtle)] text-[var(--text-secondary)] shrink-0">
                   {item.train_type || "EXP"}
                 </span>
               </button>
@@ -283,14 +283,14 @@ export default function AutocompleteInput({
                 }`}
               >
                 <div className="min-w-0">
-                  <div className="text-[13px] font-bold text-[var(--text-primary)] truncate">
+                  <div className="text-[length:calc(13px*var(--rd-fs))] font-bold text-[var(--text-primary)] truncate">
                     {item.name}
                   </div>
-                  <div className="text-[11px] text-[var(--text-muted)]">
+                  <div className="text-[length:calc(11px*var(--rd-fs))] text-[var(--text-muted)]">
                     {item.train_count ? `${item.train_count} trains` : "Railway Station"}
                   </div>
                 </div>
-                <span className="font-mono-num text-[12px] font-extrabold px-2 py-0.5 rounded-[6px] bg-[var(--maroon-100)] text-[var(--maroon-800)] shrink-0">
+                <span className="font-mono-num text-[length:calc(12px*var(--rd-fs))] font-extrabold px-2 py-0.5 rounded-[6px] bg-[var(--maroon-100)] text-[var(--maroon-800)] shrink-0">
                   {item.code}
                 </span>
               </button>

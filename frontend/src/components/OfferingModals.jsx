@@ -42,8 +42,8 @@ export function QuickLookupModal({ kind, onClose, onPickTrain, onPickStation }) 
       >
         <div className="rd-header-shine px-4 py-3 rounded-t-[12px] flex items-center justify-between gap-2">
           <div className="min-w-0">
-            <div className="text-[15px] font-bold">{title}</div>
-            <div className="text-[11.5px] text-white/80 truncate">{subtitle}</div>
+            <div className="text-[length:calc(15px*var(--rd-fs))] font-bold">{title}</div>
+            <div className="text-[length:calc(11.5px*var(--rd-fs))] text-white/80 truncate">{subtitle}</div>
           </div>
           <button
             type="button"
@@ -132,10 +132,10 @@ export function LiveStationModal({ station, onClose, onTrackTrain, onOpenSchedul
       >
         <div className="rd-header-shine px-4 py-3 flex items-center justify-between gap-2 shrink-0">
           <div className="min-w-0">
-            <div className="text-[15px] font-bold truncate">
+            <div className="text-[length:calc(15px*var(--rd-fs))] font-bold truncate">
               {station.name} ({station.code})
             </div>
-            <div className="text-[11.5px] text-white/80">
+            <div className="text-[length:calc(11.5px*var(--rd-fs))] text-white/80">
               {tab === "live" ? `Live arrivals & departures • Next ${hours} hrs` : "Station Timetable"}
             </div>
           </div>
@@ -154,7 +154,7 @@ export function LiveStationModal({ station, onClose, onTrackTrain, onOpenSchedul
             <button
               type="button"
               onClick={() => setTab("live")}
-              className={`py-1.5 rounded-[6px] text-[12.5px] font-bold cursor-pointer ${
+              className={`py-1.5 rounded-[6px] text-[length:calc(12.5px*var(--rd-fs))] font-bold cursor-pointer ${
                 tab === "live"
                   ? "bg-[var(--bg-surface)] text-[var(--teal-700)] shadow-sm"
                   : "text-[var(--text-secondary)]"
@@ -165,7 +165,7 @@ export function LiveStationModal({ station, onClose, onTrackTrain, onOpenSchedul
             <button
               type="button"
               onClick={() => setTab("schedule")}
-              className={`py-1.5 rounded-[6px] text-[12.5px] font-bold cursor-pointer ${
+              className={`py-1.5 rounded-[6px] text-[length:calc(12.5px*var(--rd-fs))] font-bold cursor-pointer ${
                 tab === "schedule"
                   ? "bg-[var(--bg-surface)] text-[var(--maroon-800)] shadow-sm"
                   : "text-[var(--text-secondary)]"
@@ -177,7 +177,7 @@ export function LiveStationModal({ station, onClose, onTrackTrain, onOpenSchedul
 
           {tab === "live" ? (
             <div className="flex items-center gap-1.5">
-              <span className="text-[11px] font-bold uppercase text-[var(--text-muted)] mr-1">
+              <span className="text-[length:calc(11px*var(--rd-fs))] font-bold uppercase text-[var(--text-muted)] mr-1">
                 Window:
               </span>
               {[2, 4, 8].map((h) => (
@@ -208,21 +208,21 @@ export function LiveStationModal({ station, onClose, onTrackTrain, onOpenSchedul
           {loading && (
             <div className="py-12 flex flex-col items-center gap-2 text-[var(--text-muted)]">
               <Loader2 className="w-6 h-6 animate-spin text-[var(--maroon-800)]" />
-              <span className="text-[13px] font-semibold">Loading station trains...</span>
+              <span className="text-[length:calc(13px*var(--rd-fs))] font-semibold">Loading station trains...</span>
             </div>
           )}
 
           {!loading && err && (
-            <div className="p-4 text-[13px] font-semibold text-[var(--crimson-700)]">{err}</div>
+            <div className="p-4 text-[length:calc(13px*var(--rd-fs))] font-semibold text-[var(--crimson-700)]">{err}</div>
           )}
 
           {!loading && data && (
             <>
-              <div className="flex items-center justify-between text-[12px] font-bold text-[var(--text-muted)]">
+              <div className="flex items-center justify-between text-[length:calc(12px*var(--rd-fs))] font-bold text-[var(--text-muted)]">
                 <span>{data.count} Trains found</span>
                 {tab === "live" && (
                   <span
-                    className={`px-2 py-0.5 rounded-[5px] text-[10.5px] ${
+                    className={`px-2 py-0.5 rounded-[5px] text-[length:calc(10.5px*var(--rd-fs))] ${
                       data.source === "ntes"
                         ? "bg-[var(--emerald-100)] text-[var(--emerald-700)]"
                         : "bg-[var(--amber-100)] text-[var(--amber-700)]"
@@ -234,7 +234,7 @@ export function LiveStationModal({ station, onClose, onTrackTrain, onOpenSchedul
               </div>
 
               {(data.trains || []).length === 0 && (
-                <div className="rd-subcard p-6 text-center text-[13px] text-[var(--text-muted)]">
+                <div className="rd-subcard p-6 text-center text-[length:calc(13px*var(--rd-fs))] text-[var(--text-muted)]">
                   No trains found in this window. Try switching to Next 8 Hrs or Full Schedule.
                 </div>
               )}
@@ -246,13 +246,13 @@ export function LiveStationModal({ station, onClose, onTrackTrain, onOpenSchedul
                 >
                   <div className="flex items-start justify-between gap-2">
                     <div className="min-w-0">
-                      <div className="text-[13.5px] font-extrabold text-[var(--text-primary)] truncate">
+                      <div className="text-[length:calc(13.5px*var(--rd-fs))] font-extrabold text-[var(--text-primary)] truncate">
                         <span className="font-mono-num text-[var(--maroon-800)] mr-1.5">
                           {t.train_no}
                         </span>
                         {t.train_name}
                       </div>
-                      <div className="text-[11px] font-semibold text-[var(--text-secondary)] truncate">
+                      <div className="text-[length:calc(11px*var(--rd-fs))] font-semibold text-[var(--text-secondary)] truncate">
                         {t.source_name} → {t.dest_name}
                       </div>
                     </div>
@@ -269,9 +269,9 @@ export function LiveStationModal({ station, onClose, onTrackTrain, onOpenSchedul
                   </div>
 
                   <div className="flex items-center justify-between gap-2 pt-1.5 border-t border-[var(--border-soft)]">
-                    <div className="flex items-center gap-4 text-[12px]">
+                    <div className="flex items-center gap-4 text-[length:calc(12px*var(--rd-fs))]">
                       <div>
-                        <div className="text-[10px] uppercase font-bold text-[var(--text-muted)]">
+                        <div className="text-[length:calc(10px*var(--rd-fs))] uppercase font-bold text-[var(--text-muted)]">
                           Arr
                         </div>
                         <div className="font-mono-num font-extrabold text-[var(--text-primary)]">
@@ -279,7 +279,7 @@ export function LiveStationModal({ station, onClose, onTrackTrain, onOpenSchedul
                         </div>
                       </div>
                       <div>
-                        <div className="text-[10px] uppercase font-bold text-[var(--text-muted)]">
+                        <div className="text-[length:calc(10px*var(--rd-fs))] uppercase font-bold text-[var(--text-muted)]">
                           Dep
                         </div>
                         <div className="font-mono-num font-extrabold text-[var(--text-primary)]">
@@ -287,7 +287,7 @@ export function LiveStationModal({ station, onClose, onTrackTrain, onOpenSchedul
                         </div>
                       </div>
                       {t.platform && (
-                        <span className="px-2 py-0.5 rounded-[5px] bg-[var(--slate-100)] text-[var(--slate-700)] font-mono-num text-[11px] font-extrabold">
+                        <span className="px-2 py-0.5 rounded-[5px] bg-[var(--slate-100)] text-[var(--slate-700)] font-mono-num text-[length:calc(11px*var(--rd-fs))] font-extrabold">
                           PF {t.platform}
                         </span>
                       )}
@@ -305,7 +305,7 @@ export function LiveStationModal({ station, onClose, onTrackTrain, onOpenSchedul
                           fallbackLastRun: true,
                         });
                       }}
-                      className="rd-btn-primary px-3 py-1.5 text-[11.5px] inline-flex items-center gap-1"
+                      className="rd-btn-primary px-3 py-1.5 text-[length:calc(11.5px*var(--rd-fs))] inline-flex items-center gap-1"
                     >
                       <Radio className="w-3 h-3" />
                       <span>Track</span>
@@ -411,8 +411,8 @@ export function StationMapModal({ onClose, onOpenLiveStation }) {
       >
         <div className="rd-header-shine px-4 py-3 rounded-t-[12px] flex items-center justify-between gap-2">
           <div>
-            <div className="text-[15px] font-bold">Station Map</div>
-            <div className="text-[11.5px] text-white/80">
+            <div className="text-[length:calc(15px*var(--rd-fs))] font-bold">Station Map</div>
+            <div className="text-[length:calc(11.5px*var(--rd-fs))] text-white/80">
               Locate any railway station or find stations near you
             </div>
           </div>
@@ -439,7 +439,7 @@ export function StationMapModal({ onClose, onOpenLiveStation }) {
           />
 
           {gpsErr && (
-            <div className="text-[12px] font-semibold text-[var(--amber-700)]">{gpsErr}</div>
+            <div className="text-[length:calc(12px*var(--rd-fs))] font-semibold text-[var(--amber-700)]">{gpsErr}</div>
           )}
 
           {nearby.length > 0 && (
@@ -469,7 +469,7 @@ export function StationMapModal({ onClose, onOpenLiveStation }) {
                 <button
                   type="button"
                   onClick={() => openDirectionsUrl(selected.lat, selected.lng, selected.name)}
-                  className="rd-btn-primary flex-1 py-2.5 text-[13px] flex items-center justify-center gap-1.5"
+                  className="rd-btn-primary flex-1 py-2.5 text-[length:calc(13px*var(--rd-fs))] flex items-center justify-center gap-1.5"
                 >
                   <Navigation className="w-4 h-4" />
                   <span>Directions</span>
@@ -480,7 +480,7 @@ export function StationMapModal({ onClose, onOpenLiveStation }) {
                     onClose();
                     onOpenLiveStation(selected);
                   }}
-                  className="rd-btn-secondary flex-1 py-2.5 text-[13px] flex items-center justify-center gap-1.5"
+                  className="rd-btn-secondary flex-1 py-2.5 text-[length:calc(13px*var(--rd-fs))] flex items-center justify-center gap-1.5"
                 >
                   <Building2 className="w-4 h-4 text-[var(--teal-700)]" />
                   <span>Live Board</span>
@@ -490,14 +490,14 @@ export function StationMapModal({ onClose, onOpenLiveStation }) {
           ) : (
             <div className="rd-subcard py-9 px-4 text-center space-y-2.5">
               <MapPin className="w-7 h-7 mx-auto text-[var(--maroon-800)] opacity-80" />
-              <div className="text-[13px] font-semibold text-[var(--text-secondary)]">
+              <div className="text-[length:calc(13px*var(--rd-fs))] font-semibold text-[var(--text-secondary)]">
                 Search a station above or tap GPS to view nearby stations on the map.
               </div>
               <button
                 type="button"
                 disabled={gpsLoading}
                 onClick={locateNearby}
-                className="rd-btn-secondary px-4 py-2 text-[12.5px] inline-flex items-center gap-1.5"
+                className="rd-btn-secondary px-4 py-2 text-[length:calc(12.5px*var(--rd-fs))] inline-flex items-center gap-1.5"
               >
                 {gpsLoading ? (
                   <Loader2 className="w-4 h-4 animate-spin" />

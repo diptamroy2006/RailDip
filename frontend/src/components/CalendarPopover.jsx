@@ -186,7 +186,7 @@ export default function CalendarPopover({
           <ChevronLeft className="w-4 h-4" />
         </button>
 
-        <div className="text-[13.5px] font-extrabold text-[var(--text-primary)]">
+        <div className="text-[length:calc(13.5px*var(--rd-fs))] font-extrabold text-[var(--text-primary)]">
           {MONTH_NAMES[viewMonth]} {viewYear}
         </div>
 
@@ -206,7 +206,7 @@ export default function CalendarPopover({
         {WEEKDAYS.map((w) => (
           <div
             key={w}
-            className="text-[10.5px] font-extrabold uppercase text-[var(--text-muted)]"
+            className="text-[length:calc(10.5px*var(--rd-fs))] font-extrabold uppercase text-[var(--text-muted)]"
           >
             {w}
           </div>
@@ -234,7 +234,7 @@ export default function CalendarPopover({
                 onSelect?.(iso);
                 onClose?.();
               }}
-              className={`h-8 rounded-[7px] font-mono-num text-[12.5px] transition flex items-center justify-center ${
+              className={`h-8 rounded-[7px] font-mono-num text-[length:calc(12.5px*var(--rd-fs))] transition flex items-center justify-center ${
                 disabled
                   ? "text-[var(--text-muted)] opacity-30 cursor-not-allowed"
                   : isSelected
@@ -259,7 +259,7 @@ export default function CalendarPopover({
               onSelect?.(todayIso);
               onClose?.();
             }}
-            className="text-[12px] font-extrabold text-[var(--maroon-800)] hover:underline cursor-pointer"
+            className="text-[length:calc(12px*var(--rd-fs))] font-extrabold text-[var(--maroon-800)] hover:underline cursor-pointer"
           >
             Today
           </button>
@@ -270,7 +270,7 @@ export default function CalendarPopover({
         <button
           type="button"
           onClick={onClose}
-          className="text-[12px] font-bold text-[var(--text-muted)] hover:text-[var(--text-primary)] cursor-pointer"
+          className="text-[length:calc(12px*var(--rd-fs))] font-bold text-[var(--text-muted)] hover:text-[var(--text-primary)] cursor-pointer"
         >
           Close
         </button>

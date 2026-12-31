@@ -403,12 +403,12 @@ function computeLiveTransitState(stations, activeIdx, inTransit, liveData) {
 function LiveCalloutBadge({ label, lastUpdated }) {
   return (
     <div className="inline-flex flex-col px-2.5 py-1.5 rounded-[8px] bg-[#15803d] text-white shadow-sm max-w-full">
-      <div className="flex items-center gap-1.5 text-[12px] font-extrabold leading-tight">
+      <div className="flex items-center gap-1.5 text-[length:calc(12px*var(--rd-fs))] font-extrabold leading-tight">
         <span className="w-2 h-2 rounded-full bg-[#bbf7d0] animate-pulse shrink-0" />
         <span className="truncate">{label}</span>
       </div>
       {lastUpdated && (
-        <span className="text-[10.5px] text-white/85 font-medium mt-0.5">
+        <span className="text-[length:calc(10.5px*var(--rd-fs))] text-white/85 font-medium mt-0.5">
           Updated {lastUpdated}
         </span>
       )}
@@ -881,7 +881,7 @@ export default function TrackTrainPage({
             <button
               type="button"
               onClick={openChangeTrain}
-              className="px-2.5 py-1.5 rounded-[7px] bg-white/14 hover:bg-white/22 text-[12px] font-bold cursor-pointer"
+              className="px-2.5 py-1.5 rounded-[7px] bg-white/14 hover:bg-white/22 text-[length:calc(12px*var(--rd-fs))] font-bold cursor-pointer"
             >
               Change
             </button>
@@ -922,7 +922,7 @@ export default function TrackTrainPage({
                 />
 
                 <div>
-                  <label className="block text-[11px] font-bold uppercase tracking-[0.06em] text-[var(--text-muted)] mb-1">
+                  <label className="block text-[length:calc(11px*var(--rd-fs))] font-bold uppercase tracking-[0.06em] text-[var(--text-muted)] mb-1">
                     Journey Station (Defaults to Origin)
                   </label>
                   <div className="rd-input-box px-2.5 py-2.5 flex items-center gap-2">
@@ -931,7 +931,7 @@ export default function TrackTrainPage({
                       value={journeyStation}
                       disabled={routeStops.length === 0}
                       onChange={(e) => setJourneyStation(e.target.value)}
-                      className="w-full bg-transparent outline-none text-[13.5px] font-bold text-[var(--text-primary)] disabled:opacity-55 cursor-pointer"
+                      className="w-full bg-transparent outline-none text-[length:calc(13.5px*var(--rd-fs))] font-bold text-[var(--text-primary)] disabled:opacity-55 cursor-pointer"
                     >
                       {routeStops.length === 0 ? (
                         <option value="">Select a train first</option>
@@ -956,7 +956,7 @@ export default function TrackTrainPage({
                 />
 
                 {error && (
-                  <div className="px-3 py-2 rounded-[7px] bg-[var(--crimson-100)] text-[var(--crimson-700)] text-[12px] font-semibold">
+                  <div className="px-3 py-2 rounded-[7px] bg-[var(--crimson-100)] text-[var(--crimson-700)] text-[length:calc(12px*var(--rd-fs))] font-semibold">
                     {error}
                   </div>
                 )}
@@ -964,7 +964,7 @@ export default function TrackTrainPage({
                 <button
                   type="button"
                   onClick={() => fetchLive({ silent: false })}
-                  className="rd-btn-primary w-full py-3 text-[14px] flex items-center justify-center gap-2"
+                  className="rd-btn-primary w-full py-3 text-[length:calc(14px*var(--rd-fs))] flex items-center justify-center gap-2"
                 >
                   <Radio className="w-4 h-4" />
                   <span>Show Status</span>
@@ -975,7 +975,7 @@ export default function TrackTrainPage({
                 {selectedTrain && (
                   <section className="space-y-2.5">
                     <div className="flex items-center justify-between">
-                      <span className="text-[12px] font-extrabold uppercase tracking-[0.08em] text-[var(--text-muted)]">
+                      <span className="text-[length:calc(12px*var(--rd-fs))] font-extrabold uppercase tracking-[0.08em] text-[var(--text-muted)]">
                         Active & Recent Runs
                       </span>
                       {servicesLoading && (
@@ -984,7 +984,7 @@ export default function TrackTrainPage({
                     </div>
 
                     {!servicesLoading && services.length === 0 && (
-                      <div className="rd-subcard p-3.5 text-[12.5px] text-[var(--text-muted)]">
+                      <div className="rd-subcard p-3.5 text-[length:calc(12.5px*var(--rd-fs))] text-[var(--text-muted)]">
                         Tap <strong>Show Status</strong> to view today&apos;s live status or the
                         train&apos;s most recent journey.
                       </div>
@@ -1007,12 +1007,12 @@ export default function TrackTrainPage({
                           className="rd-card w-full p-3.5 text-left hover:border-[var(--maroon-800)] transition cursor-pointer space-y-1"
                         >
                           <div className="flex items-center justify-between gap-2">
-                            <span className="inline-flex items-center gap-1.5 text-[13px] font-extrabold text-[var(--text-primary)]">
+                            <span className="inline-flex items-center gap-1.5 text-[length:calc(13px*var(--rd-fs))] font-extrabold text-[var(--text-primary)]">
                               <TrainFront className="w-4 h-4 text-[var(--gold-600)]" />
                               <span>{formatShortDate(svc.start_date)}</span>
                             </span>
                             <span
-                              className="text-[11px] font-extrabold px-2 py-0.5 rounded-[5px]"
+                              className="text-[length:calc(11px*var(--rd-fs))] font-extrabold px-2 py-0.5 rounded-[5px]"
                               style={{
                                 background:
                                   svc.delay_min > 5 ? "var(--amber-100)" : "var(--emerald-100)",
@@ -1023,7 +1023,7 @@ export default function TrackTrainPage({
                               {svc.delay_min > 0 ? `Late ${svc.delay_min}m` : "On Time"}
                             </span>
                           </div>
-                          <p className="text-[12px] text-[var(--text-secondary)] leading-snug">
+                          <p className="text-[length:calc(12px*var(--rd-fs))] text-[var(--text-secondary)] leading-snug">
                             {svc.summary || "Tap to inspect live running timeline"}
                           </p>
                         </button>
@@ -1034,7 +1034,7 @@ export default function TrackTrainPage({
 
                 {recents.length > 0 && (
                   <section className="space-y-2.5">
-                    <div className="flex items-center gap-1.5 text-[12px] font-extrabold uppercase tracking-[0.08em] text-[var(--text-muted)]">
+                    <div className="flex items-center gap-1.5 text-[length:calc(12px*var(--rd-fs))] font-extrabold uppercase tracking-[0.08em] text-[var(--text-muted)]">
                       <History className="w-3.5 h-3.5" />
                       <span>{t(lang, "recentSearches")}</span>
                     </div>
@@ -1046,21 +1046,21 @@ export default function TrackTrainPage({
                           className="rd-card w-full px-3.5 py-2.5 flex items-center justify-between gap-2 hover:border-[var(--maroon-800)] transition cursor-pointer"
                         >
                           <div className="min-w-0">
-                            <div className="text-[13.5px] font-extrabold text-[var(--text-primary)] truncate">
+                            <div className="text-[length:calc(13.5px*var(--rd-fs))] font-extrabold text-[var(--text-primary)] truncate">
                               <span className="font-mono-num text-[var(--maroon-800)] mr-1.5">
                                 {r.trainNo}
                               </span>
                               {r.trainName}
                             </div>
                             {r.sourceCode && r.destCode && (
-                              <div className="text-[11px] text-[var(--text-muted)] font-mono-num">
+                              <div className="text-[length:calc(11px*var(--rd-fs))] text-[var(--text-muted)] font-mono-num">
                                 {r.sourceCode} → {r.destCode}
                               </div>
                             )}
                           </div>
 
                           <div className="flex items-center gap-1.5 shrink-0">
-                            <span className="text-[11px] font-bold text-[var(--teal-700)]">
+                            <span className="text-[length:calc(11px*var(--rd-fs))] font-bold text-[var(--teal-700)]">
                               Fill →
                             </span>
                             <button
@@ -1105,7 +1105,7 @@ export default function TrackTrainPage({
                   <button
                     type="button"
                     onClick={() => setDatePickerOpen((v) => !v)}
-                    className="px-2 py-1.5 flex items-center gap-1.5 text-[12.5px] font-extrabold text-[var(--text-primary)] cursor-pointer hover:text-[var(--maroon-800)] transition"
+                    className="px-2 py-1.5 flex items-center gap-1.5 text-[length:calc(12.5px*var(--rd-fs))] font-extrabold text-[var(--text-primary)] cursor-pointer hover:text-[var(--maroon-800)] transition"
                   >
                     <Calendar className="w-3.5 h-3.5 text-[var(--maroon-800)]" />
                     <span>{dateChipLabel}</span>
@@ -1165,7 +1165,7 @@ export default function TrackTrainPage({
 
           <div className="rd-container-narrow flex-1 flex flex-col">
             {liveData && (liveData.alert || liveData.mode !== "live") && (
-              <div className="px-4 py-2.5 bg-[var(--amber-100)] text-[var(--amber-700)] text-[12px] font-bold border-b border-[var(--border-soft)] flex items-center gap-2">
+              <div className="px-4 py-2.5 bg-[var(--amber-100)] text-[var(--amber-700)] text-[length:calc(12px*var(--rd-fs))] font-bold border-b border-[var(--border-soft)] flex items-center gap-2">
                 <AlertCircle className="w-4 h-4 shrink-0" />
                 <span>
                   {liveData.alert ||
@@ -1177,7 +1177,7 @@ export default function TrackTrainPage({
             )}
 
             {liveData && (
-              <div className="px-4 py-2 bg-[var(--bg-subtle)] border-b border-[var(--border-soft)] grid grid-cols-[62px_1fr_62px] text-[11px] font-extrabold uppercase tracking-wider text-[var(--text-muted)]">
+              <div className="px-4 py-2 bg-[var(--bg-subtle)] border-b border-[var(--border-soft)] grid grid-cols-[62px_1fr_62px] text-[length:calc(11px*var(--rd-fs))] font-extrabold uppercase tracking-wider text-[var(--text-muted)]">
                 <span>Arrival</span>
                 <span className="text-center">
                   {formatShortDate(liveData.start_date)}
@@ -1190,7 +1190,7 @@ export default function TrackTrainPage({
             {loading && !liveData && (
               <div className="py-16 flex flex-col items-center gap-2.5 text-[var(--text-muted)]">
                 <Loader2 className="w-7 h-7 animate-spin text-[var(--maroon-800)]" />
-                <span className="text-[13px] font-semibold">Fetching live running status...</span>
+                <span className="text-[length:calc(13px*var(--rd-fs))] font-semibold">Fetching live running status...</span>
               </div>
             )}
 
@@ -1198,11 +1198,11 @@ export default function TrackTrainPage({
               <div className="p-4">
                 <div className="rd-card p-5 text-center space-y-3">
                   <AlertCircle className="w-7 h-7 mx-auto text-[var(--crimson-700)]" />
-                  <div className="text-[14px] font-bold text-[var(--crimson-700)]">{error}</div>
+                  <div className="text-[length:calc(14px*var(--rd-fs))] font-bold text-[var(--crimson-700)]">{error}</div>
                   <button
                     type="button"
                     onClick={() => fetchLive({ fallbackLastRun: false, silent: false })}
-                    className="rd-btn-secondary px-4 py-2 text-[12.5px]"
+                    className="rd-btn-secondary px-4 py-2 text-[length:calc(12.5px*var(--rd-fs))]"
                   >
                     Retry
                   </button>
@@ -1246,7 +1246,7 @@ export default function TrackTrainPage({
                   return (
                     <div key={`${st.code}-${st.seq}`}>
                       {showDayDivider && (
-                        <div className="px-4 py-1.5 bg-[var(--maroon-100)]/70 border-y border-[var(--border-soft)] flex items-center justify-between text-[11px] font-extrabold text-[var(--maroon-800)]">
+                        <div className="px-4 py-1.5 bg-[var(--maroon-100)]/70 border-y border-[var(--border-soft)] flex items-center justify-between text-[length:calc(11px*var(--rd-fs))] font-extrabold text-[var(--maroon-800)]">
                           <span>{ordinalDay(st.day)}</span>
                           {dividerDate && <span className="font-mono-num">{dividerDate}</span>}
                         </div>
@@ -1259,7 +1259,7 @@ export default function TrackTrainPage({
                           isStationaryHere ? "bg-[var(--maroon-100)]/45" : ""
                         }`}
                       >
-                        <div className="font-mono-num text-[12.5px] leading-tight pt-0.5">
+                        <div className="font-mono-num text-[length:calc(12.5px*var(--rd-fs))] leading-tight pt-0.5">
                           <div className="text-[var(--text-muted)]">{sta || "--"}</div>
                           {eta && eta !== "SRC" && eta !== "DST" && (
                             <div
@@ -1325,26 +1325,26 @@ export default function TrackTrainPage({
                               )}
 
                             <div className="flex items-center gap-1.5 flex-wrap">
-                              <span className="text-[13.5px] font-extrabold text-[var(--text-primary)] leading-tight">
+                              <span className="text-[length:calc(13.5px*var(--rd-fs))] font-extrabold text-[var(--text-primary)] leading-tight">
                                 {st.name}
                               </span>
-                              <span className="font-mono-num text-[10.5px] font-bold text-[var(--maroon-800)]">
+                              <span className="font-mono-num text-[length:calc(10.5px*var(--rd-fs))] font-bold text-[var(--maroon-800)]">
                                 {st.code}
                               </span>
                             </div>
 
-                            <div className="flex items-center gap-1.5 flex-wrap text-[11px] font-semibold text-[var(--text-muted)]">
+                            <div className="flex items-center gap-1.5 flex-wrap text-[length:calc(11px*var(--rd-fs))] font-semibold text-[var(--text-muted)]">
                               <span className="font-mono-num">{st.distance_km ?? 0} km</span>
 
                               {st.platform && (
-                                <span className="font-mono-num px-1.5 py-0.5 rounded-[4px] bg-[var(--slate-100)] text-[var(--slate-700)] font-extrabold text-[10px]">
+                                <span className="font-mono-num px-1.5 py-0.5 rounded-[4px] bg-[var(--slate-100)] text-[var(--slate-700)] font-extrabold text-[length:calc(10px*var(--rd-fs))]">
                                   PF {st.platform}
                                 </span>
                               )}
 
                               {avgLabel && (
                                 <span
-                                  className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-[4px] text-[10px] font-bold"
+                                  className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-[4px] text-[length:calc(10px*var(--rd-fs))] font-bold"
                                   style={{
                                     background:
                                       avgVal > 15
@@ -1370,7 +1370,7 @@ export default function TrackTrainPage({
                               <button
                                 type="button"
                                 onClick={() => openDirectionsUrl(st.lat, st.lng, st.name)}
-                                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[6px] bg-[var(--teal-100)] text-[var(--teal-700)] hover:brightness-95 text-[11px] font-extrabold cursor-pointer"
+                                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[6px] bg-[var(--teal-100)] text-[var(--teal-700)] hover:brightness-95 text-[length:calc(11px*var(--rd-fs))] font-extrabold cursor-pointer"
                               >
                                 <Navigation className="w-3 h-3" />
                                 <span>Get directions</span>
@@ -1379,7 +1379,7 @@ export default function TrackTrainPage({
                           </div>
                         </div>
 
-                        <div className="font-mono-num text-[12.5px] text-right leading-tight pt-0.5">
+                        <div className="font-mono-num text-[length:calc(12.5px*var(--rd-fs))] text-right leading-tight pt-0.5">
                           <div className="text-[var(--text-muted)]">{std || "--"}</div>
                           {etd && etd !== "SRC" && etd !== "DST" && (
                             <div
@@ -1402,7 +1402,7 @@ export default function TrackTrainPage({
                           <div className="relative min-h-[96px]">
                             {coveredKmTotal > 0 && (
                               <span
-                                className="absolute left-0 -translate-y-1/2 font-mono-num text-[10.5px] font-bold text-[var(--maroon-800)] transition-all duration-700 ease-out"
+                                className="absolute left-0 -translate-y-1/2 font-mono-num text-[length:calc(10.5px*var(--rd-fs))] font-bold text-[var(--maroon-800)] transition-all duration-700 ease-out"
                                 style={{ top: `${transitState.overallPct}%` }}
                               >
                                 {coveredKmTotal} km
@@ -1520,7 +1520,7 @@ export default function TrackTrainPage({
                                 ref={activeAnchorRef}
                                 className="px-3.5 py-2 grid grid-cols-[62px_1fr_62px] items-center gap-2 bg-[var(--maroon-100)]/35 border-b border-[var(--border-soft)]/60"
                               >
-                                <span className="font-mono-num text-[10.5px] font-bold text-[var(--maroon-800)]">
+                                <span className="font-mono-num text-[length:calc(10.5px*var(--rd-fs))] font-bold text-[var(--maroon-800)]">
                                   {coveredKmTotal > 0 ? `${coveredKmTotal} km` : ""}
                                 </span>
                                 <div className="flex items-center gap-2.5 min-w-0">
@@ -1571,7 +1571,7 @@ export default function TrackTrainPage({
                                 <div key={`${ns.code}-${nsIdx}`}>
                                   <div
                                     ref={isTrainAtThisNs ? activeAnchorRef : null}
-                                    className={`px-3.5 py-2 grid grid-cols-[62px_1fr_62px] items-center gap-2 text-[11.5px] ${
+                                    className={`px-3.5 py-2 grid grid-cols-[62px_1fr_62px] items-center gap-2 text-[length:calc(11.5px*var(--rd-fs))] ${
                                       isTrainAtThisNs ? "bg-[var(--maroon-100)]/45" : ""
                                     }`}
                                   >
@@ -1625,12 +1625,12 @@ export default function TrackTrainPage({
                                           }`}
                                         >
                                           <span className="font-semibold">{ns.name}</span>{" "}
-                                          <span className="font-mono-num text-[10.5px] text-[var(--text-muted)]">
+                                          <span className="font-mono-num text-[length:calc(10.5px*var(--rd-fs))] text-[var(--text-muted)]">
                                             {ns.code}
                                           </span>
                                           {ns.distance_km !== null &&
                                             ns.distance_km !== undefined && (
-                                              <span className="font-mono-num text-[10.5px] text-[var(--text-muted)] ml-1.5">
+                                              <span className="font-mono-num text-[length:calc(10.5px*var(--rd-fs))] text-[var(--text-muted)] ml-1.5">
                                                 • {ns.distance_km} km
                                               </span>
                                             )}
@@ -1638,7 +1638,7 @@ export default function TrackTrainPage({
                                       </div>
                                     </div>
 
-                                    <span className="text-right text-[10px] font-semibold uppercase text-[var(--text-muted)]">
+                                    <span className="text-right text-[length:calc(10px*var(--rd-fs))] font-semibold uppercase text-[var(--text-muted)]">
                                       Pass
                                     </span>
                                   </div>
@@ -1648,7 +1648,7 @@ export default function TrackTrainPage({
                                       ref={activeAnchorRef}
                                       className="px-3.5 py-2 grid grid-cols-[62px_1fr_62px] items-center gap-2 bg-[var(--maroon-100)]/35 border-t border-[var(--border-soft)]/60"
                                     >
-                                      <span className="font-mono-num text-[10.5px] font-bold text-[var(--maroon-800)]">
+                                      <span className="font-mono-num text-[length:calc(10.5px*var(--rd-fs))] font-bold text-[var(--maroon-800)]">
                                         {coveredKmTotal > 0 ? `${coveredKmTotal} km` : ""}
                                       </span>
                                       <div className="flex items-center gap-2.5 min-w-0">
@@ -1687,7 +1687,7 @@ export default function TrackTrainPage({
               type="button"
               onClick={() => setMapOpen(true)}
               title="Open Route Map"
-              className="fixed bottom-[94px] left-4 lg:left-[max(1rem,calc(50%-410px))] z-30 px-3 py-2 rounded-[9px] rd-card border-[var(--maroon-800)]/40 bg-[var(--bg-surface)] text-[var(--maroon-800)] font-extrabold text-[12px] inline-flex items-center gap-1.5 cursor-pointer hover:brightness-95"
+              className="fixed bottom-[94px] left-4 lg:left-[max(1rem,calc(50%-410px))] z-30 px-3 py-2 rounded-[9px] rd-card border-[var(--maroon-800)]/40 bg-[var(--bg-surface)] text-[var(--maroon-800)] font-extrabold text-[length:calc(12px*var(--rd-fs))] inline-flex items-center gap-1.5 cursor-pointer hover:brightness-95"
               style={{ boxShadow: "var(--shadow-pop)" }}
             >
               <MapIcon className="w-4 h-4 text-[var(--teal-700)]" />
@@ -1726,7 +1726,7 @@ export default function TrackTrainPage({
                 >
                   <div className="flex items-center gap-2 flex-wrap">
                     <span
-                      className="text-[11px] font-extrabold px-2 py-0.5 rounded-[5px]"
+                      className="text-[length:calc(11px*var(--rd-fs))] font-extrabold px-2 py-0.5 rounded-[5px]"
                       style={{ background: delayBg, color: delayColor }}
                     >
                       {liveData.mode === "schedule"
@@ -1735,10 +1735,10 @@ export default function TrackTrainPage({
                           ? `Late ${delayMin}m`
                           : "On Time"}
                     </span>
-                    <span className="text-[11px] font-semibold text-[var(--text-muted)] truncate">
+                    <span className="text-[length:calc(11px*var(--rd-fs))] font-semibold text-[var(--text-muted)] truncate">
                       {refreshing ? "Updating..." : liveData.last_updated || "Just updated"}
                     </span>
-                    <span className="text-[10.5px] font-bold text-[var(--maroon-800)] inline-flex items-center gap-0.5 ml-auto sm:ml-1">
+                    <span className="text-[length:calc(10.5px*var(--rd-fs))] font-bold text-[var(--maroon-800)] inline-flex items-center gap-0.5 ml-auto sm:ml-1">
                       {sheetOpen ? (
                         <>
                           <span>Less</span>
@@ -1753,7 +1753,7 @@ export default function TrackTrainPage({
                     </span>
                   </div>
 
-                  <div className="text-[13.5px] font-extrabold text-[var(--text-primary)] mt-1 leading-snug">
+                  <div className="text-[length:calc(13.5px*var(--rd-fs))] font-extrabold text-[var(--text-primary)] mt-1 leading-snug">
                     {smartLiveLabel || "Live status loaded"}
                   </div>
                 </button>
@@ -1772,7 +1772,7 @@ export default function TrackTrainPage({
               {sheetOpen && (
                 <div className="px-4 pb-5 pt-2 border-t border-[var(--border-soft)] space-y-3.5">
                   <div className="rd-subcard p-3 space-y-2">
-                    <div className="flex items-center justify-between text-[12px] font-extrabold text-[var(--text-primary)] gap-2">
+                    <div className="flex items-center justify-between text-[length:calc(12px*var(--rd-fs))] font-extrabold text-[var(--text-primary)] gap-2">
                       <span className="truncate">
                         {liveData.source_name || liveData.source_code}
                       </span>
@@ -1792,7 +1792,7 @@ export default function TrackTrainPage({
                       />
                     </div>
 
-                    <div className="flex items-center justify-between text-[11px] font-mono-num font-bold text-[var(--text-muted)]">
+                    <div className="flex items-center justify-between text-[length:calc(11px*var(--rd-fs))] font-mono-num font-bold text-[var(--text-muted)]">
                       <span>{coveredKmTotal} km covered</span>
                       <span>{totalKm} km total</span>
                     </div>
@@ -1800,38 +1800,38 @@ export default function TrackTrainPage({
 
                   <div className="grid grid-cols-2 gap-2.5">
                     <div className="rd-subcard p-3 text-center space-y-1">
-                      <div className="text-[10.5px] font-extrabold uppercase tracking-wider text-[var(--text-muted)]">
+                      <div className="text-[length:calc(10.5px*var(--rd-fs))] font-extrabold uppercase tracking-wider text-[var(--text-muted)]">
                         Next Stop
                       </div>
-                      <div className="text-[13.5px] font-extrabold text-[var(--text-primary)] leading-snug">
+                      <div className="text-[length:calc(13.5px*var(--rd-fs))] font-extrabold text-[var(--text-primary)] leading-snug">
                         {nextStopDisplay?.name || "Destination Reached"}
                       </div>
                       {nextStopDisplay && (
-                        <div className="font-mono-num text-[12px] font-bold text-[var(--maroon-800)]">
+                        <div className="font-mono-num text-[length:calc(12px*var(--rd-fs))] font-bold text-[var(--maroon-800)]">
                           {nextStopDisplay.distance_remaining_km} km • {nextStopDisplay.eta}
                         </div>
                       )}
                       {nextStopDisplay?.platform && (
-                        <div className="text-[10.5px] font-bold text-[var(--slate-700)]">
+                        <div className="text-[length:calc(10.5px*var(--rd-fs))] font-bold text-[var(--slate-700)]">
                           Platform {nextStopDisplay.platform}
                         </div>
                       )}
                     </div>
 
                     <div className="rd-subcard p-3 text-center space-y-1">
-                      <div className="text-[10.5px] font-extrabold uppercase tracking-wider text-[var(--text-muted)]">
+                      <div className="text-[length:calc(10.5px*var(--rd-fs))] font-extrabold uppercase tracking-wider text-[var(--text-muted)]">
                         To Reach
                       </div>
-                      <div className="text-[13.5px] font-extrabold text-[var(--text-primary)] leading-snug">
+                      <div className="text-[length:calc(13.5px*var(--rd-fs))] font-extrabold text-[var(--text-primary)] leading-snug">
                         {toReachDisplay?.name || liveData.dest_name || "--"}
                       </div>
                       {toReachDisplay && (
-                        <div className="font-mono-num text-[12px] font-bold text-[var(--teal-700)]">
+                        <div className="font-mono-num text-[length:calc(12px*var(--rd-fs))] font-bold text-[var(--teal-700)]">
                           {toReachDisplay.distance_remaining_km} km • {toReachDisplay.eta}
                         </div>
                       )}
                       {toReachDisplay?.platform && (
-                        <div className="text-[10.5px] font-bold text-[var(--slate-700)]">
+                        <div className="text-[length:calc(10.5px*var(--rd-fs))] font-bold text-[var(--slate-700)]">
                           Platform {toReachDisplay.platform}
                         </div>
                       )}
@@ -1839,7 +1839,7 @@ export default function TrackTrainPage({
                   </div>
 
                   <div
-                    className="px-3.5 py-2.5 rounded-[9px] text-center text-[12.5px] font-extrabold leading-relaxed"
+                    className="px-3.5 py-2.5 rounded-[9px] text-center text-[length:calc(12.5px*var(--rd-fs))] font-extrabold leading-relaxed"
                     style={{ background: delayBg, color: delayColor }}
                   >
                     {liveData.mode === "schedule"
@@ -1852,7 +1852,7 @@ export default function TrackTrainPage({
 
                   {liveData.status_summary &&
                     liveData.status_summary !== smartLiveLabel && (
-                      <div className="text-[12px] text-[var(--text-secondary)] text-center leading-relaxed">
+                      <div className="text-[length:calc(12px*var(--rd-fs))] text-[var(--text-secondary)] text-center leading-relaxed">
                         {liveData.status_summary}
                       </div>
                     )}

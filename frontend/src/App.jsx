@@ -223,7 +223,7 @@ export default function App() {
           <span>Offline mode — timetables & routes work, live updates paused</span>
         </div>
       )}
-      <div key={nav.page} className="rd-page-enter flex-1 flex flex-col">
+      <div key={nav.page} className={`${nav.page === "home" ? "rd-page-home" : "rd-page-enter"} flex-1 flex flex-col`}>
       {nav.page === "home" && (
         <HomePage
           lang={lang}

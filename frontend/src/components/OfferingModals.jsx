@@ -32,7 +32,7 @@ export function QuickLookupModal({ kind, onClose, onPickTrain, onPickStation }) 
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-black/55 backdrop-blur-[2px] flex items-start justify-center pt-16 sm:pt-24 px-4"
+      className="fixed inset-0 z-50 bg-black/55 flex items-start justify-center pt-16 sm:pt-24 px-4"
       onClick={onClose}
     >
       <div
@@ -122,7 +122,7 @@ export function LiveStationModal({ station, onClose, onTrackTrain, onOpenSchedul
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-black/55 backdrop-blur-[2px] flex items-center justify-center p-3 sm:p-4"
+      className="fixed inset-0 z-50 bg-black/55 flex items-center justify-center p-3 sm:p-4"
       onClick={onClose}
     >
       <div
@@ -401,7 +401,7 @@ export function StationMapModal({ onClose, onOpenLiveStation }) {
 
   return (
     <div
-      className="fixed inset-0 z-50 bg-black/55 backdrop-blur-[2px] flex items-start justify-center pt-12 sm:pt-16 px-3 sm:px-4 pb-4 overflow-y-auto"
+      className="fixed inset-0 z-50 bg-black/55 flex items-start justify-center pt-12 sm:pt-16 px-3 sm:px-4 pb-4 overflow-y-auto"
       onClick={onClose}
     >
       <div

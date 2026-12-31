@@ -15,7 +15,7 @@ import { DAY_LABELS, formatDuration, openDirectionsUrl } from "../utils/format";
 function ModalFrame({ title, subtitle, onClose, children, footer, maxWidth = "540px" }) {
   return (
     <div
-      className="fixed inset-0 z-50 bg-black/55 backdrop-blur-[2px] flex items-center justify-center p-3 sm:p-4"
+      className="fixed inset-0 z-50 bg-black/55 flex items-center justify-center p-3 sm:p-4"
       onClick={onClose}
     >
       <div
@@ -781,7 +781,7 @@ export function ConfirmModal({
 }) {
   return (
     <div
-      className="fixed inset-0 z-50 bg-black/55 backdrop-blur-[2px] flex items-center justify-center p-4"
+      className="fixed inset-0 z-50 bg-black/55 flex items-center justify-center p-4"
       onClick={onCancel}
     >
       <div

@@ -290,7 +290,18 @@ body,
 @keyframes rdPageEnter {
   from {
     opacity: 0;
-    transform: translate3d(0, 14px, 0) scale(0.992);
+    transform: translate3d(28px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes rdPageHome {
+  from {
+    opacity: 0;
+    transform: translate3d(-16px, 0, 0) scale(0.985);
   }
   to {
     opacity: 1;
@@ -303,10 +314,15 @@ body,
   to { opacity: 1; }
 }
 
+@keyframes rdFadeOut {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
 @keyframes rdSheetUp {
   from {
     opacity: 0;
-    transform: translate3d(0, 28px, 0) scale(0.975);
+    transform: translate3d(0, 64px, 0) scale(0.98);
   }
   to {
     opacity: 1;
@@ -314,9 +330,20 @@ body,
   }
 }
 
+@keyframes rdSheetDown {
+  from {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translate3d(0, 48px, 0) scale(0.98);
+  }
+}
+
 @keyframes rdDrawerIn {
   from {
-    opacity: 0.6;
+    opacity: 0.7;
     transform: translate3d(100%, 0, 0);
   }
   to {
@@ -328,7 +355,7 @@ body,
 @keyframes rdToastPop {
   from {
     opacity: 0;
-    transform: translate(-50%, 14px) scale(0.94);
+    transform: translate(-50%, 16px) scale(0.94);
   }
   to {
     opacity: 1;
@@ -337,42 +364,65 @@ body,
 }
 
 .rd-page-enter {
-  animation: rdPageEnter 300ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: rdPageEnter 340ms cubic-bezier(0.22, 1, 0.36, 1) both;
   will-change: transform, opacity;
+  backface-visibility: hidden;
+}
+
+.rd-page-home {
+  animation: rdPageHome 300ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
 }
 
 .rd-backdrop-in {
-  animation: rdFadeIn 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: rdFadeIn 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.rd-backdrop-out {
+  animation: rdFadeOut 200ms ease-in both;
+  pointer-events: none;
 }
 
 .rd-sheet-up {
-  animation: rdSheetUp 300ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: rdSheetUp 340ms cubic-bezier(0.22, 1, 0.36, 1) both;
   will-change: transform, opacity;
+  backface-visibility: hidden;
+}
+
+.rd-sheet-down {
+  animation: rdSheetDown 220ms cubic-bezier(0.4, 0, 1, 1) both;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
 }
 
 .rd-drawer-in {
-  animation: rdDrawerIn 300ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: rdDrawerIn 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
   will-change: transform, opacity;
+  backface-visibility: hidden;
 }
 
 .rd-toast-pop {
-  animation: rdToastPop 240ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: rdToastPop 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .rd-card {
-  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1),
-    border-color 180ms ease,
-    box-shadow 180ms ease;
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 200ms ease,
+    box-shadow 200ms ease;
 }
 
 button.rd-card:active {
-  transform: scale(0.975);
+  transform: scale(0.97);
 }
 
 @media (prefers-reduced-motion: reduce) {
   .rd-page-enter,
+  .rd-page-home,
   .rd-backdrop-in,
+  .rd-backdrop-out,
   .rd-sheet-up,
+  .rd-sheet-down,
   .rd-drawer-in,
   .rd-toast-pop {
     animation: none !important;

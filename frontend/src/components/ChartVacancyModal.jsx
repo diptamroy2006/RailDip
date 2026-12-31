@@ -103,7 +103,7 @@ export default function ChartVacancyModal({ onClose }) {
 
   return (
     <div
-      className="rd-backdrop-in fixed inset-0 z-[55] bg-black/55 backdrop-blur-[2px] flex items-end sm:items-center justify-center p-0 sm:p-4"
+      className="rd-backdrop-in fixed inset-0 z-[55] bg-black/55 flex items-end sm:items-center justify-center p-0 sm:p-4"
       onClick={onClose}
     >
       <div

@@ -242,13 +242,23 @@ function recentKindIcon(kind) {
 }
 
 function InfoDialog({ title, onClose, onBack, children }) {
+  const [closing, setClosing] = useState(false);
+
+  const handleClose = () => {
+    if (closing) return;
+    setClosing(true);
+    setTimeout(() => {
+      onClose?.();
+    }, 220);
+  };
+
   return (
     <div
-      className="rd-backdrop-in fixed inset-0 z-[60] bg-black/55 backdrop-blur-[2px] flex items-end sm:items-center justify-center p-0 sm:p-4"
-      onClick={onClose}
+      className={`${closing ? "rd-backdrop-out" : "rd-backdrop-in"} fixed inset-0 z-[60] bg-black/50 flex items-end sm:items-center justify-center p-0 sm:p-4`}
+      onClick={handleClose}
     >
       <div
-        className="rd-sheet-up w-full max-w-[460px] max-h-[86dvh] rd-card rounded-b-none sm:rounded-b-[12px] overflow-hidden flex flex-col"
+        className={`${closing ? "rd-sheet-down" : "rd-sheet-up"} w-full max-w-[460px] max-h-[86dvh] rd-card rounded-b-none sm:rounded-b-[12px] overflow-hidden flex flex-col`}
         style={{ boxShadow: "var(--shadow-pop)" }}
         onClick={(e) => e.stopPropagation()}
       >
@@ -259,7 +269,7 @@ function InfoDialog({ title, onClose, onBack, children }) {
                 type="button"
                 onClick={onBack}
                 aria-label="Back"
-                className="w-8 h-8 rounded-[7px] bg-white/15 hover:bg-white/25 flex items-center justify-center cursor-pointer shrink-0"
+                className="w-8 h-8 rounded-[7px] bg-white/15 hover:bg-white/25 flex items-center justify-center cursor-pointer shrink-0 transition active:scale-95"
               >
                 <ArrowLeft className="w-4 h-4" />
               </button>
@@ -268,9 +278,9 @@ function InfoDialog({ title, onClose, onBack, children }) {
           </div>
           <button
             type="button"
-            onClick={onClose}
+            onClick={handleClose}
             aria-label="Close"
-            className="w-8 h-8 rounded-[7px] bg-white/15 hover:bg-white/25 flex items-center justify-center cursor-pointer shrink-0"
+            className="w-8 h-8 rounded-[7px] bg-white/15 hover:bg-white/25 flex items-center justify-center cursor-pointer shrink-0 transition active:scale-95"
           >
             <X className="w-4 h-4" />
           </button>
@@ -591,6 +601,25 @@ export default function SidebarDrawer({
   const [updateState, setUpdateState] = useState({ status: "idle" });
   const [allRecents, setAllRecents] = useState([]);
   const [pendingDelete, setPendingDelete] = useState(null);
+  const [drawerMounted, setDrawerMounted] = useState(open);
+  const [drawerShown, setDrawerShown] = useState(false);
+
+  useEffect(() => {
+    if (open) {
+      setDrawerMounted(true);
+      let raf2 = 0;
+      const raf1 = requestAnimationFrame(() => {
+        raf2 = requestAnimationFrame(() => setDrawerShown(true));
+      });
+      return () => {
+        cancelAnimationFrame(raf1);
+        cancelAnimationFrame(raf2);
+      };
+    }
+    setDrawerShown(false);
+    const timer = setTimeout(() => setDrawerMounted(false), 320);
+    return () => clearTimeout(timer);
+  }, [open]);
 
   const appVersion = getAppVersion();
   const fontPct = Math.round(fontScale * 100);
@@ -619,7 +648,7 @@ export default function SidebarDrawer({
     return () => window.removeEventListener("raildip:back", onBack);
   }, [modal, pendingDelete]);
 
-  if (!open && !modal) return null;
+  if (!drawerMounted && !modal) return null;
 
   const handleConfirmDeleteRecent = () => {
     if (!pendingDelete) return;
@@ -652,7 +681,7 @@ export default function SidebarDrawer({
         cache: "no-store",
       });
       if (!res.ok) {
-        throw new Error("Could not reach GitHub Releases right now.");
+        throw new Error("Could not check for updates right now.");
       }
       const release = await res.json();
       const latestVer = String(release?.tag_name || "").replace(/^v/i, "");
@@ -696,14 +725,18 @@ export default function SidebarDrawer({
 
   return (
     <>
-      {open && (
+      {drawerMounted && (
         <div
-          className="rd-backdrop-in fixed inset-0 z-50 bg-black/45 backdrop-blur-[2px] flex justify-end"
+          className={`fixed inset-0 z-50 bg-black/45 flex justify-end transition-opacity duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+            drawerShown ? "opacity-100" : "opacity-0 pointer-events-none"
+          }`}
           onClick={onClose}
         >
           <aside
             onClick={(e) => e.stopPropagation()}
-            className="rd-drawer-in w-[82%] max-w-[330px] h-full bg-[var(--bg-surface)] border-l border-[var(--border-soft)] flex flex-col overflow-hidden"
+            className={` w-[82%] max-w-[330px] h-full bg-[var(--bg-surface)] border-l border-[var(--border-soft)] flex flex-col overflow-hidden transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform ${
+              drawerShown ? "translate-x-0" : "translate-x-full"
+            }`}
             style={{ boxShadow: "var(--shadow-pop)" }}
           >
             {/* Original Maroon Shine Top Header */}
@@ -944,7 +977,7 @@ export default function SidebarDrawer({
       {/* Delete Confirmation Popup for Recent Search */}
       {pendingDelete && (
         <div
-          className="rd-backdrop-in fixed inset-0 z-[75] bg-black/60 backdrop-blur-[2px] flex items-center justify-center p-4"
+          className="rd-backdrop-in fixed inset-0 z-[75] bg-black/60 flex items-center justify-center p-4"
           onClick={() => setPendingDelete(null)}
         >
           <div
@@ -1356,7 +1389,7 @@ export default function SidebarDrawer({
           {updateState.status === "checking" && (
             <div className="py-6 flex flex-col items-center gap-2 text-center">
               <Loader2 className="w-6 h-6 animate-spin text-[var(--maroon-800)]" />
-              <span className="text-[length:calc(13px*var(--rd-fs))] font-semibold">Checking GitHub Releases...</span>
+              <span className="text-[length:calc(13px*var(--rd-fs))] font-semibold">Checking for updates...</span>
             </div>
           )}
 
@@ -1377,18 +1410,16 @@ export default function SidebarDrawer({
               <div className="px-3 py-2.5 rounded-[9px] bg-[var(--emerald-100)] text-[var(--emerald-700)] font-bold text-[length:calc(13px*var(--rd-fs))]">
                 New update available: RailDip v{updateState.latestVer}
               </div>
-              {updateState.notes && (
-                <p className="text-[length:calc(12.5px*var(--rd-fs))] leading-relaxed whitespace-pre-line">
-                  {updateState.notes}
-                </p>
-              )}
+              <p className="text-[length:calc(13px*var(--rd-fs))] leading-relaxed">
+                Click <strong className="text-[var(--text-primary)]">Download v{updateState.latestVer}</strong> to download the new version.
+              </p>
               <button
                 type="button"
                 onClick={() => openSafeExternalUrl(updateState.downloadUrl)}
                 className="rd-btn-primary w-full py-2.5 text-[length:calc(13.5px*var(--rd-fs))] font-bold inline-flex items-center justify-center gap-2"
               >
                 <Download className="w-4 h-4" />
-                <span>Download v{updateState.latestVer} APK</span>
+                <span>Download v{updateState.latestVer}</span>
               </button>
             </div>
           )}
